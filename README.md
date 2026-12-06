@@ -11,17 +11,18 @@ Ein gemütlich-düsteres Farming-Browsergame in Pixel-Art-Optik, angelehnt an da
 3. [Die Spielwelt: zwei Gebiete](#die-spielwelt-zwei-gebiete)
 4. [Zeit, Energie und Wetter](#zeit-energie-und-wetter)
 5. [Schritt für Schritt: der Spielkreislauf](#schritt-für-schritt-der-spielkreislauf)
-6. [Pflanzen](#pflanzen)
-7. [Qualität](#qualität)
-8. [Verarbeitung in der Werkstatt](#verarbeitung-in-der-werkstatt)
-9. [Verkauf](#verkauf)
-10. [Der Händler und der Shop](#der-händler-und-der-shop)
-11. [Mitarbeiter: ehemalige IT-Leute einstellen](#mitarbeiter-ehemalige-it-leute-einstellen)
-12. [Inventar und Hotbar](#inventar-und-hotbar)
-13. [Tagesende, Schlafen und Speichern](#tagesende-schlafen-und-speichern)
-14. [Der Mystery-Strang: alle Hinweise](#der-mystery-strang-alle-hinweise)
-15. [Wirtschaft: Zahlen im Überblick](#wirtschaft-zahlen-im-überblick)
-16. [Technik](#technik)
+6. [Hindernisse, Rohstoffe und Bauen](#hindernisse-rohstoffe-und-bauen)
+7. [Pflanzen](#pflanzen)
+8. [Qualität](#qualität)
+9. [Verarbeitung in der Werkstatt](#verarbeitung-in-der-werkstatt)
+10. [Verkauf](#verkauf)
+11. [Der Händler und der Shop](#der-händler-und-der-shop)
+12. [Mitarbeiter: ehemalige IT-Leute einstellen](#mitarbeiter-ehemalige-it-leute-einstellen)
+13. [Inventar und Hotbar](#inventar-und-hotbar)
+14. [Tagesende, Schlafen und Speichern](#tagesende-schlafen-und-speichern)
+15. [Der Mystery-Strang: alle Hinweise](#der-mystery-strang-alle-hinweise)
+16. [Wirtschaft: Zahlen im Überblick](#wirtschaft-zahlen-im-überblick)
+17. [Technik](#technik)
 
 ---
 
@@ -29,7 +30,7 @@ Ein gemütlich-düsteres Farming-Browsergame in Pixel-Art-Optik, angelehnt an da
 
 Du warst Softwareentwickler. Dann kam die KI und hat deinen Job übernommen. Du wurdest **„deprecated“**.
 
-Mit deiner Abfindung kaufst du ein verwildertes Grundstück tief in einem dunklen, nebligen Wald: **Grundstück 7**. Dort stehen eine kleine Holzhütte und ein Stück Land, das du urbar machen kannst. Östlich deiner Farm führt ein Weg in eine verlassene Firmensiedlung: den **OBELISK-Campus Nebelgrund**. Die Einheimischen nennen ihn nur „die Geisterstadt“. Dort stehen zwei alte Bürogebäude und mehrere verfallene Mitarbeiterhäuser der **OBELISK GmbH**. Über diese Firma spricht niemand gern. Dein Plan ist ein Neustart als Bauer: Kaffee, Tee und Energydrinks statt Sprints und Stand-ups.
+Mit deiner Abfindung kaufst du ein verwildertes Grundstück tief in einem dunklen, nebligen Wald: **Grundstück 7**. Dort stehen eine kleine Holzhütte und jede Menge Wildnis: Bäume, umgestürzte Stämme, Felsbrocken, Steine und Unkraut. Alles, was du anbauen willst, musst du dir erst freiräumen. Östlich deiner Farm führt ein Weg in eine verlassene Firmensiedlung: den **OBELISK-Campus Nebelgrund**. Die Einheimischen nennen ihn nur „die Geisterstadt“. Dort stehen zwei alte Bürogebäude und mehrere verfallene Mitarbeiterhäuser der **OBELISK GmbH**. Über diese Firma spricht niemand gern. Dein Plan ist ein Neustart als Bauer: Kaffee, Tee und Energydrinks statt Sprints und Stand-ups.
 
 Eine Frage lässt dich aber nicht los: **Warum brennt nachts grünes Licht in den Büros?**
 
@@ -58,7 +59,7 @@ Der Bildschirm erlischt, über dir fällt eine Tür ins Schloss, und es heißt *
 - Im Hintergrund schwenkt die Kamera nachts durch die neblige Geisterstadt.
 
 ### Einführung (Tag 1)
-Ein neues Spiel beginnt in deiner Hütte. Fünf Dialogseiten erklären die Ausgangslage und die Grundlagen: hacken, säen, gießen, Gießkanne füllen, Verkaufskiste, der Weg in die Geisterstadt, Werkstatt, Händler, Speichern beim Schlafen und das Tagesende um 2:00 Uhr.
+Ein neues Spiel beginnt in deiner Hütte. Fünf Dialogseiten erklären die Ausgangslage und die Grundlagen: Hindernisse mit Axt und Spitzhacke wegräumen, hacken, säen, gießen, Gießkanne füllen, Verkaufskiste, der Weg in die Geisterstadt, Werkstatt, Händler, Speichern beim Schlafen und das Tagesende um 2:00 Uhr.
 
 ### Steuerung
 
@@ -69,13 +70,14 @@ Ein neues Spiel beginnt in deiner Hütte. Fünf Dialogseiten erklären die Ausga
 | 1–9, 0 / Mausrad | Hotbar-Platz wählen |
 | I / Tab | Inventar |
 | J | Tagebuch |
+| B | Bau-Menü |
 | Esc / P | Pausemenü mit Steuerungsübersicht |
-| Handy | Virtuelles Steuerkreuz links, E-Knopf rechts, Hotbar antippen, Knöpfe 🎒 📓 ☰ oben rechts. Dialoge antippen zum Weiterblättern. |
+| Handy | Virtuelles Steuerkreuz links, E-Knopf rechts, Hotbar antippen, Knöpfe 🎒 📓 🔨 ☰ oben rechts. Dialoge antippen zum Weiterblättern. |
 
 **Wie die Aktion funktioniert:** Vor der Spielfigur ist immer ein Zielfeld markiert. Unten am Bildschirm zeigt ein Hinweis, was E dort gerade tun würde, zum Beispiel „E: Hacken“, „E: Ernten“, „→ Zur Geisterstadt“ oder „Guarana: noch 2 Tag(e) – durstig!“. Für die Aktion gilt diese Reihenfolge:
 1. Steht auf dem Zielfeld eine **reife Pflanze**, wird sie geerntet, egal was du in der Hand hältst.
-2. Steht dort ein **Objekt** (Maschine, Kiste, Tür, Person …), wird damit interagiert.
-3. Sonst wird das **gehaltene Item** benutzt: Hacke, Gießkanne, Samen oder ein Getränk zum Trinken.
+2. Steht dort ein **Objekt** (Maschine, Kiste, Tür, Person, Hindernis, Sprinkler …), wird damit interagiert. Bei Hindernissen schlägt man mit dem passenden Werkzeug zu.
+3. Sonst wird das **gehaltene Item** benutzt: Hacke, Gießkanne, Samen, Dünger, ein Bau-Gegenstand zum Aufstellen oder ein Getränk zum Trinken.
 
 Türen öffnen sich auch, wenn man einfach dagegen läuft. Den Übergang zwischen den Gebieten betritt man, indem man über den Weg aus dem Bild läuft.
 
@@ -98,11 +100,11 @@ Hier wird nur angebaut. Ringsum steht dichter Wald.
 |---|---|---|
 | **Deine Hütte** | Nordwesten | Hier steht dein Bett. Abends leuchten die Fenster warm, aus dem Schornstein steigt Rauch. |
 | **Verkaufskiste** | rechts neben der Hütte | Ware einlegen, ausgezahlt wird über Nacht |
-| **Feld** | südlich der Hütte | Anfangs 4 × 3 Beete, maximal 12 × 8. Gesperrte Teile sind mit Unkraut und Steinen zugewuchert. |
-| **Brunnen** | östlich vom Feld | Gießkanne auffüllen |
+| **Wildnis** | überall | Bäume, Baumstümpfe, umgestürzte Stämme, Steine, Felsbrocken und Unkraut. Jedes freie Grasfeld kann ein Beet werden. Rund um die Hütte ist es beim Start schon frei. |
+| **Brunnen** | östlich der Hütte am Weg | Gießkanne auffüllen |
 | **Teich** | Südosten | Gießkanne auffüllen (Gießkanne halten, E aufs Wasser) |
 | **Bewerber-Platz** | am Weg neben der Hütte | Hier warten Leute, die Arbeit suchen |
-| **Mitarbeiter** | östlich vom Feld | Eingestellte Leute stehen hier und erzählen von ihrer Arbeit |
+| **Mitarbeiter** | beim Brunnen | Eingestellte Leute stehen hier und erzählen von ihrer Arbeit |
 | **Wegweiser** | Ostrand | „→ OBELISK-Campus Nebelgrund“, darunter mit Kreide: „Geisterstadt“ |
 | **Ausgang Ost** | am Weg | Führt in die Geisterstadt |
 
@@ -161,7 +163,7 @@ Ab Tag 3 wird das Wetter jeden Morgen neu ausgewürfelt:
 
 ### Energie
 - Maximal 100 Energiepunkte.
-- Hacken kostet 2 Energie pro Beet, mit der verbesserten Hacke nur 1. Gießen kostet 1 pro Gießvorgang. Säen und Ernten kosten nichts.
+- Hacken kostet 2 Energie pro Beet, mit der verbesserten Hacke nur 1. Gießen kostet 1 pro Gießvorgang. Jeder Schlag mit Axt oder Spitzhacke kostet 2, Unkraut ausreißen 1. Säen und Ernten kosten nichts.
 - Bei zu wenig Energie erscheint die Meldung „Dein Akku ist leer“.
 - Energie gibt es nur durch Schlafen oder durch das Trinken eigener Produkte (siehe unten).
 
@@ -169,12 +171,12 @@ Ab Tag 3 wird das Wetter jeden Morgen neu ausgewürfelt:
 
 ## Schritt für Schritt: der Spielkreislauf
 
-### Schritt 1 – Boden hacken
-Hacke wählen (Taste 1), vor ein freies Beet im freigeschalteten Feldbereich stellen und E drücken.
+### Schritt 1 – Platz schaffen und Boden hacken
+Erst räumst du Hindernisse weg (siehe [Hindernisse, Rohstoffe und Bauen](#hindernisse-rohstoffe-und-bauen)). Dann Hacke wählen (Taste 1), vor ein freies Grasfeld stellen und E drücken.
 - Das Beet wird umgegraben und erscheint als dunkle, gefurchte Erde.
 - Der Boden merkt sich die Stufe deiner Hacke. Das bestimmt später die **Qualität** der Ernte.
 - Mit der Hacke räumst du auch abgestorbene Pflanzen weg.
-- Mögliche Fehlermeldungen: „Zugewuchert“ (Feld noch nicht gekauft), „Da wächst schon etwas“, „Schon gehackt“, „Hier kann man nicht hacken“.
+- Mögliche Fehlermeldungen: „Da liegt ein Hindernis im Weg. Erst wegräumen.“, „Da wächst schon etwas“, „Schon gehackt“, „Hier kann man nicht hacken“ (Weg, Wasser, Wald).
 
 ### Schritt 2 – Säen
 Samen oder Setzling wählen und auf ein gehacktes, leeres Beet E drücken.
@@ -206,12 +208,53 @@ Die Ernte in die Werkstatt bringen, die passende Zutat in die Hand nehmen und di
 Zurück zur Farm gehen, das Produkt in die Hand nehmen und die Verkaufskiste benutzen. Der ganze Stapel wird eingelegt, ausgezahlt wird über Nacht.
 
 ### Schritt 9 – Aufrüsten und Leute einstellen
-Mit dem Geld beim Händler Grau mehr Samen, Rohrzucker, eine bessere Hacke, eine größere Gießkanne oder mehr Feldfläche kaufen. Wartet ein Bewerber an der Farm, kann man ihn einstellen.
+Mit dem Geld beim Händler Grau mehr Samen, Rohrzucker, Altmetall, eine bessere Hacke oder eine größere Gießkanne kaufen. Mit Rohstoffen im Bau-Menü (B) Sprinkler, Vogelscheuchen, Dünger und Ernte-Bots bauen. Wartet ein Bewerber an der Farm, kann man ihn einstellen.
 
 ### Schritt 10 – Schlafen
 Ins Bett gehen. Der Tag endet, die Tageszusammenfassung erscheint, und das Spiel wird gespeichert. Am nächsten Morgen geht es mit Schritt 1 oder 3 weiter.
 
 Nebenbei erkundet man die Geisterstadt und findet die Mystery-Hinweise.
+
+---
+
+## Hindernisse, Rohstoffe und Bauen
+
+Wie in Stardew Valley ist das Grundstück am Anfang zugewuchert. Wer mehr anbauen will, rodet. Was man dabei findet, wird zu Baumaterial, und daraus baut man Gegenstände, die die Farm automatisieren.
+
+### Hindernisse
+
+| Hindernis | Werkzeug | Schläge | Ergibt |
+|---|---|---|---|
+| **Baum** | Axt | 5 | 4–6 Holz, danach bleibt ein Baumstumpf stehen |
+| **Baumstumpf** | Axt | 3 | 2–3 Holz |
+| **Umgestürzter Baum** (2 Felder breit) | Axt | 6 | 7–10 Holz |
+| **Stein** | Spitzhacke | 2 | 1–2 Stein, mit 15 % Chance 1 Altmetall |
+| **Felsbrocken** | Spitzhacke | 6 | 5–7 Stein und 1–3 Altmetall |
+| **Unkraut** | jedes Werkzeug oder die leere Hand | 1 | 1–2 Pflanzenfasern |
+
+- Jeder Schlag kostet 2 Energie, Unkraut 1. Das Hindernis wackelt, Splitter fliegen, und über angeschlagenen Hindernissen zeigt ein kleiner Balken, wie viel noch fehlt.
+- Mit dem falschen Werkzeug passiert nichts. Der Hinweis unten sagt, was man braucht, etwa „Felsbrocken – braucht Spitzhacke“.
+- **Altmetall (E-Schrott)** sind alte Platinen und Kupferdraht, die jemand auf dem Grundstück vergraben hat. Wer, verrät das Spiel nicht.
+- **Die Wildnis wächst nach:** Jede Nacht tauchen 2–5 neue Hindernisse auf (meist Unkraut und Steine, manchmal ein Stumpf oder ein junger Baum), aber nie auf Beeten, Wegen oder direkt an der Hütte.
+- Rohstoffe kann man auch verkaufen: Holz und Stein 2 €, Fasern 1 €, Altmetall 10 €. Beim Händler kostet Altmetall 30 €.
+
+### Bau-Menü (B oder 🔨)
+
+| Gegenstand | Material | Wirkung |
+|---|---|---|
+| **Kompost-Dünger** (2 Stück) | 3 Fasern, 1 Holz | Auf ein gehacktes Beet streuen. Der Boden-Bonus steigt dauerhaft um 1, das heißt bessere Qualität. |
+| **Vogelscheuche „Firewall“** | 15 Holz, 10 Fasern, 1 Altmetall | Schützt alle Pflanzen im Umkreis von 6 Feldern vor Krähen |
+| **Sprinkler „cron“** | 2 Altmetall, 6 Stein, 2 Holz | Gießt jeden Morgen die 4 angrenzenden Beete (oben, unten, links, rechts) |
+| **Sprinkler „cron Pro“** | 5 Altmetall, 10 Stein, 5 Holz | Gießt jeden Morgen alle 8 umliegenden Beete |
+| **Ernte-Bot „Webhook“** | 10 Altmetall, 15 Holz, 10 Stein | Erntet jeden Morgen alle reifen Pflanzen im 5 × 5-Bereich um sich herum. Die Ernte landet im Inventar, bei Platzmangel in der Verkaufskiste. |
+
+- Fehlende Materialien sind rot markiert, der Bauen-Knopf ist dann ausgegraut.
+- **Aufstellen:** den Gegenstand in die Hand nehmen und E auf ein freies Grasfeld drücken (nicht auf ein Beet).
+- **Abbauen:** mit Axt oder Spitzhacke auf den Gegenstand schlagen, oder E drücken und „Abbauen“ wählen. Er kommt zurück ins Inventar.
+- Sprinkler spritzen morgens sichtbar Wasser, der Ernte-Bot blinkt mit grünen Augen und rotem Signallicht.
+
+### Krähen
+Ab Tag 5 kommen Krähen, sobald mindestens 8 Pflanzen wachsen. In 45 % der Nächte frisst eine Krähe eine Pflanze, die nicht im Schutzbereich einer Vogelscheuche steht. Die Tageszusammenfassung meldet das.
 
 ---
 
@@ -357,11 +400,9 @@ Samen, Rohrzucker, Werkzeuge und die Zugangskarte kann man nicht verkaufen.
 | **Hacke Pro Max** | 1.000 € | Hackt 3 Beete in einer Reihe, Boden-Bonus +2 |
 | **Gießkanne 2.0** | 350 € | Fasst 25 statt 12 Wasser |
 | **Gießkanne Enterprise Edition** | 1.100 € | Fasst 40 Wasser, gießt 3 Beete in einer Reihe |
-| **Feld-Erweiterung** auf 6 × 4 | 250 € | 24 Beete |
-| **Feld-Erweiterung** auf 8 × 6 | 650 € | 48 Beete |
-| **Feld-Erweiterung** auf 12 × 8 | 1.400 € | 96 Beete |
+| **Altmetall** (1× oder 5×) | 30 € | Für Sprinkler und Ernte-Bots, wenn die Spitzhacke nicht genug findet |
 
-Zu teure Angebote sind ausgegraut. Das Feld wächst sofort, denn Grau „kennt jemanden“, der rodet. Fragen sind unerwünscht.
+Zu teure Angebote sind ausgegraut. Mehr Ackerfläche gibt es nicht zu kaufen, die musst du dir selbst roden.
 
 ### Reden
 Grau gibt Story-Hinweise, die zum Fortschritt passen, und danach immer einen von sechs Spieltipps:
@@ -379,13 +420,13 @@ Beendet das Gespräch.
 
 ## Mitarbeiter: ehemalige IT-Leute einstellen
 
-Die KI hat nicht nur dich ersetzt. Ab **Tag 3** steht morgens immer wieder jemand am Feldrand neben deiner Hütte und sucht Arbeit. Am Tag 3 kommt garantiert jemand, danach jeden Morgen mit 35 % Wahrscheinlichkeit, solange das Team nicht voll ist. Über Bewerber erhebt sich ein kleines Ausrufezeichen. Wer an einem Tag nicht eingestellt wird, zieht am nächsten Morgen weiter.
+Die KI hat nicht nur dich ersetzt. Ab **Tag 3** steht morgens immer wieder jemand am Weg neben deiner Hütte und sucht Arbeit. Am Tag 3 kommt garantiert jemand, danach jeden Morgen mit 35 % Wahrscheinlichkeit, solange das Team nicht voll ist. Über Bewerber erhebt sich ein kleines Ausrufezeichen. Wer an einem Tag nicht eingestellt wird, zieht am nächsten Morgen weiter.
 
 **So funktioniert es:**
 1. Mit dem Bewerber reden. Er erzählt seine Geschichte, nennt seine Fähigkeit und seinen Tageslohn.
 2. **Einstellen**, **Ablehnen** oder **Später** wählen.
 3. Höchstens **3 Mitarbeiter** gleichzeitig. Jede Rolle gibt es nur einmal im Team.
-4. Eingestellte Leute stehen östlich vom Feld. Spricht man sie an, erzählen sie von ihrer Arbeit. Man kann sie auch **entlassen**: „Du… machst mich deprecated? Ausgerechnet du?“
+4. Eingestellte Leute stehen beim Brunnen. Spricht man sie an, erzählen sie von ihrer Arbeit. Man kann sie auch **entlassen**: „Du… machst mich deprecated? Ausgerechnet du?“
 5. **Löhne werden jeden Morgen fällig.** Reicht das Geld nicht, kündigt die Person: „Ohne Gehalt kein Commit.“
 
 | Rolle | Lohn pro Tag | Fähigkeit | Hintergrund |
@@ -398,7 +439,7 @@ Die KI hat nicht nur dich ersetzt. Ab **Tag 3** steht morgens immer wieder jeman
 
 Jede Rolle hat drei mögliche Namen, die zufällig gewählt werden. Im Tagebuch zeigt der Abschnitt „Dein Team“ alle Mitarbeiter mit Lohn und Fähigkeit.
 
-**Abwägen:** Ein Team aus drei Leuten kostet 75–95 € pro Tag. Das lohnt sich erst, wenn das Feld groß genug ist und die Verarbeitung läuft.
+**Abwägen:** Ein Team aus drei Leuten kostet 75–95 € pro Tag. Das lohnt sich erst, wenn genug Beete gerodet sind und die Verarbeitung läuft.
 
 ---
 
@@ -407,8 +448,8 @@ Jede Rolle hat drei mögliche Namen, die zufällig gewählt werden. Im Tagebuch 
 - **24 Plätze.** Die erste Reihe (Plätze 1–10) ist die Hotbar.
 - Gleiche Items mit gleicher Qualität stapeln sich bis 99. Werkzeuge und die Zugangskarte stapeln sich nicht.
 - Im **Inventar** (I) klickt oder tippt man zwei Felder nacheinander an, um sie zu tauschen.
-- Unten im Inventar steht eine Detailansicht mit Name, Qualität, Beschreibung und Stückwert, dazu die aktuellen Werkzeug- und Feldstufen.
-- **Startausrüstung:** Hacke, Gießkanne (voll), 6 Guarana-Samen, 6 Mate-Samen, 3 Rohrzucker und 120 €.
+- Unten im Inventar steht eine Detailansicht mit Name, Qualität, Beschreibung und Stückwert, dazu die aktuellen Werkzeugstufen und die Zahl deiner Beete.
+- **Startausrüstung:** Hacke, Gießkanne (voll), Axt, Spitzhacke, 6 Guarana-Samen, 6 Mate-Samen, 3 Rohrzucker und 120 €.
 
 ---
 
@@ -421,11 +462,12 @@ E auf das Bett, dann „Schlafen“ bestätigen. Danach passiert in dieser Reihe
 3. Gegossene Pflanzen wachsen um einen Tag.
 4. Der neue Tag beginnt. Bei einem Saisonwechsel sterben unpassende Pflanzen ab.
 5. Das Wetter wird ausgewürfelt. Regen gießt alle Beete.
-6. Die Mitarbeiter bekommen ihren Lohn und erledigen ihre Morgenarbeit: ernten, gießen.
-7. Vielleicht steht ein neuer Bewerber am Feldrand.
-8. Die Energie wird aufgefüllt: 100 % bei Schlafen vor Mitternacht, 75 % danach.
-9. Du wachst in der Hütte auf.
-10. Das **Spiel wird automatisch gespeichert**.
+6. Die Farm-Automatik läuft: Krähen (falls keine Vogelscheuche schützt), Sprinkler gießen, Ernte-Bots ernten, und neue Hindernisse wachsen nach.
+7. Die Mitarbeiter bekommen ihren Lohn und erledigen ihre Morgenarbeit: ernten, gießen.
+8. Vielleicht steht ein neuer Bewerber am Weg.
+9. Die Energie wird aufgefüllt: 100 % bei Schlafen vor Mitternacht, 75 % danach.
+10. Du wachst in der Hütte auf.
+11. Das **Spiel wird automatisch gespeichert**.
 
 ### Tageszusammenfassung
 Sie zeigt:
@@ -523,7 +565,7 @@ Die Wirtschaft ist bewusst knapp kalkuliert. Sie zwingt zum Planen:
 - **Engpässe:** Jede Maschine schafft höchstens 5 Portionen pro Durchgang. Die Kaffeekette braucht drei Maschinen hintereinander. Energie gibt es nur durch Schlaf oder Trinken der eigenen Produkte.
 - **Laufende Kosten:** Mitarbeiter kosten 20–35 € pro Tag.
 - **Jahreszeiten-Planung:** Arabica früh im Frühling pflanzen, Mate vor dem Sommer bevorraten, Robusta als Herbst-Kaffee, Tee läuft das ganze Jahr.
-- **Langfristige Ziele:** Upgrades bis 1.100 € und Feld-Erweiterungen bis 1.400 €.
+- **Langfristige Ziele:** Upgrades bis 1.100 €, die ganze Farm roden und mit Sprinklern und Ernte-Bots automatisieren. Altmetall ist dabei der knappe Rohstoff.
 
 ---
 
@@ -531,7 +573,7 @@ Die Wirtschaft ist bewusst knapp kalkuliert. Sie zwingt zum Planen:
 
 - **Eine Datei:** `index.html`, ohne Abhängigkeiten, läuft offline. Diese README beschreibt den Stand der Datei.
 - **Aufbau des JavaScript:**
-  - Konstanten und Spieldaten (`ITEMS`, `CROPS`, `MACHINES`, `ROLES`, `TOOLS`, `CLUES`)
+  - Konstanten und Spieldaten (`ITEMS`, `CROPS`, `MACHINES`, `ROLES`, `TOOLS`, `CLUES`, `DEBRIS`, `CRAFT`)
   - Hilfsfunktionen und Inventar-Logik (`Inv`)
   - `Sprites`: prozedurale Pixel-Art, die zwischengespeichert wird
   - `Sfx`: Web-Audio-Effekte
@@ -544,6 +586,6 @@ Die Wirtschaft ist bewusst knapp kalkuliert. Sie zwingt zum Planen:
 - **Gebietswechsel:** unsichtbare Übergangsfelder am Kartenrand. Betritt die Spielfigur eines, wird sie mit kurzer Abblende in das Nachbargebiet versetzt.
 - **Game-Loop:** `requestAnimationFrame`. Die Spielfläche skaliert auf die Fenstergröße, ab doppelter Größe in ganzzahligen Schritten. `imageSmoothingEnabled = false` und `image-rendering: pixelated` halten die Pixel scharf.
 - **Licht:** eine eigene Dunkelheits-Ebene, aus der jede Lichtquelle per radialem Verlauf ein Loch schneidet. Darüber kommt ein additiver Farbschimmer (warm für Laternen, grün für OBELISK).
-- **Speichern:** `localStorage` unter dem Schlüssel `deprecated-farm-save-v2`, automatisch beim Schlafen. Lesen und Schreiben stehen in `try/catch`. Fehlen in einem alten Spielstand Felder, werden sie mit Standardwerten ergänzt.
-- **Sound:** generierte Effekte für Hacken, Gießen, Säen, Ernten, Münzen, Türen, Maschinen, Dialog-Tippen, Trinken, Schlafen, Hinweise und Gruselmomente. Der Ton startet erst nach der ersten Eingabe, wie es Browser verlangen, und lässt sich im Pausemenü abschalten.
+- **Speichern:** `localStorage` unter dem Schlüssel `deprecated-farm-save-v3`, automatisch beim Schlafen. Lesen und Schreiben stehen in `try/catch`. Fehlen in einem alten Spielstand Felder, werden sie mit Standardwerten ergänzt. Beete, Hindernisse und aufgestellte Gegenstände werden mit ihren Koordinaten gespeichert.
+- **Sound:** generierte Effekte für Hacken, Holzhacken, Steinschlagen, umfallende Bäume, Gießen, Säen, Ernten, Münzen, Türen, Maschinen, Dialog-Tippen, Trinken, Schlafen, Hinweise und Gruselmomente. Der Ton startet erst nach der ersten Eingabe, wie es Browser verlangen, und lässt sich im Pausemenü abschalten.
 - **Sprache:** Alle Texte sind auf Deutsch.

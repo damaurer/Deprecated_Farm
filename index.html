@@ -118,7 +118,7 @@ button:focus{outline:none}
 <div id="hud" class="hidden">
   <div id="hud-left" class="panel"><div id="hud-date"></div><div id="hud-weather"></div></div>
   <div id="hud-right" class="panel"><div id="hud-time">06:00</div><div id="hud-money">0 €</div><div id="energy"><div id="energy-fill"></div></div></div>
-  <div id="hud-buttons"><button data-hud="inv" title="Inventar (I)">🎒</button><button data-hud="journal" title="Tagebuch (J)">📓</button><button data-hud="pause" title="Pause (Esc)">☰</button></div>
+  <div id="hud-buttons"><button data-hud="inv" title="Inventar (I)">🎒</button><button data-hud="journal" title="Tagebuch (J)">📓</button><button data-hud="craft" title="Bauen (B)">🔨</button><button data-hud="pause" title="Pause (Esc)">☰</button></div>
   <div id="itemname"></div>
   <div id="prompt" class="panel hidden"></div>
   <div id="hotbar" class="panel"></div>
@@ -154,7 +154,7 @@ const TIME_RATE = 1.6;         // Spielminuten pro Echtzeitsekunde
 const DAY_START = 360;         // 06:00
 const DAY_END = 1560;          // 02:00 (nächster Tag)
 const SEASON_DAYS = 10;
-const SAVE_KEY = 'deprecated-farm-save-v2';
+const SAVE_KEY = 'deprecated-farm-save-v3';
 const INV_SIZE = 24, HOTBAR = 10;
 const FIELD = { x: 9, y: 10, mw: 12, mh: 8, levels: [[4, 3], [6, 4], [8, 6], [12, 8]], cost: [0, 250, 650, 1400] };
 const FIGURE = { x: 36, y: 22 };
@@ -193,6 +193,17 @@ const ITEMS = {
   mate:         { name: 'Mate-Blätter', price: 8, desc: 'Bitter, ehrlich, koffeinhaltig.' },
   zucker:       { name: 'Rohrzucker', type: 'ingredient', desc: 'Für den Sirup der Energydrinks. Gibt es beim Händler.' },
   energy:       { name: 'Null-Pointer-Energy', price: 55, energy: 50, desc: 'Guarana- und Mate-Extrakt, Rohrzuckersirup, Zitronensäure, Kohlensäure. Referenziert nichts, bewirkt alles. Trinken: +50 Energie.' },
+  axe:          { name: 'Axt', type: 'tool', stack: 1, desc: 'Fällt Bäume, spaltet Baumstümpfe und umgestürzte Stämme. Gibt Holz.' },
+  pickaxe:      { name: 'Spitzhacke', type: 'tool', stack: 1, desc: 'Zerschlägt Steine und Felsen. Gibt Stein und manchmal Altmetall. Baut auch platzierte Gegenstände wieder ab.' },
+  holz:         { name: 'Holz', price: 2, desc: 'Baumaterial. Aus Bäumen, Stümpfen und Stämmen.' },
+  stein:        { name: 'Stein', price: 2, desc: 'Baumaterial. Aus Steinen und Felsen.' },
+  fasern:       { name: 'Pflanzenfasern', price: 1, desc: 'Aus Unkraut. Gut für Kompost und Vogelscheuchen.' },
+  altmetall:    { name: 'Altmetall (E-Schrott)', price: 10, desc: 'Rostige Platinen, Kupferdraht, alte Gehäuse – im Boden der Farm vergraben. Wer hat das hier verbuddelt?' },
+  duenger:      { name: 'Kompost-Dünger', type: 'fertilizer', desc: 'Auf ein gehacktes Beet streuen: bessere Qualität für alles, was dort wächst. Bleibt im Boden.' },
+  sprinkler:    { name: 'Sprinkler „cron“', type: 'place', desc: 'Gießt jeden Morgen die 4 angrenzenden Beete (oben, unten, links, rechts).' },
+  sprinkler2:   { name: 'Sprinkler „cron Pro“', type: 'place', desc: 'Gießt jeden Morgen alle 8 umliegenden Beete.' },
+  scarecrow:    { name: 'Vogelscheuche „Firewall“', type: 'place', desc: 'Hält Krähen fern: schützt Pflanzen im Umkreis von 6 Feldern.' },
+  harvester:    { name: 'Ernte-Bot „Webhook“', type: 'place', desc: 'Erntet jeden Morgen alle reifen Pflanzen im 5×5-Bereich um sich herum und legt sie in dein Inventar (bei Platzmangel in die Verkaufskiste).' },
   keycard:      { name: 'Rostige Zugangskarte', type: 'key', stack: 1, desc: 'Aufdruck: OBELISK GmbH – Archiv. Zugangsstufe 1.' }
 };
 
@@ -203,7 +214,26 @@ const CROPS = {
   guarana: { name: 'Guarana', seed: 'seed_guarana', cost: 15, stages: [1, 1, 1], regrow: 0, yield: 'guarana', min: 1, max: 2, seasons: [0, 1, 2], leaf: '#3f7a3a', leaf2: '#2f5f2f', pack: '#b8322a', draw: 'guarana' },
   mate:    { name: 'Mate', seed: 'seed_mate', cost: 12, stages: [1, 1, 1], regrow: 0, yield: 'mate', min: 1, max: 2, seasons: [0, 2, 3], leaf: '#7fa84a', leaf2: '#5f8a3a', pack: '#a8b84a', draw: 'mate' }
 };
-const SHOP_ITEMS = [{ id: 'zucker', cost: 4 }];
+const SHOP_ITEMS = [{ id: 'zucker', cost: 4 }, { id: 'altmetall', cost: 30 }];
+
+// Hindernisse auf der Farm
+const DEBRIS = {
+  tree:    { name: 'Baum', tool: 'axe', hp: 5, drops: [['holz', 4, 6]], into: 'stump' },
+  stump:   { name: 'Baumstumpf', tool: 'axe', hp: 3, drops: [['holz', 2, 3]] },
+  log:     { name: 'Umgestürzter Baum', tool: 'axe', hp: 6, w: 2, drops: [['holz', 7, 10]] },
+  rock:    { name: 'Stein', tool: 'pickaxe', hp: 2, drops: [['stein', 1, 2], ['altmetall', 0, 1, .15]] },
+  boulder: { name: 'Felsbrocken', tool: 'pickaxe', hp: 6, drops: [['stein', 5, 7], ['altmetall', 1, 3]] },
+  weeds:   { name: 'Unkraut', tool: null, hp: 1, drops: [['fasern', 1, 2]] }
+};
+// Bau-Rezepte
+const CRAFT = [
+  { out: 'duenger', n: 2, in: [['fasern', 3], ['holz', 1]] },
+  { out: 'scarecrow', n: 1, in: [['holz', 15], ['fasern', 10], ['altmetall', 1]] },
+  { out: 'sprinkler', n: 1, in: [['altmetall', 2], ['stein', 6], ['holz', 2]] },
+  { out: 'sprinkler2', n: 1, in: [['altmetall', 5], ['stein', 10], ['holz', 5]] },
+  { out: 'harvester', n: 1, in: [['altmetall', 10], ['holz', 15], ['stein', 10]] }
+];
+const HOUSE_ZONE = { x0: 2, y0: 2, x1: 14, y1: 14 };
 
 // Ehemalige IT-Leute, die man einstellen kann
 const ROLES = {
@@ -465,6 +495,21 @@ const Sprites = {
         case 'oolong': glass('#c8882a', '#e0a84a'); break;
         case 'schwarztee': glass('#8a3a1a', '#a85a2a'); break;
         case 'zucker': P(3, 4, 10, 11, '#d8c9a3'); P(3, 4, 10, 2, '#b8a47a'); P(5, 2, 6, 2, '#b8a47a'); P(5, 8, 6, 4, '#c8a060'); P(6, 9, 1, 1, '#f0e6cc'); P(8, 10, 1, 1, '#f0e6cc'); P(9, 8, 1, 1, '#f0e6cc'); break;
+        case 'axe':
+          for (let i = 0; i < 10; i++) P(2 + i, 13 - i, 2, 2, i % 3 ? '#8a6238' : '#6e4c2a');
+          P(9, 1, 3, 7, '#9aa4ab'); P(12, 2, 2, 5, '#7c868d'); P(9, 1, 3, 1, '#c3ccd2'); break;
+        case 'pickaxe':
+          for (let i = 0; i < 10; i++) P(3 + i, 13 - i, 2, 2, i % 3 ? '#8a6238' : '#6e4c2a');
+          P(5, 2, 10, 2, '#9aa4ab'); P(4, 3, 2, 3, '#7c868d'); P(14, 3, 2, 3, '#7c868d'); P(6, 2, 8, 1, '#c3ccd2'); break;
+        case 'holz': P(1, 7, 14, 6, '#7a5434'); P(1, 7, 14, 1, '#9a7048'); P(12, 7, 3, 6, '#c8a070'); P(13, 9, 1, 2, '#8a6238'); P(3, 3, 10, 5, '#6b4a2e'); P(10, 3, 3, 5, '#b8905e'); break;
+        case 'stein': P(3, 6, 10, 7, '#7a7e82'); P(4, 4, 7, 3, '#8a8e92'); P(4, 4, 5, 1, '#aab0b4'); P(9, 10, 3, 2, '#5d6266'); break;
+        case 'fasern': for (let i = 0; i < 6; i++) P(3 + i * 2, 2 + (i % 2) * 2, 1, 12 - (i % 2) * 2, i % 2 ? '#7fa84a' : '#5f8a3a'); P(3, 9, 11, 2, '#c8b88a'); break;
+        case 'altmetall': P(2, 4, 12, 9, '#2f6a4a'); P(2, 4, 12, 1, '#3f8a5a'); P(4, 6, 3, 3, '#1a1a1a'); P(9, 6, 3, 2, '#c9a54a'); P(8, 10, 5, 1, '#c9a54a'); P(4, 11, 2, 1, '#c9a54a'); P(12, 8, 2, 4, '#8a5a32'); P(1, 12, 4, 2, '#8a5a32'); break;
+        case 'duenger': P(3, 3, 10, 12, '#6b4a2e'); P(3, 3, 10, 2, '#8a6240'); P(5, 7, 6, 4, '#3a281b'); P(6, 8, 1, 1, '#7fa84a'); P(9, 9, 1, 1, '#7fa84a'); break;
+        case 'sprinkler': case 'sprinkler2': { const c1 = id === 'sprinkler' ? '#9aa4ab' : '#d8b45a', c2 = id === 'sprinkler' ? '#6a7378' : '#a8843a';
+          P(3, 9, 10, 5, c2); P(3, 9, 10, 1, c1); P(7, 4, 2, 6, c1); P(5, 3, 6, 2, c2); P(2, 1, 1, 2, '#7fc6e8'); P(13, 1, 1, 2, '#7fc6e8'); P(7, 0, 2, 1, '#7fc6e8'); break; }
+        case 'scarecrow': P(7, 4, 2, 11, '#6b4a2e'); P(2, 7, 12, 2, '#6b4a2e'); P(5, 6, 6, 5, '#6b2f3a'); P(5, 1, 6, 4, '#d8c9a3'); P(4, 1, 8, 1, '#3a281b'); P(6, 2, 1, 1, '#1a1a1a'); P(9, 2, 1, 1, '#1a1a1a'); P(6, 8, 4, 1, '#f2b35a'); break;
+        case 'harvester': P(3, 5, 10, 8, '#7a8288'); P(3, 5, 10, 1, '#9aa2a8'); P(5, 7, 6, 3, '#14181b'); P(6, 8, 1, 1, '#5fe08a'); P(9, 8, 1, 1, '#5fe08a'); P(7, 2, 2, 3, '#5a6268'); P(7, 1, 2, 1, '#e04a3a'); P(3, 13, 3, 2, '#2a2e33'); P(10, 13, 3, 2, '#2a2e33'); break;
         case 'hoe':
           for (let i = 0; i < 10; i++) P(2 + i, 13 - i, 2, 2, i % 3 ? '#8a6238' : '#6e4c2a');
           P(9, 1, 6, 3, '#9aa4ab'); P(12, 1, 3, 7, '#7c868d'); P(9, 1, 6, 1, '#c3ccd2'); break;
@@ -601,6 +646,9 @@ class Sfx {
       case 'beep': this.tone(1200, .05, 'square', .08); break;
       case 'deny': this.tone(300, .1, 'square', .1); this.tone(200, .2, 'square', .1, 0, .1); break;
       case 'unlock': this.tone(800, .06, 'square', .1); this.tone(1200, .12, 'square', .1, 0, .07); this.noise(.15, .2, 1500, 'highpass', .1); break;
+      case 'chop': this.noise(.1, .45, 900); this.tone(220, .08, 'square', .12, -80); break;
+      case 'mine': this.noise(.08, .4, 3000, 'highpass'); this.tone(660, .06, 'square', .08, -200); break;
+      case 'fall': this.noise(.5, .45, 300); this.tone(80, .4, 'triangle', .25, -30); break;
       case 'buy': this.tone(700, .05, 'square', .1); this.tone(1050, .1, 'square', .1, 0, .05); break;
     }
   }
@@ -659,6 +707,7 @@ class GameMap {
   }
   objAt(x, y, game) {
     if (x < 0 || y < 0 || x >= this.w || y >= this.h) return null;
+    if (game && game.dynAt) { const d = game.dynAt(this.id, x, y); if (d) return d; }
     const c = this.grid[y * this.w + x]; if (!c) return null;
     const arr = Array.isArray(c) ? c : [c];
     for (let i = arr.length - 1; i >= 0; i--) { const o = arr[i]; if (!o.active || o.active(game)) return o; }
@@ -821,11 +870,12 @@ function mkMachines() { const o = {}; for (const k in MACHINES) o[k] = mkMachine
 function newState() {
   const inv = new Array(INV_SIZE).fill(null);
   inv[0] = { id: 'hoe', n: 1, q: 0 }; inv[1] = { id: 'can', n: 1, q: 0 };
-  inv[2] = { id: 'seed_guarana', n: 6, q: 0 }; inv[3] = { id: 'seed_mate', n: 6, q: 0 }; inv[4] = { id: 'zucker', n: 3, q: 0 };
+  inv[2] = { id: 'axe', n: 1, q: 0 }; inv[3] = { id: 'pickaxe', n: 1, q: 0 };
+  inv[4] = { id: 'seed_guarana', n: 6, q: 0 }; inv[5] = { id: 'seed_mate', n: 6, q: 0 }; inv[6] = { id: 'zucker', n: 3, q: 0 };
   return {
     v: 1, day: 1, time: DAY_START, money: 120, energy: 100, maxEnergy: 100, inv, sel: 0,
-    hoeLv: 0, canLv: 0, water: CAN_CAP[0], fieldLv: 0,
-    field: new Array(FIELD.mw * FIELD.mh).fill(null),
+    hoeLv: 0, canLv: 0, water: CAN_CAP[0],
+    field: {}, debris: [], placed: [],
     machines: mkMachines(),
     bin: [], flags: {}, clues: [], totalEarned: 0, weather: 'klar', workers: [], candidate: null,
     map: 'house', px: 3 * TS + 8, py: 3 * TS + 12, dir: 'down', talk: 0
@@ -887,21 +937,24 @@ class Game {
       s.workers = d.workers || []; s.candidate = d.candidate || null;
       s.flags = d.flags || {}; s.clues = d.clues || []; s.bin = d.bin || [];
       if (!Array.isArray(s.inv) || s.inv.length !== INV_SIZE) s.inv = base.inv;
-      if (!Array.isArray(s.field) || s.field.length !== FIELD.mw * FIELD.mh) s.field = base.field;
+      if (!s.field || Array.isArray(s.field)) s.field = {};
+      if (!Array.isArray(s.debris)) s.debris = null;
+      if (!Array.isArray(s.placed)) s.placed = [];
       return s;
     } catch (e) { return null; }
   }
   startNew() {
-    this.state = newState(); this.enterPlay();
+    this.state = newState(); this.rebuildDyn(); this.state.debris = this.genDebris(1); this.enterPlay();
     this.ui.dialog({ name: 'Tag 1', text: [
       'Die Abfindung ist fast weg. Übrig sind 120 €, eine Hacke, eine Gießkanne, ein paar Guarana- und Mate-Samen und drei Tüten Rohrzucker. Willkommen auf Grundstück 7.',
-      'So geht’s: Hacke wählen (Taste 1), vor ein freies Beet stellen und E drücken. Dann Samen wählen und säen. Mit der Gießkanne (Taste 2) gießen – Pflanzen wachsen nur an gegossenen Tagen.',
-      'Die Gießkanne füllst du am Brunnen oder am Teich. Ernte legst du in die Verkaufskiste neben dem Haus – bezahlt wird morgen früh.',
+      'So geht’s: Das Grundstück ist verwildert. Mit der Axt (Taste 3) fällst du Bäume, mit der Spitzhacke (Taste 4) zerschlägst du Steine, Unkraut reißt du mit E aus. Auf freiem Gras hackst du mit der Hacke (Taste 1) Beete, säst und gießt mit der Gießkanne (Taste 2). Pflanzen wachsen nur an gegossenen Tagen.',
+      'Die Gießkanne füllst du am Brunnen oder am Teich. Ernte legst du in die Verkaufskiste neben dem Haus – bezahlt wird morgen früh. Aus Holz, Stein und Altmetall baust du mit B Sprinkler, Vogelscheuchen und mehr.',
       'Mehr Geld bringt die Verarbeitung. Östlich deiner Farm führt der Weg in die alte Firmensiedlung – eine Geisterstadt. Im großen Bürogebäude dort steht eine Werkstatt. Und am Waldrand der Siedlung wartet ein Händler… angeblich schon seit Jahren.',
       'Schlafen speichert das Spiel. Um 2:00 Uhr nachts ist spätestens Schluss – dann fährt dein Körper einfach herunter.'] });
   }
-  continueGame() { const s = this.loadSave(); if (!s) { this.startNew(); return; } this.state = s; this.enterPlay(); this.ui.toast(`Spielstand geladen: ${SEASONS[seasonOf(s.day)]}, Tag ${seasonDay(s.day)}`, 'good'); }
+  continueGame() { const s = this.loadSave(); if (!s) { this.startNew(); return; } this.state = s; if (!s.debris) { s.debris = []; this.rebuildDyn(); s.debris = this.genDebris(1); } this.enterPlay(); this.ui.toast(`Spielstand geladen: ${SEASONS[seasonOf(s.day)]}, Tag ${seasonDay(s.day)}`, 'good'); }
   enterPlay() {
+    this.rebuildDyn();
     this.mode = 'play'; this.figureGone = false; this.particles = []; this.floats = [];
     this.ui.showTitle(false); this.ui.refresh();
   }
@@ -923,8 +976,35 @@ class Game {
   }
   playerTile() { return { x: Math.floor(this.state.px / TS), y: Math.floor((this.state.py - 3) / TS) }; }
   target() { const p = this.playerTile(), d = DIRS[this.state.dir]; return { x: p.x + d[0], y: p.y + d[1] }; }
-  fieldIdx(x, y) { const fx = x - FIELD.x, fy = y - FIELD.y; if (fx < 0 || fy < 0 || fx >= FIELD.mw || fy >= FIELD.mh) return -1; return fy * FIELD.mw + fx; }
-  fieldUnlocked(x, y) { const [w, h] = FIELD.levels[this.state.fieldLv]; const fx = x - FIELD.x, fy = y - FIELD.y; return fx >= 0 && fy >= 0 && fx < w && fy < h; }
+  fieldAt(x, y) { return this.state.field[x + ',' + y] || null; }
+  inHouseZone(x, y) { return x >= HOUSE_ZONE.x0 && x <= HOUSE_ZONE.x1 && y >= HOUSE_ZONE.y0 && y <= HOUSE_ZONE.y1; }
+  // freies Grasfeld auf der Farm (kein Objekt, kein Hindernis)
+  freeGrass(x, y) { const m = this.maps.farm; return m.get(x, y) === 'g' && !m.objAt(x, y, this); }
+  // ---------- dynamische Objekte (Hindernisse, platzierte Gegenstände) ----------
+  rebuildDyn() {
+    const s = this.state; this.dyn = new Map(); this.dynList = [];
+    if (!s) return;
+    for (const d of s.debris || []) { const w = DEBRIS[d.type].w || 1; const o = { kind: 'debris', type: d.type, x: d.x, y: d.y, w, h: 1, solid: true, ref: d }; this.dynList.push(o); for (let i = 0; i < w; i++) this.dyn.set((d.x + i) + ',' + d.y, o); }
+    for (const p of s.placed || []) { const o = { kind: 'placed', type: p.type, x: p.x, y: p.y, w: 1, h: 1, solid: true, ref: p }; this.dynList.push(o); this.dyn.set(p.x + ',' + p.y, o); }
+  }
+  dynAt(mapId, x, y) { return mapId === 'farm' && this.dyn ? this.dyn.get(x + ',' + y) || null : null; }
+  genDebris(scale, count) {
+    const s = this.state, m = this.maps.farm, out = [], taken = new Set();
+    const free = (x, y) => m.get(x, y) === 'g' && !m.objAt(x, y, this) && !this.inHouseZone(x, y) && !taken.has(x + ',' + y) && !(s.field[x + ',' + y]) && !(this.dyn && this.dyn.get(x + ',' + y));
+    const put = (type, x, y) => { const w = DEBRIS[type].w || 1; for (let i = 0; i < w; i++) if (!free(x + i, y)) return false; for (let i = 0; i < w; i++) taken.add((x + i) + ',' + y); out.push({ type, x, y, hp: DEBRIS[type].hp }); return true; };
+    if (count == null) {
+      for (let y = 1; y < m.h - 1; y++) for (let x = 1; x < m.w - 1; x++) {
+        const r = Math.random();
+        if (r < .045) put('tree', x, y); else if (r < .052) put('log', x, y); else if (r < .062) put('boulder', x, y); else if (r < .13) put('rock', x, y); else if (r < .23) put('weeds', x, y);
+      }
+    } else {
+      for (let k = 0, tries = 0; k < count && tries < 200; tries++) {
+        const x = rnd(1, m.w - 2), y = rnd(1, m.h - 2), r = Math.random();
+        if (put(r < .55 ? 'weeds' : r < .85 ? 'rock' : r < .95 ? 'stump' : 'tree', x, y)) k++;
+      }
+    }
+    return out;
+  }
   toast(t, k) { this.ui.toast(t, k); }
   float(x, y, text, col = '#f2e6c0') { this.floats.push({ x, y, text, col, life: 1.4 }); }
   burst(x, y, col, n = 8, sp = 40, grav = 60) { for (let i = 0; i < n; i++) this.particles.push({ x, y, vx: (Math.random() - .5) * sp, vy: -Math.random() * sp, g: grav, life: .5 + Math.random() * .4, col, s: 1 + (Math.random() < .3 ? 1 : 0) }); }
@@ -958,6 +1038,7 @@ class Game {
     if (inp.hit('escape', 'p')) { this.ui.openPause(); return; }
     if (inp.hit('i', 'tab')) { this.ui.openInventory(); return; }
     if (inp.hit('j')) { this.ui.openJournal(); return; }
+    if (inp.hit('b')) { this.ui.openCraft(); return; }
     for (let i = 0; i < 10; i++) if (inp.hit(String((i + 1) % 10))) this.select(i);
     if (inp.wheel) this.select((s.sel + inp.wheel + HOTBAR) % HOTBAR);
 
@@ -1046,7 +1127,7 @@ class Game {
   act() {
     const s = this.state, t = this.target(), map = this.map;
     if (s.map === 'farm') {
-      const i = this.fieldIdx(t.x, t.y), ft = i >= 0 ? s.field[i] : null;
+      const ft = this.fieldAt(t.x, t.y);
       if (ft && ft.crop && !ft.crop.dead && cropInfo(ft.crop).mature) return this.harvest(ft, t);
     }
     const o = map.objAt(t.x, t.y, this);
@@ -1055,9 +1136,52 @@ class Game {
     if (!it) return;
     if (it.id === 'hoe') return this.useHoe(t);
     if (it.id === 'can') return this.useCan(t);
+    if (it.id === 'axe' || it.id === 'pickaxe') { this.sfx.play('error'); return this.toast(it.id === 'axe' ? 'Hier gibt es nichts zu fällen.' : 'Hier gibt es nichts zu zerschlagen.', 'bad'); }
     const def = ITEMS[it.id];
     if (def.type === 'seed') return this.plant(t, it);
+    if (def.type === 'place') return this.place(t, it);
+    if (def.type === 'fertilizer') return this.fertilize(t, it);
     if (def.energy) return this.consume(it);
+  }
+  hitDebris(o) {
+    const s = this.state, d = o.ref, def = DEBRIS[d.type], h = this.held();
+    if (def.tool && (!h || h.id !== def.tool)) { this.sfx.play('error'); return this.toast(`${def.name}: Dafür brauchst du die ${def.tool === 'axe' ? 'Axt' : 'Spitzhacke'}.`, 'bad'); }
+    if (!this.useEnergy(def.tool ? 2 : 1)) return;
+    d.hp--; d.shake = this.t;
+    const cx = o.x * TS + (o.w * TS) / 2, cy = o.y * TS + 8;
+    this.sfx.play(def.tool === 'pickaxe' ? 'mine' : def.tool === 'axe' ? 'chop' : 'plant');
+    this.burst(cx, cy, def.tool === 'pickaxe' ? '#8a8e92' : def.tool === 'axe' ? '#9a7048' : '#5f8a3a', 6);
+    if (d.hp > 0) return;
+    const got = [];
+    for (const [id, a, b, chance] of def.drops) { if (chance && Math.random() > chance) continue; const n = rnd(a, b); if (!n) continue; const left = Inv.add(s.inv, id, n, 0); got.push(`+${n - left} ${ITEMS[id].name}`); if (left) this.toast(`Inventar voll – ${left}× ${ITEMS[id].name} verloren.`, 'bad'); }
+    if (def.into) { d.type = def.into; d.hp = DEBRIS[def.into].hp; this.sfx.play('fall'); }
+    else s.debris.splice(s.debris.indexOf(d), 1);
+    this.rebuildDyn();
+    if (got.length) this.float(cx, o.y * TS - 6, got.join(' '), '#f2e6c0');
+    this.ui.refresh();
+  }
+  place(t, it) {
+    const s = this.state;
+    if (s.map !== 'farm') return this.toast('Das kannst du nur auf deiner Farm aufstellen.', 'bad');
+    if (!this.freeGrass(t.x, t.y) || this.fieldAt(t.x, t.y)) { this.sfx.play('error'); return this.toast('Hier ist kein Platz. Stell es auf freies Gras (nicht auf ein Beet).', 'bad'); }
+    s.placed.push({ type: it.id, x: t.x, y: t.y }); Inv.take(s.inv, it.id, 1, s.sel);
+    this.rebuildDyn(); this.sfx.play('hoe'); this.toast(`${ITEMS[it.id].name} aufgestellt.`, 'good'); this.ui.refresh();
+  }
+  usePlaced(o) {
+    const s = this.state, p = o.ref, def = ITEMS[p.type], h = this.held();
+    const remove = () => {
+      if (!Inv.canAdd(s.inv, p.type, 1, 0)) return this.toast('Kein Platz im Inventar.', 'bad');
+      s.placed.splice(s.placed.indexOf(p), 1); Inv.add(s.inv, p.type, 1, 0); this.rebuildDyn(); this.sfx.play('collect'); this.ui.refresh();
+    };
+    if (h && (h.id === 'pickaxe' || h.id === 'axe')) return remove();
+    this.ui.dialog({ name: def.name, text: def.desc, choices: [{ label: 'OK' }, { label: 'Abbauen', fn: remove }] });
+  }
+  fertilize(t, it) {
+    const ft = this.state.map === 'farm' ? this.fieldAt(t.x, t.y) : null;
+    if (!ft) { this.sfx.play('error'); return this.toast('Dünger gehört auf ein gehacktes Beet.', 'bad'); }
+    if (ft.fert) { this.sfx.play('error'); return this.toast('Hier ist schon gedüngt.', 'bad'); }
+    ft.fert = 1; Inv.take(this.state.inv, it.id, 1, this.state.sel);
+    this.sfx.play('plant'); this.burst(t.x * TS + 8, t.y * TS + 10, '#3a281b', 8); this.ui.refresh();
   }
   toolTiles(t, n) { const d = DIRS[this.state.dir], out = []; for (let i = 0; i < n; i++) out.push({ x: t.x + d[0] * i, y: t.y + d[1] * i }); return out; }
   useHoe(t) {
@@ -1066,15 +1190,13 @@ class Game {
     const cost = s.hoeLv >= 1 ? 1 : 2, tiles = this.toolTiles(t, s.hoeLv >= 2 ? 3 : 1);
     let done = 0, reason = '';
     for (const p of tiles) {
-      const i = this.fieldIdx(p.x, p.y);
-      if (i < 0) { reason = reason || 'Hier kann man nicht hacken. Das Feld liegt südlich vom Haus.'; continue; }
-      if (!this.fieldUnlocked(p.x, p.y)) { reason = reason || 'Zugewuchert. Feld-Erweiterungen gibt es beim Händler.'; continue; }
-      const ft = s.field[i];
+      const ft = this.fieldAt(p.x, p.y);
       if (ft && ft.crop && !ft.crop.dead) { reason = reason || 'Da wächst schon etwas.'; continue; }
       if (ft && !ft.crop) { reason = reason || 'Schon gehackt.'; continue; }
+      if (!ft && !this.freeGrass(p.x, p.y)) { const o = this.map.objAt(p.x, p.y, this); reason = reason || (o && o.kind === 'debris' ? `Da liegt ${DEBRIS[o.type].name === 'Unkraut' ? 'Unkraut' : 'ein Hindernis'} im Weg. Erst wegräumen.` : 'Hier kann man nicht hacken.'); continue; }
       if (!this.useEnergy(cost)) return;
       if (ft && ft.crop && ft.crop.dead) { ft.crop = null; this.float(p.x * TS + 8, p.y * TS, 'entfernt'); }
-      else s.field[i] = { w: s.weather === 'Regen', soil: s.hoeLv, crop: null };
+      else s.field[p.x + ',' + p.y] = { w: s.weather === 'Regen', soil: s.hoeLv, crop: null };
       this.burst(p.x * TS + 8, p.y * TS + 10, '#5e4833', 7);
       done++;
     }
@@ -1087,16 +1209,15 @@ class Game {
     if (s.map !== 'farm') return this.toast('Hier gibt es nichts zu gießen.', 'bad');
     if (s.water <= 0) { this.sfx.play('error'); return this.toast('Die Gießkanne ist leer. Fülle sie am Brunnen oder Teich.', 'bad'); }
     const tiles = this.toolTiles(t, s.canLv >= 2 ? 3 : 1);
-    const todo = tiles.map(p => ({ p, i: this.fieldIdx(p.x, p.y) })).filter(o => o.i >= 0 && s.field[o.i] && !s.field[o.i].w);
+    const todo = tiles.map(p => ({ p, ft: this.fieldAt(p.x, p.y) })).filter(o => o.ft && !o.ft.w);
     if (!todo.length) {
-      const i = this.fieldIdx(t.x, t.y);
       this.sfx.play('error');
-      return this.toast(i >= 0 && s.field[i] ? 'Schon gegossen.' : 'Erst den Boden hacken, dann gießen.', 'bad');
+      return this.toast(this.fieldAt(t.x, t.y) ? 'Schon gegossen.' : 'Erst den Boden hacken, dann gießen.', 'bad');
     }
     if (!this.useEnergy(1)) return;
     for (const o of todo) {
       if (s.water <= 0) break;
-      s.field[o.i].w = true; s.water--;
+      o.ft.w = true; s.water--;
       for (let k = 0; k < 6; k++) this.particles.push({ x: o.p.x * TS + 3 + Math.random() * 10, y: o.p.y * TS + 2, vx: (Math.random() - .5) * 10, vy: 10 + Math.random() * 20, g: 80, life: .35, col: '#7fc6e8', s: 1 });
     }
     this.sfx.play('water'); this.ui.refresh();
@@ -1110,9 +1231,9 @@ class Game {
   }
   plant(t, it) {
     const s = this.state, crop = ITEMS[it.id].crop, d = CROPS[crop];
-    const i = s.map === 'farm' ? this.fieldIdx(t.x, t.y) : -1, ft = i >= 0 ? s.field[i] : null;
+    const ft = s.map === 'farm' ? this.fieldAt(t.x, t.y) : null;
     const fail = m => { this.sfx.play('error'); this.toast(m, 'bad'); };
-    if (!ft) return fail(i >= 0 && this.fieldUnlocked(t.x, t.y) ? 'Erst den Boden hacken.' : 'Hier kann man nichts säen.');
+    if (!ft) return fail(s.map === 'farm' ? 'Erst den Boden hacken.' : 'Hier kann man nichts säen.');
     if (ft.crop) return fail(ft.crop.dead ? 'Erst die vertrocknete Pflanze weghacken.' : 'Da wächst schon etwas.');
     const se = seasonOf(s.day);
     if (!d.seasons.includes(se)) return fail(`${d.name} wächst nicht im ${SEASONS[se]}. (${d.seasons.map(x => SEASONS[x]).join(', ')})`);
@@ -1122,7 +1243,7 @@ class Game {
   }
   // berechnet eine Ernte und setzt die Pflanze zurück (Nachwachsen) bzw. entfernt sie
   rollHarvest(ft) {
-    const d = CROPS[ft.crop.type], n = rnd(d.min, d.max), soil = (ft.soil || 0) + (this.hasRole('qa') ? 1.5 : 0), r = Math.random();
+    const d = CROPS[ft.crop.type], n = rnd(d.min, d.max), soil = (ft.soil || 0) + (ft.fert ? 1 : 0) + (this.hasRole('qa') ? 1.5 : 0), r = Math.random();
     const gold = .05 + .1 * soil, silver = .2 + .1 * soil;
     return { id: d.yield, n, q: r < gold ? 2 : r < gold + silver ? 1 : 0 };
   }
@@ -1151,6 +1272,8 @@ class Game {
       case 'edge': return this.warp(o.to);
       case 'sign': case 'ruin': return this.ui.dialog({ text: o.text });
       case 'bed': return this.ui.dialog({ text: 'Schlafen gehen? Der Tag endet und dein Fortschritt wird gespeichert.', choices: [{ label: 'Schlafen', fn: () => this.sleep(false) }, { label: 'Noch nicht' }] });
+      case 'debris': return this.hitDebris(o);
+      case 'placed': return this.usePlaced(o);
       case 'bin': return this.useBin();
       case 'candidate': return this.talkCandidate();
       case 'worker': return this.talkWorker(o.i);
@@ -1301,6 +1424,42 @@ class Game {
       choices: [{ label: 'Weiter so' }, { label: 'Entlassen', fn: () => this.ui.dialog({ text: `${w.name} sieht dich lange an. „Du… machst mich deprecated? Ausgerechnet du?“`,
         choices: [{ label: 'Ja, leider', fn: () => { s.workers.splice(i, 1); this.toast(`${w.name} packt still die Sachen.`); } }, { label: 'Nein, bleib' }] }) }] });
   }
+  morningFarm(msgs) {
+    const s = this.state;
+    // Krähen
+    const crops = Object.entries(s.field).filter(([, ft]) => ft.crop && !ft.crop.dead);
+    if (s.day >= 5 && crops.length >= 8 && Math.random() < .45) {
+      const scare = s.placed.filter(p => p.type === 'scarecrow');
+      const open = crops.filter(([k]) => { const [x, y] = k.split(',').map(Number); return !scare.some(p => (p.x - x) ** 2 + (p.y - y) ** 2 <= 36); });
+      if (open.length) { const [, ft] = open[rnd(0, open.length - 1)]; msgs.push(`Eine Krähe hat in der Nacht eine ${CROPS[ft.crop.type].name}-Pflanze gefressen. Eine Vogelscheuche hätte geholfen.`); ft.crop = null; }
+      else msgs.push('Die Vogelscheuchen haben die Krähen ferngehalten.');
+    }
+    // Sprinkler
+    let wet = 0;
+    for (const p of s.placed) {
+      if (p.type !== 'sprinkler' && p.type !== 'sprinkler2') continue;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue; if (p.type === 'sprinkler' && dx && dy) continue;
+        const ft = this.fieldAt(p.x + dx, p.y + dy); if (ft && !ft.w) { ft.w = true; wet++; }
+      }
+    }
+    if (wet) msgs.push(`Sprinkler: ${wet} Beete gegossen.`);
+    // Ernte-Bots
+    let n = 0, toBin = 0;
+    for (const p of s.placed) {
+      if (p.type !== 'harvester') continue;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+        const ft = this.fieldAt(p.x + dx, p.y + dy);
+        if (!ft || !ft.crop || ft.crop.dead || !cropInfo(ft.crop).mature) continue;
+        const y = this.rollHarvest(ft); this.afterHarvest(ft); n += y.n;
+        if (Inv.canAdd(s.inv, y.id, y.n, y.q)) Inv.add(s.inv, y.id, y.n, y.q); else { s.bin.push(y); toBin += y.n; }
+      }
+    }
+    if (n) msgs.push(`Ernte-Bot: ${n} Stück geerntet${toBin ? ` (${toBin} in die Verkaufskiste)` : ''}.`);
+    // Neue Hindernisse wachsen nach
+    if (s.debris.length < 180) { this.rebuildDyn(); const add = this.genDebris(1, rnd(2, 5)); s.debris.push(...add); if (add.length) msgs.push(`Über Nacht ist auf der Farm wieder etwas gewachsen (${add.length}× Unkraut, Steine oder Holz).`); }
+    this.rebuildDyn();
+  }
   morningWorkers(msgs) {
     const s = this.state;
     // Löhne
@@ -1313,7 +1472,7 @@ class Game {
     if (wages) msgs.push(`Löhne gezahlt: ${wages} €.`);
     if (this.hasRole('backend')) {
       let n = 0, toBin = 0;
-      for (const ft of s.field) if (ft && ft.crop && !ft.crop.dead && cropInfo(ft.crop).mature) {
+      for (const ft of Object.values(s.field)) if (ft.crop && !ft.crop.dead && cropInfo(ft.crop).mature) {
         const y = this.rollHarvest(ft); this.afterHarvest(ft); n += y.n;
         if (Inv.canAdd(s.inv, y.id, y.n, y.q)) Inv.add(s.inv, y.id, y.n, y.q); else { s.bin.push(y); toBin += y.n; }
       }
@@ -1321,8 +1480,8 @@ class Game {
     }
     if (this.hasRole('sysadmin') && s.weather !== 'Regen') {
       let n = 0;
-      const order = s.field.map((ft, i) => i).filter(i => s.field[i] && !s.field[i].w).sort((a, b) => (s.field[b].crop ? 1 : 0) - (s.field[a].crop ? 1 : 0));
-      for (const i of order) { if (n >= 16) break; s.field[i].w = true; n++; }
+      const order = Object.values(s.field).filter(ft => !ft.w).sort((a, b) => (b.crop ? 1 : 0) - (a.crop ? 1 : 0));
+      for (const ft of order) { if (n >= 16) break; ft.w = true; n++; }
       if (n) msgs.push(`cron: ${n} Beete gegossen.`);
     }
     // Neue Bewerbung?
@@ -1332,7 +1491,7 @@ class Game {
       if (free.length) {
         const role = free[rnd(0, free.length - 1)], R = ROLES[role];
         s.candidate = { role, name: R.names[rnd(0, R.names.length - 1)] };
-        msgs.push(`Am Feldrand neben deiner Hütte wartet jemand: ${s.candidate.name}, ${R.role}. Sucht Arbeit.`);
+        msgs.push(`Am Weg neben deiner Hütte wartet jemand: ${s.candidate.name}, ${R.role}. Sucht Arbeit.`);
       }
     }
   }
@@ -1396,12 +1555,12 @@ class Game {
     s.money -= next.cost; s[key]++; if (tool === 'can') s.water = CAN_CAP[s.canLv];
     this.sfx.play('coin'); this.toast(`Upgrade: ${next.name}`, 'good'); this.ui.refresh(); this.ui.openShop();
   }
-  buyField() {
-    const s = this.state, lv = s.fieldLv + 1; if (lv >= FIELD.levels.length) return;
-    if (s.money < FIELD.cost[lv]) return this.shopMsg('Nicht genug Geld.');
-    s.money -= FIELD.cost[lv]; s.fieldLv = lv; this.sfx.play('coin');
-    this.toast(`Feld erweitert auf ${FIELD.levels[lv].join('×')} Beete. Grau hat über Nacht… nein, sofort gerodet. Unheimlich.`, 'good');
-    this.ui.refresh(); this.ui.openShop();
+  craft(i) {
+    const s = this.state, r = CRAFT[i];
+    if (!r.in.every(([id, n]) => Inv.count(s.inv, id) >= n)) return this.shopMsg('Dir fehlen Materialien.');
+    if (!Inv.canAdd(s.inv, r.out, r.n, 0)) return this.shopMsg('Kein Platz im Inventar.');
+    for (const [id, n] of r.in) Inv.take(s.inv, id, n);
+    Inv.add(s.inv, r.out, r.n, 0); this.sfx.play('collect'); this.toast(`Gebaut: ${r.n}× ${ITEMS[r.out].name}`, 'good'); this.ui.refresh(); this.ui.openCraft();
   }
   shopMsg(m) { this.sfx.play('error'); this.toast(m, 'bad'); }
 
@@ -1415,19 +1574,20 @@ class Game {
     if (this.hasRole('sales') && earned) { const bonus = Math.round(earned * .15); sold.push({ id: null, n: 1, q: 0, v: bonus, label: 'Vertriebs-Bonus (+15 %)' }); earned += bonus; }
     s.bin = []; s.money += earned; s.totalEarned += earned;
     let grown = 0;
-    for (const ft of s.field) if (ft && ft.crop && !ft.crop.dead && ft.w) { const tot = cropTotal(ft.crop.type); if (ft.crop.age < tot) { ft.crop.age++; grown++; } }
+    for (const ft of Object.values(s.field)) if (ft.crop && !ft.crop.dead && ft.w) { const tot = cropTotal(ft.crop.type); if (ft.crop.age < tot) { ft.crop.age++; grown++; } }
     let lost = 0; if (passedOut) { lost = Math.min(150, Math.floor(s.money * .1)); s.money -= lost; }
     const msgs = [];
     const old = seasonOf(s.day); s.day++; const ns = seasonOf(s.day);
     if (ns !== old) {
       let killed = 0;
-      for (const ft of s.field) if (ft && ft.crop && !ft.crop.dead && !CROPS[ft.crop.type].seasons.includes(ns)) { ft.crop.dead = true; killed++; }
+      for (const ft of Object.values(s.field)) if (ft.crop && !ft.crop.dead && !CROPS[ft.crop.type].seasons.includes(ns)) { ft.crop.dead = true; killed++; }
       msgs.push(`Ein neuer Abschnitt beginnt: ${SEASONS[ns]}.`);
       if (killed) msgs.push(`${killed} Pflanze(n) haben den Saisonwechsel nicht überlebt. Weghacken und neu planen.`);
     }
     const rr = Math.random();
     s.weather = s.day <= 2 ? 'klar' : ns === 3 ? (rr < .35 ? 'Schnee' : rr < .6 ? 'Nebel' : 'klar') : (rr < .2 ? 'Regen' : rr < .4 ? 'Nebel' : 'klar');
-    for (const ft of s.field) if (ft) ft.w = s.weather === 'Regen';
+    for (const ft of Object.values(s.field)) ft.w = s.weather === 'Regen';
+    this.morningFarm(msgs);
     if (s.weather === 'Regen') msgs.push('Es regnet. Die Beete sind heute schon gegossen.');
     this.morningWorkers(msgs);
     if (s.day === 3 && this.hasClue(1)) msgs.push('Heute Nacht liegt der Nebel besonders tief…');
@@ -1470,10 +1630,9 @@ class Renderer {
       const ch = map.get(x, y), sx = x * TS - camX, sy = y * TS - camY;
       let img;
       const v = (hash2(x, y, 3) * 3) | 0, vv = hash2(x, y, 5) < .07 ? 3 : v;
-      if (map.id === 'farm' && g.fieldIdx(x, y) >= 0 && ch !== 'T') {
-        const unlocked = (g.mode === 'play') && g.fieldUnlocked(x, y);
-        const ft = unlocked ? s.field[g.fieldIdx(x, y)] : null;
-        img = ft ? Sprites.ground(ft.w ? 'wet' : 'tilled', 0, v) : Sprites.ground(unlocked || g.mode === 'title' && x < FIELD.x + 4 && y < FIELD.y + 3 ? 'open' : 'locked', season, v);
+      const ft = map.id === 'farm' && g.mode === 'play' ? s.field[x + ',' + y] : null;
+      if (ft) {
+        img = Sprites.ground(ft.w ? 'wet' : 'tilled', 0, v);
       } else switch (ch) {
         case 'p': img = Sprites.ground('path', season, v); break;
         case 'w': img = Sprites.water((wf + x + y) % 3); break;
@@ -1486,12 +1645,7 @@ class Renderer {
       }
       ctx.drawImage(img, sx, sy);
       if (ch === 'w' && map.get(x, y - 1) !== 'w') { ctx.fillStyle = '#122530'; ctx.fillRect(sx, sy, TS, 2); }
-    }
-    // Feld-Umriss
-    if (map.id === 'farm' && g.mode === 'play') {
-      const [fw, fh] = FIELD.levels[s.fieldLv];
-      ctx.strokeStyle = 'rgba(242,179,90,.18)'; ctx.lineWidth = 1;
-      ctx.strokeRect(FIELD.x * TS - camX - .5, FIELD.y * TS - camY - .5, fw * TS + 1, fh * TS + 1);
+      if (ft && ft.fert) { ctx.fillStyle = 'rgba(30,20,10,.55)'; ctx.fillRect(sx + 3, sy + 5, 2, 1); ctx.fillRect(sx + 10, sy + 9, 2, 1); ctx.fillRect(sx + 6, sy + 13, 2, 1); }
     }
     // flache Objekte
     for (const o of map.objects) if ((o.kind === 'rug' || o.kind === 'sigil' || o.kind === 'cables') && (!o.active || o.active(g))) this.drawObj(ctx, o, o.x * TS - camX, o.y * TS - camY, s);
@@ -1502,8 +1656,8 @@ class Renderer {
       if (map.get(x, y) === 'T') list.push({ y: (y + 1) * TS, k: 0, x, ty: y });
     }
     if (map.id === 'farm' && g.mode === 'play') {
-      const [fw, fh] = FIELD.levels[s.fieldLv];
-      for (let j = 0; j < fh; j++) for (let i = 0; i < fw; i++) { const ft = s.field[j * FIELD.mw + i]; if (ft && ft.crop) list.push({ y: (FIELD.y + j + 1) * TS - 2, k: 1, ft, x: FIELD.x + i, ty: FIELD.y + j }); }
+      for (let y = y0; y <= Math.min(map.h - 1, y1 + 2); y++) for (let x = x0; x <= x1; x++) { const ft = s.field[x + ',' + y]; if (ft && ft.crop) list.push({ y: (y + 1) * TS - 2, k: 1, ft, x, ty: y }); }
+      for (const o of g.dynList || []) if (o.x * TS > camX - 48 && o.x * TS < camX + W + 16 && o.y * TS > camY - 16 && o.y * TS < camY + H + 40) list.push({ y: (o.y + 1) * TS - 1, k: 2, o });
     }
     for (const o of map.objects) {
       if (o.kind === 'rug' || o.kind === 'sigil' || o.kind === 'cables' || o.kind === 'door' || o.kind === 'edge') continue;
@@ -1662,7 +1816,7 @@ class Renderer {
     }
     // gehaltenes Werkzeug
     const it = pal ? null : this.g.held();
-    if (it && (it.id === 'hoe' || it.id === 'can') && dir !== 'up') {
+    if (it && (it.id === 'hoe' || it.id === 'can' || it.id === 'axe' || it.id === 'pickaxe') && dir !== 'up') {
       const img = Sprites.icon(it.id);
       ctx.save(); ctx.globalAlpha = .95;
       if (dir === 'down') ctx.drawImage(img, x + 2, y - 12 + bob, 8, 8);
@@ -1800,6 +1954,8 @@ class Renderer {
         R(7, 1, 1, 8, '#5f9a4a'); R(8, -1, 1, 1, '#e86a8a');
         break;
       case 'edge': break;
+      case 'debris': this.drawDebris(ctx, o, x, y, s); break;
+      case 'placed': this.drawPlaced(ctx, o, x, y); break;
       case 'sign':
         R(7, 4, 2, 12, '#3b2a1e'); R(1, -2, 14, 8, '#6b4a2e'); R(1, -2, 14, 1, '#8a6240'); R(3, 0, 8, 1, '#2a1d14'); R(3, 2, 6, 1, '#2a1d14'); R(12, 1, 2, 2, '#2a1d14');
         break;
@@ -1894,6 +2050,40 @@ class Renderer {
       ctx.fillStyle = '#6fe3b0'; ctx.fillRect(sx - 1, sy, 3, 1); ctx.fillRect(sx, sy - 1, 1, 3);
     }
   }
+  drawDebris(ctx, o, x, y, s) {
+    const d = o.ref, sh = d.shake && this.g.t - d.shake < .18 ? Math.round(Math.sin((this.g.t - d.shake) * 80) * 1.5) : 0;
+    x += sh; const R = rectFn(ctx, x, y), h = hash2(o.x, o.y, 4);
+    switch (o.type) {
+      case 'tree': ctx.drawImage(Sprites.tree(seasonOf(s.day), (h * 3) | 0), x - 4, y - 16); break;
+      case 'stump': R(3, 7, 10, 8, '#4a3223'); R(3, 6, 10, 3, '#9a7048'); R(5, 7, 6, 1, '#7a5434'); R(7, 7, 2, 1, '#6b4a2e'); R(2, 13, 12, 2, '#3a261b'); break;
+      case 'log':
+        R(1, 5, 30, 9, '#5a3e2b'); R(1, 5, 30, 2, '#6e4c35'); R(1, 12, 30, 2, '#3b281c'); for (let i = 4; i < 28; i += 6) R(i, 8, 3, 1, '#4a3223');
+        R(27, 4, 5, 11, '#9a7048'); R(28, 6, 3, 7, '#7a5434'); R(29, 8, 1, 3, '#5a3e2b'); R(6, 4, 4, 2, '#3d5a34'); R(16, 4, 6, 2, '#2f4a2c'); R(10, 3, 1, 2, '#5f8a3a');
+        break;
+      case 'rock': R(3, 8, 10, 7, '#6b6f73'); R(4, 6, 7, 3, '#7a7e82'); R(4, 6, 5, 1, '#9aa0a4'); R(9, 12, 3, 2, '#55595c'); R(2, 14, 12, 1, 'rgba(0,0,0,.25)'); break;
+      case 'boulder':
+        R(1, 4, 14, 11, '#5d6266'); R(2, 1, 11, 4, '#6b6f73'); R(3, 1, 7, 1, '#8a8f93'); R(2, 5, 4, 2, '#7a7e82'); R(10, 9, 4, 4, '#4a4f53');
+        R(5, 8, 2, 1, '#2f6a4a'); R(6, 9, 1, 1, '#c9a54a'); R(11, 5, 1, 2, '#8a5a32'); R(1, 15, 14, 1, 'rgba(0,0,0,.3)'); break;
+      case 'weeds': { const c1 = seasonOf(s.day) === 3 ? '#7f8c86' : '#4d6b34', c2 = seasonOf(s.day) === 3 ? '#93a19b' : '#5f8a3a';
+        R(4, 7, 1, 8, c1); R(5, 9, 1, 6, c2); R(7, 6, 1, 9, c2); R(8, 8, 1, 7, c1); R(10, 7, 1, 8, c1); R(11, 10, 1, 5, c2); R(3, 6, 2, 1, c2); R(9, 5, 2, 1, c2); break; }
+    }
+    if (d.hp < DEBRIS[o.type].hp && o.type !== 'tree') { R(2, -3, 12, 2, '#0a1012'); R(3, -2, Math.round(10 * d.hp / DEBRIS[o.type].hp), 1, '#f2b35a'); }
+  }
+  drawPlaced(ctx, o, x, y) {
+    const R = rectFn(ctx, x, y), t = this.g.t;
+    switch (o.type) {
+      case 'sprinkler': case 'sprinkler2': { const c1 = o.type === 'sprinkler' ? '#9aa4ab' : '#d8b45a', c2 = o.type === 'sprinkler' ? '#5a6268' : '#a8843a';
+        R(3, 9, 10, 6, c2); R(3, 9, 10, 1, c1); R(7, 4, 2, 6, c1); R(5, 3, 6, 2, c2); R(6, 3, 4, 1, c1);
+        if (this.g.state.time < 420) { const f = Math.floor(t * 8) % 3; R(1 - f, 2 + f, 1, 1, '#7fc6e8'); R(14 + f, 2 + f, 1, 1, '#7fc6e8'); R(7, -f, 2, 1, '#7fc6e8'); } break; }
+      case 'scarecrow':
+        R(7, -4, 2, 20, '#5a3e2b'); R(1, 0, 14, 2, '#5a3e2b'); R(4, -1, 8, 9, '#6b2f3a'); R(4, 6, 8, 1, '#4a2028'); R(6, 1, 4, 2, '#f2b35a');
+        R(5, -9, 6, 6, '#d8c9a3'); R(3, -10, 10, 2, '#3a281b'); R(5, -12, 6, 2, '#3a281b'); R(6, -7, 1, 1, '#1a1a1a'); R(9, -7, 1, 1, '#1a1a1a'); R(6, -5, 4, 1, '#8a6a44');
+        R(0, 1, 2, 3, '#c8b88a'); R(14, 1, 2, 3, '#c8b88a'); break;
+      case 'harvester':
+        R(2, 4, 12, 9, '#7a8288'); R(2, 4, 12, 1, '#9aa2a8'); R(4, 6, 8, 4, '#14181b'); R(5, 7, 2, 2, Math.sin(t * 3) > -.8 ? '#5fe08a' : '#14181b'); R(9, 7, 2, 2, Math.sin(t * 3) > -.8 ? '#5fe08a' : '#14181b');
+        R(7, 0, 2, 4, '#5a6268'); R(7, -1, 2, 1, Math.sin(t * 5) > 0 ? '#e04a3a' : '#5a2a2a'); R(2, 13, 4, 3, '#2a2e33'); R(10, 13, 4, 3, '#2a2e33'); R(0, 7, 2, 4, '#5a6268'); R(14, 7, 2, 4, '#5a6268'); break;
+    }
+  }
   drawMachine(ctx, kind, x, y, m) {
     const t = this.g.t, R = rectFn(ctx, x, y);
     const led = m.ready ? (Math.sin(t * 8) > 0 ? '#5fe08a' : '#1f4a2a') : m.busy ? '#ff8a3a' : '#552222';
@@ -1943,7 +2133,7 @@ class UI {
     this.el.hotbar.addEventListener('click', e => { const s = e.target.closest('.slot'); if (s && this.g.state && !this.blocking()) this.g.select(+s.dataset.i); });
     $('hud-buttons').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b || this.blocking() || this.g.trans) return;
-      if (b.dataset.hud === 'inv') this.openInventory(); else if (b.dataset.hud === 'journal') this.openJournal(); else this.openPause();
+      if (b.dataset.hud === 'inv') this.openInventory(); else if (b.dataset.hud === 'journal') this.openJournal(); else if (b.dataset.hud === 'craft') this.openCraft(); else this.openPause();
     });
     // Dialog
     this.el.dialog.addEventListener('click', e => {
@@ -2029,7 +2219,7 @@ class UI {
     const g = this.g, s = g.state, t = g.target(), map = g.map;
     const key = this.isTouch ? 'E' : 'E';
     if (s.map === 'farm') {
-      const i = g.fieldIdx(t.x, t.y), ft = i >= 0 ? s.field[i] : null;
+      const ft = g.fieldAt(t.x, t.y);
       if (ft && ft.crop && !ft.crop.dead && cropInfo(ft.crop).mature) return `${key}: Ernten`;
     }
     const o = map.objAt(t.x, t.y, g);
@@ -2037,6 +2227,8 @@ class UI {
       const P = { bin: 'Verkaufskiste', well: 'Gießkanne füllen', merchant: 'Mit Grau reden', cart: 'Mit Grau reden', bed: 'Schlafen', lantern: 'Laterne', table: 'Laptop', shelf: 'Regal', window: 'Fenster', fireplace: 'Ofen', cactus: 'Kaktus', board: 'Rezepte lesen', rack: 'Server-Schrank', desk: 'Schreibtisch', cooler: 'Wasserspender', printer: 'Drucker', ficus: 'Ficus', cabinet: 'Aktenschrank', terminal: 'Terminal', note: 'Zettel aufheben', figure: '…', monitor: 'Monitor', shroom: 'Pilz', sign: 'Schild lesen', ruin: 'Ruine ansehen' };
       if (MACHINES[o.kind]) { const m = s.machines[o.kind]; return `${key}: ${MACHINES[o.kind].name}${m.ready ? ' – abholen' : m.busy ? ' – arbeitet (' + fmtDur(m.left) + ')' : ''}`; }
       if (o.kind === 'edge') return `→ ${o.prompt}`;
+      if (o.kind === 'debris') { const D = DEBRIS[o.type], h = g.held(); return D.tool && (!h || h.id !== D.tool) ? `${D.name} – braucht ${D.tool === 'axe' ? 'Axt' : 'Spitzhacke'}` : `${key}: ${D.name} ${D.tool === 'axe' ? 'hacken' : D.tool ? 'zerschlagen' : 'ausreißen'}`; }
+      if (o.kind === 'placed') return `${key}: ${ITEMS[o.type].name}`;
       if (o.kind === 'candidate') return `${key}: Mit ${s.candidate.name} reden (Bewerbung)`;
       if (o.kind === 'worker') return `${key}: ${s.workers[o.i].name}`;
       if (o.kind === 'door' || o.kind === 'exit' || o.kind === 'steeldoor') return `${key}: ${o.prompt}${o.locked && o.locked(g) ? ' (verschlossen)' : ''}`;
@@ -2045,10 +2237,12 @@ class UI {
     const it = g.held(); if (!it) return '';
     if (it.id === 'can' && map.get(t.x, t.y) === 'w') return `${key}: Gießkanne füllen`;
     if (s.map === 'farm') {
-      const i = g.fieldIdx(t.x, t.y);
-      if (i >= 0 && g.fieldUnlocked(t.x, t.y)) {
-        const ft = s.field[i];
-        if (it.id === 'hoe' && (!ft || (ft.crop && ft.crop.dead))) return `${key}: Hacken`;
+      const ft = g.fieldAt(t.x, t.y);
+      if (it.id === 'hoe' && !ft && g.freeGrass(t.x, t.y)) return `${key}: Hacken`;
+      if (ITEMS[it.id].type === 'place' && !ft && g.freeGrass(t.x, t.y)) return `${key}: ${ITEMS[it.id].name} aufstellen`;
+      if (ITEMS[it.id].type === 'fertilizer' && ft && !ft.fert) return `${key}: Düngen`;
+      if (ft) {
+        if (it.id === 'hoe' && ft.crop && ft.crop.dead) return `${key}: Hacken`;
         if (it.id === 'can' && ft && !ft.w) return `${key}: Gießen (${s.water} Wasser)`;
         if (ITEMS[it.id].type === 'seed' && ft && !ft.crop) return `${key}: Säen`;
         if (ft && ft.crop && !ft.crop.dead) { const inf = cropInfo(ft.crop); return `${CROPS[ft.crop.type].name}: noch ${inf.total - ft.crop.age} Tag(e)${ft.w ? '' : ' – durstig!'}`; }
@@ -2117,7 +2311,7 @@ class UI {
         return;
       }
       if (this.panel === 'summary' || this.panel === 'cliff') { if (inp.hit('e', ' ', 'enter', 'escape')) this.closePanel(); return; }
-      if (inp.hit('escape') || (this.panel === 'inv' && inp.hit('i', 'tab')) || (this.panel === 'journal' && inp.hit('j')) || (this.panel === 'pause' && inp.hit('p'))) this.closePanel();
+      if (inp.hit('escape') || (this.panel === 'inv' && inp.hit('i', 'tab')) || (this.panel === 'journal' && inp.hit('j')) || (this.panel === 'craft' && inp.hit('b')) || (this.panel === 'pause' && inp.hit('p'))) this.closePanel();
       return;
     }
     if (this.dlg) {
@@ -2151,7 +2345,7 @@ class UI {
       case 'seed': { const [c, n] = v.split(':'); g.buySeed(c, +n); break; }
       case 'tool': g.buyTool(v); break;
       case 'item': { const [id, n] = v.split(':'); g.buyItem(id, +n); break; }
-      case 'field': g.buyField(); break;
+      case 'craft': g.craft(+v); break;
       case 'sound': g.sfx.on = !g.sfx.on; this.openPause(); break;
       case 'menu': this.closePanel(); g.toTitle(); break;
       case 'journal': this.openJournal(); break;
@@ -2172,9 +2366,19 @@ class UI {
     const f = focus != null ? s.inv[focus] : s.inv[s.sel];
     let det = '<span style="color:var(--dim)">Nichts ausgewählt.</span>';
     if (f) { const d = ITEMS[f.id]; det = `<b>${esc(d.name)}</b>${f.q ? ` <span style="color:${QUALITY[f.q].col}">★ ${QUALITY[f.q].name}</span>` : ''} ×${f.n}<br>${esc(d.desc)}${d.price ? `<br><span class="money">Wert: ${priceOf(f.id, f.q)} € pro Stück</span>` : ''}${f.id === 'can' ? `<br>Wasser: ${s.water}/${CAN_CAP[s.canLv]}` : ''}`; }
-    html += `</div><div class="details">${det}</div><p style="font-size:12px;color:var(--dim)">Werkzeuge: ${TOOLS.hoe[s.hoeLv] ? TOOLS.hoe[s.hoeLv].name : 'Hacke (Basis)'} · ${TOOLS.can[s.canLv] ? TOOLS.can[s.canLv].name : 'Gießkanne (Basis)'} · Feld ${FIELD.levels[s.fieldLv].join('×')}</p>`;
+    html += `</div><div class="details">${det}</div><p style="font-size:12px;color:var(--dim)">Werkzeuge: ${TOOLS.hoe[s.hoeLv] ? TOOLS.hoe[s.hoeLv].name : 'Hacke (Basis)'} · ${TOOLS.can[s.canLv] ? TOOLS.can[s.canLv].name : 'Gießkanne (Basis)'} · ${Object.keys(s.field).length} Beete</p>`;
     this.openPanel('inv', html);
     [...this.el.panel.querySelectorAll('.grid .slot')].forEach((el, i) => { this.fillSlot(el, s.inv[i], i, false); if (i < HOTBAR) el.style.borderColor = '#45605a'; if (this.invPick === i) el.classList.add('pick'); });
+  }
+  openCraft() {
+    const s = this.g.state;
+    let html = `<h2>🔨 Bauen</h2><button class="close" data-a="close">✕</button><p style="font-size:13px">Aus Rohstoffen von der Farm baust du Gegenstände, die dir Arbeit abnehmen. Holz gibt es mit der Axt, Stein und Altmetall mit der Spitzhacke, Fasern aus Unkraut.</p>`;
+    html += `<p style="font-size:12px;color:var(--dim)">Vorrat: ${['holz', 'stein', 'fasern', 'altmetall'].map(id => `${ITEMS[id].name} ${Inv.count(s.inv, id)}`).join(' · ')}</p>`;
+    CRAFT.forEach((r, i) => {
+      const ok = r.in.every(([id, n]) => Inv.count(s.inv, id) >= n);
+      html += `<div class="row"><div class="ic" style="background-image:url(${Sprites.iconURL(r.out)})"></div><div class="info"><b>${r.n > 1 ? r.n + '× ' : ''}${esc(ITEMS[r.out].name)}</b><br><small>${esc(ITEMS[r.out].desc)}</small><br><small>${r.in.map(([id, n]) => `<span style="color:${Inv.count(s.inv, id) >= n ? 'var(--eerie)' : 'var(--bad)'}">${n}× ${esc(ITEMS[id].name)}</span>`).join(' + ')}</small></div><button data-a="craft" data-v="${i}" ${ok ? '' : 'disabled'}>Bauen</button></div>`;
+    });
+    this.openPanel('craft', html);
   }
   openJournal() {
     const s = this.g.state;
@@ -2207,9 +2411,10 @@ class UI {
       <tr><td>1–0 / Mausrad</td><td>Hotbar-Platz wählen (Handy: antippen)</td></tr>
       <tr><td>I / Tab</td><td>Inventar (Plätze tauschen)</td></tr>
       <tr><td>J</td><td>Tagebuch mit Hinweisen</td></tr>
+      <tr><td>B</td><td>Bauen (Sprinkler, Vogelscheuche, Dünger …)</td></tr>
       <tr><td>Esc / P</td><td>Pause</td></tr></table>
       <h3>Kurz erklärt</h3>
-      <p>Hacken → säen → gießen. Pflanzen wachsen nur an Tagen, an denen sie gegossen wurden. Ernte in die Verkaufskiste (Auszahlung über Nacht) oder in der Werkstatt veredeln. Jede Aktion kostet Energie. Spätestens um 2:00 Uhr endet der Tag. Gespeichert wird beim Schlafen.</p>
+      <p>Hindernisse mit Axt und Spitzhacke wegräumen, dann hacken → säen → gießen. Pflanzen wachsen nur an Tagen, an denen sie gegossen wurden. Ernte in die Verkaufskiste (Auszahlung über Nacht) oder in der Werkstatt veredeln. Jede Aktion kostet Energie. Spätestens um 2:00 Uhr endet der Tag. Gespeichert wird beim Schlafen.</p>
       <div class="btns"><button data-a="close">Weiterspielen</button><button data-a="journal">Tagebuch</button><button data-a="sound">Sound: ${g.sfx.on ? 'an' : 'aus'}</button><button data-a="menu">Hauptmenü</button></div>
       <p style="font-size:12px;color:var(--dim)">Hinweis: Fortschritt seit dem letzten Schlafen geht beim Verlassen verloren.</p>`;
     this.openPanel('pause', html);
@@ -2232,9 +2437,6 @@ class UI {
       html += next ? `<b>${esc(next.name)}</b> – ${next.cost} €<br><small>${esc(next.desc)}</small></div><button data-a="tool" data-v="${tool}" ${s.money < next.cost ? 'disabled' : ''}>Kaufen</button>` : `<b>${esc(TOOLS[tool][lv].name)}</b><br><small>Maximale Stufe erreicht.</small></div>`;
       html += `</div>`;
     }
-    html += `<h3>Land</h3>`;
-    const fl = s.fieldLv + 1;
-    html += fl < FIELD.levels.length ? `<div class="row"><div class="ic" style="background-image:url(${Sprites.iconURL('hoe')});opacity:.6"></div><div class="info"><b>Feld-Erweiterung auf ${FIELD.levels[fl].join('×')} Beete</b> – ${FIELD.cost[fl]} €<br><small>Grau „kennt jemanden“, der über Nacht rodet. Fragen unerwünscht.</small></div><button data-a="field" ${s.money < FIELD.cost[fl] ? 'disabled' : ''}>Kaufen</button></div>` : `<p>Dein Feld hat die maximale Größe erreicht.</p>`;
     this.openPanel('shop', html);
   }
   openSummary(r) {
