@@ -8,21 +8,22 @@ Ein gemütlich-düsteres Farming-Browsergame in Pixel-Art-Optik, angelehnt an da
 
 1. [Die Story](#die-story)
 2. [Spielstart und Bedienung](#spielstart-und-bedienung)
-3. [Die Spielwelt: zwei Gebiete](#die-spielwelt-zwei-gebiete)
+3. [Die Spielwelt: drei Gebiete](#die-spielwelt-drei-gebiete)
 4. [Zeit, Energie und Wetter](#zeit-energie-und-wetter)
 5. [Schritt für Schritt: der Spielkreislauf](#schritt-für-schritt-der-spielkreislauf)
 6. [Hindernisse, Rohstoffe und Bauen](#hindernisse-rohstoffe-und-bauen)
-7. [Pflanzen](#pflanzen)
-8. [Qualität](#qualität)
-9. [Verarbeitung in der Werkstatt](#verarbeitung-in-der-werkstatt)
-10. [Verkauf](#verkauf)
-11. [Der Händler und der Shop](#der-händler-und-der-shop)
-12. [Mitarbeiter: ehemalige IT-Leute einstellen](#mitarbeiter-ehemalige-it-leute-einstellen)
-13. [Inventar und Hotbar](#inventar-und-hotbar)
-14. [Tagesende, Schlafen und Speichern](#tagesende-schlafen-und-speichern)
-15. [Der Mystery-Strang: alle Hinweise](#der-mystery-strang-alle-hinweise)
-16. [Wirtschaft: Zahlen im Überblick](#wirtschaft-zahlen-im-überblick)
-17. [Technik](#technik)
+7. [Angeln](#angeln)
+8. [Pflanzen](#pflanzen)
+9. [Qualität](#qualität)
+10. [Verarbeitung in der Werkstatt](#verarbeitung-in-der-werkstatt)
+11. [Verkauf](#verkauf)
+12. [Der Händler und der Shop](#der-händler-und-der-shop)
+13. [Mitarbeiter: ehemalige IT-Leute einstellen](#mitarbeiter-ehemalige-it-leute-einstellen)
+14. [Inventar und Hotbar](#inventar-und-hotbar)
+15. [Tagesende, Schlafen und Speichern](#tagesende-schlafen-und-speichern)
+16. [Der Mystery-Strang: alle Hinweise](#der-mystery-strang-alle-hinweise)
+17. [Wirtschaft: Zahlen im Überblick](#wirtschaft-zahlen-im-überblick)
+18. [Technik](#technik)
 
 ---
 
@@ -30,7 +31,7 @@ Ein gemütlich-düsteres Farming-Browsergame in Pixel-Art-Optik, angelehnt an da
 
 Du warst Softwareentwickler. Dann kam die KI und hat deinen Job übernommen. Du wurdest **„deprecated“**.
 
-Mit deiner Abfindung kaufst du ein verwildertes Grundstück tief in einem dunklen, nebligen Wald: **Grundstück 7**. Dort stehen eine kleine Holzhütte und jede Menge Wildnis: Bäume, umgestürzte Stämme, Felsbrocken, Steine und Unkraut. Alles, was du anbauen willst, musst du dir erst freiräumen. Östlich deiner Farm führt ein Weg in eine verlassene Firmensiedlung: den **OBELISK-Campus Nebelgrund**. Die Einheimischen nennen ihn nur „die Geisterstadt“. Dort stehen zwei alte Bürogebäude und mehrere verfallene Mitarbeiterhäuser der **OBELISK GmbH**. Über diese Firma spricht niemand gern. Dein Plan ist ein Neustart als Bauer: Kaffee, Tee und Energydrinks statt Sprints und Stand-ups.
+Mit deiner Abfindung kaufst du ein verwildertes Grundstück tief in einem dunklen, nebligen Wald: **Grundstück 7**. Dort stehen eine kleine Holzhütte und jede Menge Wildnis: Bäume, umgestürzte Stämme, Felsbrocken, Steine und Unkraut. Alles, was du anbauen willst, musst du dir erst freiräumen. Quer über das Grundstück fließt ein breiter Fluss, im Süden liegt ein alter Steinbruch, auf dem die OBELISK GmbH offenbar ihre ausgemusterte Hardware entsorgt hat. Östlich deiner Farm führt ein Weg über eine Holzbrücke in eine verlassene Firmensiedlung: den **OBELISK-Campus Nebelgrund**. Die Einheimischen nennen ihn nur „die Geisterstadt“. Dort stehen zwei alte Bürogebäude und mehrere verfallene Mitarbeiterhäuser der **OBELISK GmbH**. Über diese Firma spricht niemand gern. Dein Plan ist ein Neustart als Bauer: Kaffee, Tee und Energydrinks statt Sprints und Stand-ups.
 
 Eine Frage lässt dich aber nicht los: **Warum brennt nachts grünes Licht in den Büros?**
 
@@ -89,12 +90,12 @@ Türen öffnen sich auch, wenn man einfach dagegen läuft. Den Übergang zwische
 
 ---
 
-## Die Spielwelt: zwei Gebiete
+## Die Spielwelt: drei Gebiete
 
 Wie in Stardew Valley ist die Welt in **getrennte Gebiete** aufgeteilt. Läuft man auf dem Weg aus dem Bild, wechselt man mit einer kurzen Abblende ins Nachbargebiet.
 
-### Gebiet 1: Grundstück 7 – die Farm (36 × 28 Felder)
-Hier wird nur angebaut. Ringsum steht dichter Wald.
+### Gebiet 1: Grundstück 7 – die Farm (56 × 40 Felder)
+Hier wird angebaut und geangelt. Ringsum steht dichter Wald, von Norden nach Süden fließt ein breiter Fluss quer über das Grundstück.
 
 | Ort | Lage | Funktion |
 |---|---|---|
@@ -102,11 +103,14 @@ Hier wird nur angebaut. Ringsum steht dichter Wald.
 | **Verkaufskiste** | rechts neben der Hütte | Ware einlegen, ausgezahlt wird über Nacht |
 | **Wildnis** | überall | Bäume, Baumstümpfe, umgestürzte Stämme, Steine, Felsbrocken und Unkraut. Jedes freie Grasfeld kann ein Beet werden. Rund um die Hütte ist es beim Start schon frei. |
 | **Brunnen** | östlich der Hütte am Weg | Gießkanne auffüllen |
-| **Teich** | Südosten | Gießkanne auffüllen (Gießkanne halten, E aufs Wasser) |
+| **Fluss** | Osten, von Nord nach Süd | Vier Felder breit, mit Strömung. Gießkanne auffüllen und angeln (Forelle, Zander, Wels …) |
+| **Holzbrücke** | wo der Weg den Fluss kreuzt | Der einzige Weg über den Fluss zur Geisterstadt |
+| **Teich** | Südwesten | Gießkanne auffüllen und angeln (Karpfen …) |
 | **Bewerber-Platz** | am Weg neben der Hütte | Hier warten Leute, die Arbeit suchen |
 | **Mitarbeiter** | beim Brunnen | Eingestellte Leute stehen hier und erzählen von ihrer Arbeit |
 | **Wegweiser** | Ostrand | „→ OBELISK-Campus Nebelgrund“, darunter mit Kreide: „Geisterstadt“ |
-| **Ausgang Ost** | am Weg | Führt in die Geisterstadt |
+| **Ausgang Ost** | am Weg hinter der Brücke | Führt in die Geisterstadt |
+| **Weg nach Süden** | Mitte der Farm, mit Schild „↓ Steinbruch“ | Führt in den Steinbruch |
 
 ### Gebiet 2: Geisterstadt Nebelgrund (40 × 30 Felder)
 Die verlassene Firmensiedlung der OBELISK GmbH.
@@ -124,6 +128,17 @@ Die verlassene Firmensiedlung der OBELISK GmbH.
 | **Ausgang West** | am Weg | Führt zurück zur Farm |
 
 Auf beiden Karten wachsen am Waldrand **Leuchtpilze**, die nachts türkis schimmern.
+
+### Gebiet 3: Steinbruch Nebelgrund (40 × 30 Felder)
+Südlich der Farm, über den Weg in der Mitte erreichbar. Ein grauer Kessel aus Schotter, umgeben von Felswänden. Hier wächst nichts, dafür gibt es Rohstoffe.
+
+| Ort | Funktion |
+|---|---|
+| **Geröll** | Steine, Felsbrocken, **Kupferadern** und **E-Schrott-Haufen** (siehe [Hindernisse](#hindernisse)). Abgebautes Geröll kommt nachts teilweise wieder: Fällt der Bestand unter 75, gehen bis zu 14 neue Brocken ab. |
+| **Baggersee** | Wasser im Südosten: Gießkanne füllen und angeln (zählt wie ein Teich) |
+| **Blechschild** | „OBELISK GmbH – Entsorgungsfläche 3. Hardware ohne Asset-Tag hier abladen.“ |
+| **Zwei Schrotthaufen** | Ausgemusterte Server und Laptops. Zettel: „Training abgeschlossen. Kann weg.“ Auf jedem Laptop steht mit Edding „deprecated“. Die Gehäuse sind noch warm … |
+| **Ausgang Nord** | Zurück zur Farm |
 
 ### Innenräume
 - **Hütte**: Bett, Tisch mit Laptop, Bücherregal, Fenster, Ofen, Teppich, Kaktus.
@@ -163,6 +178,7 @@ Ab Tag 3 wird das Wetter jeden Morgen neu ausgewürfelt:
 
 ### Energie
 - Maximal 100 Energiepunkte.
+- Angeln kostet 3 Energie pro Auswurf.
 - Hacken kostet 2 Energie pro Beet, mit der verbesserten Hacke nur 1. Gießen kostet 1 pro Gießvorgang. Jeder Schlag mit Axt oder Spitzhacke kostet 2, Unkraut ausreißen 1. Säen und Ernten kosten nichts.
 - Bei zu wenig Energie erscheint die Meldung „Dein Akku ist leer“.
 - Energie gibt es nur durch Schlafen oder durch das Trinken eigener Produkte (siehe unten).
@@ -185,7 +201,7 @@ Samen oder Setzling wählen und auf ein gehacktes, leeres Beet E drücken.
 ### Schritt 3 – Gießen
 Gießkanne wählen (Taste 2) und auf ein gehacktes Beet E drücken. Das Beet wird dunkler.
 - Jedes Beet verbraucht 1 Wasser. Die Gießkanne fasst anfangs 12 Wasser.
-- **Auffüllen** am Brunnen, am Teich oder am Wasserspender in der Werkstatt.
+- **Auffüllen** am Brunnen, am Teich, am Fluss, am Baggersee oder am Wasserspender in der Werkstatt.
 - **Pflanzen wachsen nur in Nächten, nach denen sie an dem Tag gegossen waren.** Jeden Morgen trocknen alle Beete wieder aus, außer es regnet.
 
 ### Schritt 4 – Wachsen lassen
@@ -223,6 +239,8 @@ Wie in Stardew Valley ist das Grundstück am Anfang zugewuchert. Wer mehr anbaue
 
 ### Hindernisse
 
+Auf der Farm:
+
 | Hindernis | Werkzeug | Schläge | Ergibt |
 |---|---|---|---|
 | **Baum** | Axt | 5 | 4–6 Holz, danach bleibt ein Baumstumpf stehen |
@@ -232,11 +250,38 @@ Wie in Stardew Valley ist das Grundstück am Anfang zugewuchert. Wer mehr anbaue
 | **Felsbrocken** | Spitzhacke | 6 | 5–7 Stein und 1–3 Altmetall |
 | **Unkraut** | jedes Werkzeug oder die leere Hand | 1 | 1–2 Pflanzenfasern |
 
+Im Steinbruch gibt es Steine und Felsbrocken wie oben und zusätzlich:
+
+| Hindernis | Werkzeug | Schläge | Ergibt |
+|---|---|---|---|
+| **Kupferader** (grün-orange Flecken) | Spitzhacke | 5 | 2–4 Kupfererz und 1–2 Stein |
+| **E-Schrott-Haufen** (alte Platinen, Kabel, Gehäuse) | Spitzhacke | 3 | 2–4 Altmetall |
+
 - Jeder Schlag kostet 2 Energie, Unkraut 1. Das Hindernis wackelt, Splitter fliegen, und über angeschlagenen Hindernissen zeigt ein kleiner Balken, wie viel noch fehlt.
 - Mit dem falschen Werkzeug passiert nichts. Der Hinweis unten sagt, was man braucht, etwa „Felsbrocken – braucht Spitzhacke“.
 - **Altmetall (E-Schrott)** sind alte Platinen und Kupferdraht, die jemand auf dem Grundstück vergraben hat. Wer, verrät das Spiel nicht.
-- **Die Wildnis wächst nach:** Jede Nacht tauchen 2–5 neue Hindernisse auf (meist Unkraut und Steine, manchmal ein Stumpf oder ein junger Baum), aber nie auf Beeten, Wegen oder direkt an der Hütte.
-- Rohstoffe kann man auch verkaufen: Holz und Stein 2 €, Fasern 1 €, Altmetall 10 €. Beim Händler kostet Altmetall 30 €.
+- **Die Wildnis wächst nach:** Jede Nacht tauchen 3–6 neue Hindernisse auf (meist Unkraut und Steine, manchmal ein Stumpf oder ein junger Baum), aber nie auf Beeten, Wegen oder direkt an der Hütte.
+- Rohstoffe kann man auch verkaufen: Holz und Stein 2 €, Fasern 1 €, Altmetall 10 €, Kupfererz 8 €. Beim Händler kostet Altmetall 30 €.
+
+### Farm-Level: Rezepte nach und nach freischalten
+Am Anfang kennst du nur die einfachen Rezepte. Für Arbeit auf der Farm bekommst du **Erfahrungspunkte (EP)**, und mit jedem Farm-Level kommt ein neues Bau-Rezept dazu.
+
+| Tätigkeit | EP |
+|---|---|
+| Unkraut ausreißen | 1 |
+| Stein oder Baumstumpf wegräumen | 2 |
+| Baum, umgestürzten Stamm, Felsbrocken, Kupferader oder E-Schrott-Haufen wegräumen | 4 |
+| Eine Pflanze von Hand ernten | 3 |
+| Einen Fisch fangen | 3 |
+
+| Farm-Level | ab EP | Neu freigeschaltet |
+|---|---|---|
+| 0 | 0 | Kompost-Dünger, Vogelscheuche „Firewall“ |
+| 1 | 40 | Sprinkler „cron“ |
+| 2 | 150 | Sprinkler „cron Pro“ |
+| 3 | 350 | Ernte-Bot „Webhook“ |
+
+Beim Aufstieg ertönt eine kleine Fanfare, ein Hinweis nennt das neue Rezept, und die Tageszusammenfassung erwähnt es noch einmal. Im Bau-Menü stehen oben das aktuelle Level und die EP bis zum nächsten. Gesperrte Rezepte sind abgedunkelt, mit Schloss und „Wird mit Farm-Level X freigeschaltet“.
 
 ### Bau-Menü (B oder 🔨)
 
@@ -244,9 +289,9 @@ Wie in Stardew Valley ist das Grundstück am Anfang zugewuchert. Wer mehr anbaue
 |---|---|---|
 | **Kompost-Dünger** (2 Stück) | 3 Fasern, 1 Holz | Auf ein gehacktes Beet streuen. Der Boden-Bonus steigt dauerhaft um 1, das heißt bessere Qualität. |
 | **Vogelscheuche „Firewall“** | 15 Holz, 10 Fasern, 1 Altmetall | Schützt alle Pflanzen im Umkreis von 6 Feldern vor Krähen |
-| **Sprinkler „cron“** | 2 Altmetall, 6 Stein, 2 Holz | Gießt jeden Morgen die 4 angrenzenden Beete (oben, unten, links, rechts) |
-| **Sprinkler „cron Pro“** | 5 Altmetall, 10 Stein, 5 Holz | Gießt jeden Morgen alle 8 umliegenden Beete |
-| **Ernte-Bot „Webhook“** | 10 Altmetall, 15 Holz, 10 Stein | Erntet jeden Morgen alle reifen Pflanzen im 5 × 5-Bereich um sich herum. Die Ernte landet im Inventar, bei Platzmangel in der Verkaufskiste. |
+| **Sprinkler „cron“** (ab Level 1) | 2 Altmetall, 6 Stein, 2 Holz | Gießt jeden Morgen die 4 angrenzenden Beete (oben, unten, links, rechts) |
+| **Sprinkler „cron Pro“** (ab Level 2) | 5 Altmetall, 3 Kupfererz, 10 Stein, 5 Holz | Gießt jeden Morgen alle 8 umliegenden Beete |
+| **Ernte-Bot „Webhook“** (ab Level 3) | 10 Altmetall, 6 Kupfererz, 15 Holz, 10 Stein | Erntet jeden Morgen alle reifen Pflanzen im 5 × 5-Bereich um sich herum. Die Ernte landet im Inventar, bei Platzmangel in der Verkaufskiste. |
 
 - Fehlende Materialien sind rot markiert, der Bauen-Knopf ist dann ausgegraut.
 - **Aufstellen:** den Gegenstand in die Hand nehmen und E auf ein freies Grasfeld drücken (nicht auf ein Beet).
@@ -255,6 +300,34 @@ Wie in Stardew Valley ist das Grundstück am Anfang zugewuchert. Wer mehr anbaue
 
 ### Krähen
 Ab Tag 5 kommen Krähen, sobald mindestens 8 Pflanzen wachsen. In 45 % der Nächte frisst eine Krähe eine Pflanze, die nicht im Schutzbereich einer Vogelscheuche steht. Die Tageszusammenfassung meldet das.
+
+---
+
+## Angeln
+
+Mit der **Angelrute** (Startausrüstung, Taste 5) kann man überall dort fischen, wo Wasser ist: im Fluss, im Teich und im Baggersee des Steinbruchs.
+
+1. Rute in die Hand nehmen, vor das Wasser stellen. Der Hinweis zeigt „E: Angeln (Fluss)“ oder „E: Angeln (Teich)“.
+2. E drücken: Die Schnur fliegt, die rot-weiße Pose schwimmt im Wasser. Das kostet 3 Energie. Solange die Schnur im Wasser ist, bleibt die Figur stehen.
+3. Warten. Manchmal **zupft** ein Fisch nur kurz (leises Pling, die Pose zuckt). Wer jetzt einholt, hat zu früh angeschlagen.
+4. Beim echten **Biss** taucht die Pose ab, ein ❗ erscheint über dem Kopf, und es klingt deutlich. Jetzt hat man gut eine halbe Sekunde, um E zu drücken.
+5. Zu spät: „Der Fisch hat den Köder geklaut und ist weg.“ Zu früh: „Nichts dran.“
+
+### Fische
+Alles echte heimische Süßwasserarten. Welche beißen, hängt von Gewässer, Jahreszeit und Uhrzeit ab. „Nachts“ heißt ab 20:00 Uhr bis 6:00 Uhr. Bei Regen beißen seltene Fische doppelt so oft.
+
+| Fisch | Preis | Wo | Wann | Häufigkeit |
+|---|---|---|---|---|
+| Rotauge | 12 € | Fluss, Teich | immer | sehr häufig |
+| Flussbarsch | 20 € | Fluss, Teich | immer | häufig |
+| Karpfen | 28 € | Teich | Frühling bis Herbst | häufig |
+| Bachforelle | 35 € | Fluss | Frühling bis Herbst | mittel |
+| Hecht | 55 € | Fluss, Teich | Herbst, Winter, Frühling | selten |
+| Europäischer Aal | 48 € | Fluss, Teich | Sommer und Herbst, nachts | selten |
+| Zander | 60 € | Fluss | ganzjährig, nachts | selten |
+| Wels | 120 € | Fluss | Sommer, nachts | sehr selten |
+
+In 8 % der Fälle hängt statt eines Fisches Müll am Haken: ein **verheddertes LAN-Kabel** (1 €) oder ein **versunkener Router**, der 1 Altmetall bringt. Fische verkauft man über die Verkaufskiste, und jeder Fisch gibt 3 EP.
 
 ---
 
@@ -449,7 +522,7 @@ Jede Rolle hat drei mögliche Namen, die zufällig gewählt werden. Im Tagebuch 
 - Gleiche Items mit gleicher Qualität stapeln sich bis 99. Werkzeuge und die Zugangskarte stapeln sich nicht.
 - Im **Inventar** (I) klickt oder tippt man zwei Felder nacheinander an, um sie zu tauschen.
 - Unten im Inventar steht eine Detailansicht mit Name, Qualität, Beschreibung und Stückwert, dazu die aktuellen Werkzeugstufen und die Zahl deiner Beete.
-- **Startausrüstung:** Hacke, Gießkanne (voll), Axt, Spitzhacke, 6 Guarana-Samen, 6 Mate-Samen, 3 Rohrzucker und 120 €.
+- **Startausrüstung:** Hacke, Gießkanne (voll), Axt, Spitzhacke, Angelrute, 6 Guarana-Samen, 6 Mate-Samen, 3 Rohrzucker und 120 €.
 
 ---
 
@@ -462,7 +535,7 @@ E auf das Bett, dann „Schlafen“ bestätigen. Danach passiert in dieser Reihe
 3. Gegossene Pflanzen wachsen um einen Tag.
 4. Der neue Tag beginnt. Bei einem Saisonwechsel sterben unpassende Pflanzen ab.
 5. Das Wetter wird ausgewürfelt. Regen gießt alle Beete.
-6. Die Farm-Automatik läuft: Krähen (falls keine Vogelscheuche schützt), Sprinkler gießen, Ernte-Bots ernten, und neue Hindernisse wachsen nach.
+6. Die Farm-Automatik läuft: Krähen (falls keine Vogelscheuche schützt), Sprinkler gießen, Ernte-Bots ernten, auf der Farm wachsen neue Hindernisse nach, und im Steinbruch geht neues Geröll ab. Ein Levelaufstieg vom Vortag wird gemeldet.
 7. Die Mitarbeiter bekommen ihren Lohn und erledigen ihre Morgenarbeit: ernten, gießen.
 8. Vielleicht steht ein neuer Bewerber am Weg.
 9. Die Energie wird aufgefüllt: 100 % bei Schlafen vor Mitternacht, 75 % danach.
@@ -573,12 +646,12 @@ Die Wirtschaft ist bewusst knapp kalkuliert. Sie zwingt zum Planen:
 
 - **Eine Datei:** `index.html`, ohne Abhängigkeiten, läuft offline. Diese README beschreibt den Stand der Datei.
 - **Aufbau des JavaScript:**
-  - Konstanten und Spieldaten (`ITEMS`, `CROPS`, `MACHINES`, `ROLES`, `TOOLS`, `CLUES`, `DEBRIS`, `CRAFT`)
+  - Konstanten und Spieldaten (`ITEMS`, `CROPS`, `MACHINES`, `ROLES`, `TOOLS`, `CLUES`, `DEBRIS`, `CRAFT`, `LEVELS`, `FISH`)
   - Hilfsfunktionen und Inventar-Logik (`Inv`)
   - `Sprites`: prozedurale Pixel-Art, die zwischengespeichert wird
   - `Sfx`: Web-Audio-Effekte
   - `Input`: Tastatur, Mausrad und Touch
-  - `GameMap` und `buildMaps()`: die Gebiete Farm und Geisterstadt, die Innenräume und ihre Objekte
+  - `GameMap` und `buildMaps()`: die Gebiete Farm, Geisterstadt und Steinbruch, die Innenräume und ihre Objekte
   - `newState()`: der speicherbare Spielzustand
   - `Game`: Logik und Game-Loop
   - `Renderer`: Canvas-Zeichnen, Licht, Nebel, Wetter
@@ -586,6 +659,6 @@ Die Wirtschaft ist bewusst knapp kalkuliert. Sie zwingt zum Planen:
 - **Gebietswechsel:** unsichtbare Übergangsfelder am Kartenrand. Betritt die Spielfigur eines, wird sie mit kurzer Abblende in das Nachbargebiet versetzt.
 - **Game-Loop:** `requestAnimationFrame`. Die Spielfläche skaliert auf die Fenstergröße, ab doppelter Größe in ganzzahligen Schritten. `imageSmoothingEnabled = false` und `image-rendering: pixelated` halten die Pixel scharf.
 - **Licht:** eine eigene Dunkelheits-Ebene, aus der jede Lichtquelle per radialem Verlauf ein Loch schneidet. Darüber kommt ein additiver Farbschimmer (warm für Laternen, grün für OBELISK).
-- **Speichern:** `localStorage` unter dem Schlüssel `deprecated-farm-save-v3`, automatisch beim Schlafen. Lesen und Schreiben stehen in `try/catch`. Fehlen in einem alten Spielstand Felder, werden sie mit Standardwerten ergänzt. Beete, Hindernisse und aufgestellte Gegenstände werden mit ihren Koordinaten gespeichert.
-- **Sound:** generierte Effekte für Hacken, Holzhacken, Steinschlagen, umfallende Bäume, Gießen, Säen, Ernten, Münzen, Türen, Maschinen, Dialog-Tippen, Trinken, Schlafen, Hinweise und Gruselmomente. Der Ton startet erst nach der ersten Eingabe, wie es Browser verlangen, und lässt sich im Pausemenü abschalten.
+- **Speichern:** `localStorage` unter dem Schlüssel `deprecated-farm-save-v3`, automatisch beim Schlafen. Lesen und Schreiben stehen in `try/catch`. Fehlen in einem alten Spielstand Felder, werden sie mit Standardwerten ergänzt. Beete, Hindernisse (mit ihrem Gebiet) und aufgestellte Gegenstände werden mit ihren Koordinaten gespeichert. Ältere Spielstände werden an die vergrößerte Farm angepasst: Was jetzt im Fluss oder Teich läge, verschwindet, und die neuen Flächen bekommen Wildnis.
+- **Sound:** generierte Effekte für Hacken, Holzhacken, Steinschlagen, umfallende Bäume, Auswerfen, Zupfen und Anbiss beim Angeln, Levelaufstieg, Gießen, Säen, Ernten, Münzen, Türen, Maschinen, Dialog-Tippen, Trinken, Schlafen, Hinweise und Gruselmomente. Der Ton startet erst nach der ersten Eingabe, wie es Browser verlangen, und lässt sich im Pausemenü abschalten.
 - **Sprache:** Alle Texte sind auf Deutsch.

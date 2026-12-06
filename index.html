@@ -198,6 +198,8 @@ const ITEMS = {
   holz:         { name: 'Holz', price: 2, desc: 'Baumaterial. Aus Bäumen, Stümpfen und Stämmen.' },
   stein:        { name: 'Stein', price: 2, desc: 'Baumaterial. Aus Steinen und Felsen.' },
   fasern:       { name: 'Pflanzenfasern', price: 1, desc: 'Aus Unkraut. Gut für Kompost und Vogelscheuchen.' },
+  kupfererz:    { name: 'Kupfererz', price: 8, desc: 'Grün angelaufenes Erz aus den Kupferadern im Steinbruch. Für bessere Sprinkler und den Ernte-Bot.' },
+  rod:          { name: 'Angelrute', type: 'tool', stack: 1, desc: 'Vor Wasser stellen und E drücken. Wenn ein ❗ erscheint, schnell nochmal E drücken.' },
   altmetall:    { name: 'Altmetall (E-Schrott)', price: 10, desc: 'Rostige Platinen, Kupferdraht, alte Gehäuse – im Boden der Farm vergraben. Wer hat das hier verbuddelt?' },
   duenger:      { name: 'Kompost-Dünger', type: 'fertilizer', desc: 'Auf ein gehacktes Beet streuen: bessere Qualität für alles, was dort wächst. Bleibt im Boden.' },
   sprinkler:    { name: 'Sprinkler „cron“', type: 'place', desc: 'Gießt jeden Morgen die 4 angrenzenden Beete (oben, unten, links, rechts).' },
@@ -218,6 +220,8 @@ const SHOP_ITEMS = [{ id: 'zucker', cost: 4 }, { id: 'altmetall', cost: 30 }];
 
 // Hindernisse auf der Farm
 const DEBRIS = {
+  scrap:   { name: 'E-Schrott-Haufen', tool: 'pickaxe', hp: 3, drops: [['altmetall', 2, 4]] },
+  copper:  { name: 'Kupferader', tool: 'pickaxe', hp: 5, drops: [['kupfererz', 2, 4], ['stein', 1, 2]] },
   tree:    { name: 'Baum', tool: 'axe', hp: 5, drops: [['holz', 4, 6]], into: 'stump' },
   stump:   { name: 'Baumstumpf', tool: 'axe', hp: 3, drops: [['holz', 2, 3]] },
   log:     { name: 'Umgestürzter Baum', tool: 'axe', hp: 6, w: 2, drops: [['holz', 7, 10]] },
@@ -227,12 +231,27 @@ const DEBRIS = {
 };
 // Bau-Rezepte
 const CRAFT = [
-  { out: 'duenger', n: 2, in: [['fasern', 3], ['holz', 1]] },
-  { out: 'scarecrow', n: 1, in: [['holz', 15], ['fasern', 10], ['altmetall', 1]] },
-  { out: 'sprinkler', n: 1, in: [['altmetall', 2], ['stein', 6], ['holz', 2]] },
-  { out: 'sprinkler2', n: 1, in: [['altmetall', 5], ['stein', 10], ['holz', 5]] },
-  { out: 'harvester', n: 1, in: [['altmetall', 10], ['holz', 15], ['stein', 10]] }
+  { out: 'duenger', n: 2, lvl: 0, in: [['fasern', 3], ['holz', 1]] },
+  { out: 'scarecrow', n: 1, lvl: 0, in: [['holz', 15], ['fasern', 10], ['altmetall', 1]] },
+  { out: 'sprinkler', n: 1, lvl: 1, in: [['altmetall', 2], ['stein', 6], ['holz', 2]] },
+  { out: 'sprinkler2', n: 1, lvl: 2, in: [['altmetall', 5], ['kupfererz', 3], ['stein', 10], ['holz', 5]] },
+  { out: 'harvester', n: 1, lvl: 3, in: [['altmetall', 10], ['kupfererz', 6], ['holz', 15], ['stein', 10]] }
 ];
+// Farm-Level: Erfahrungspunkte (EP) aus Roden, Ernten und Angeln schalten Bau-Rezepte frei
+const LEVELS = [0, 40, 150, 350];
+// Fische (echte heimische Arten). where: r = Fluss, w = Teich/See
+const FISH = [
+  { id: 'rotauge', name: 'Rotauge', price: 12, where: 'rw', seasons: [0, 1, 2, 3], w: 30, col: ['#9aa6ad', '#c9cfd2', '#c0392b'], desc: 'Häufigster Weißfisch im Süßwasser. Rote Augen, viele Gräten.' },
+  { id: 'barsch', name: 'Flussbarsch', price: 20, where: 'rw', seasons: [0, 1, 2, 3], w: 22, col: ['#6f8a3a', '#b9c46a', '#d9662b'], desc: 'Grün gestreift, rote Flossen, stachelige Rückenflosse.' },
+  { id: 'forelle', name: 'Bachforelle', price: 35, where: 'r', seasons: [0, 1, 2], w: 14, col: ['#8a7a4a', '#d8c08a', '#c0392b'], desc: 'Braucht kaltes, sauerstoffreiches Fließwasser. Rote Punkte mit hellem Rand.' },
+  { id: 'karpfen', name: 'Karpfen', price: 28, where: 'w', seasons: [0, 1, 2], w: 20, col: ['#8a6a2a', '#c9a54a', '#6b4a2e'], desc: 'Gemütlicher Grundfisch aus stillem Wasser. Liebt warme Sommer.' },
+  { id: 'hecht', name: 'Hecht', price: 55, where: 'rw', seasons: [0, 2, 3], w: 7, col: ['#4a6a3a', '#a8b86a', '#2f4a2c'], desc: 'Raubfisch mit Entenschnabel-Maul. Beißt besonders im Herbst und Winter.' },
+  { id: 'zander', name: 'Zander', price: 60, where: 'r', seasons: [0, 1, 2, 3], night: true, w: 8, col: ['#7a8a8a', '#c9d2d2', '#3a4a4a'], desc: 'Nachtaktiver Räuber mit glasigen Augen. Nur nach Einbruch der Dunkelheit.' },
+  { id: 'aal', name: 'Europäischer Aal', price: 48, where: 'rw', seasons: [1, 2], night: true, w: 6, col: ['#3a3a2a', '#6b6b4a', '#2a2a1a'], desc: 'Wandert nachts. Laicht in der Sargassosee – niemand weiß genau, wie er dort hinfindet.' },
+  { id: 'wels', name: 'Wels', price: 120, where: 'r', seasons: [1], night: true, w: 2, col: ['#3a3f3a', '#7a7f6a', '#1a1f1a'], desc: 'Riesiger Bartfisch, im Sommer nachts im tiefen Fluss. Sehr selten.' }
+];
+for (const f of FISH) ITEMS[f.id] = { name: f.name, price: f.price, fish: true, desc: f.desc };
+ITEMS.lankabel = { name: 'Verheddertes LAN-Kabel', price: 1, desc: 'Cat-5e, 30 Meter, unentwirrbar. Irgendwer hat hier ein ganzes Rechenzentrum versenkt.' };
 const HOUSE_ZONE = { x0: 2, y0: 2, x1: 14, y1: 14 };
 
 // Ehemalige IT-Leute, die man einstellen kann
@@ -400,6 +419,19 @@ const Sprites = {
           if (v === 1) { P(3, 5, 3, 2, '#2b2420'); P(10, 11, 2, 1, '#2b2420'); }
           break;
         }
+        case 'gravel': {
+          P(0, 0, 16, 16, '#4d4f4f'); for (let i = 0; i < 26; i++) P(r() * 16 | 0, r() * 16 | 0, 1 + (r() * 2 | 0), 1, r() < .5 ? '#5d6060' : '#3f4141');
+          if (v === 2) { P(4, 9, 3, 2, '#6b6f73'); P(4, 9, 3, 1, '#7a7e82'); } break;
+        }
+        case 'cliff': {
+          P(0, 0, 16, 16, '#3a3d40'); for (let i = 0; i < 6; i++) { const x = r() * 13 | 0, y = r() * 13 | 0; P(x, y, 4, 3, '#45494c'); P(x, y, 4, 1, '#55595c'); }
+          for (let i = 0; i < 3; i++) P(r() * 15 | 0, r() * 15 | 0, 2, 1, '#2c2f31'); break;
+        }
+        case 'cliffFace': { P(0, 0, 16, 16, '#2a2c2e'); P(0, 0, 16, 2, '#4a4d50'); for (let i = 0; i < 4; i++) P(r() * 15 | 0, 3 + r() * 10 | 0, 1, 3 + (r() * 3 | 0), '#1e2022'); P(0, 14, 16, 2, '#1a1c1e'); break; }
+        case 'bridge': {
+          P(0, 0, 16, 16, '#6b4a2e'); for (let y = 0; y < 16; y += 4) { P(0, y, 16, 1, '#4a3223'); P(0, y + 1, 16, 1, '#7a5434'); }
+          P(3 + v * 3, 2, 1, 1, '#2a1a10'); P(11 - v, 10, 1, 1, '#2a1a10'); break;
+        }
         case 'stone': {
           P(0, 0, 16, 16, '#262a2f');
           P(0, 7, 16, 1, '#1e2125'); P(7, 0, 1, 7, '#1e2125'); P(12, 8, 1, 8, '#1e2125');
@@ -471,6 +503,19 @@ const Sprites = {
     return this.get('icon_' + id, () => {
       const [c, g] = makeCanvas(16, 16); const P = rectFn(g, 0, 0);
       const crop = ITEMS[id] && ITEMS[id].crop;
+      const fishDef = FISH.find(f => f.id === id);
+      if (fishDef) {
+        const [a, b, e] = fishDef.col, long = id === 'aal' || id === 'hecht' || id === 'wels';
+        if (id === 'aal') { P(1, 7, 14, 3, a); P(2, 6, 11, 1, b); P(13, 7, 2, 2, '#111'); }
+        else {
+          P(2, 5, long ? 11 : 9, 6, a); P(3, 4, long ? 9 : 7, 8, a); P(3, 9, long ? 9 : 7, 2, b); P(long ? 13 : 11, 6, 2, 4, a);
+          P(0, 4, 2, 3, e); P(0, 9, 2, 3, e); P(1, 6, 1, 4, e); P(long ? 11 : 9, 6, 1, 1, '#111');
+          if (id === 'forelle') { P(5, 6, 1, 1, e); P(7, 8, 1, 1, e); P(4, 8, 1, 1, e); }
+          if (id === 'barsch') { P(5, 4, 1, 6, '#2f4a2c'); P(8, 4, 1, 6, '#2f4a2c'); P(5, 3, 4, 1, e); }
+          if (id === 'wels') { P(13, 10, 3, 1, '#c8b88a'); P(13, 11, 2, 1, '#c8b88a'); }
+        }
+        return c;
+      }
       if (crop) {
         const col = CROPS[crop].pack;
         P(3, 2, 10, 13, '#d8c9a3'); P(3, 2, 10, 1, '#efe3c3'); P(3, 2, 10, 5, col); P(3, 14, 10, 1, '#a8987a');
@@ -495,6 +540,11 @@ const Sprites = {
         case 'oolong': glass('#c8882a', '#e0a84a'); break;
         case 'schwarztee': glass('#8a3a1a', '#a85a2a'); break;
         case 'zucker': P(3, 4, 10, 11, '#d8c9a3'); P(3, 4, 10, 2, '#b8a47a'); P(5, 2, 6, 2, '#b8a47a'); P(5, 8, 6, 4, '#c8a060'); P(6, 9, 1, 1, '#f0e6cc'); P(8, 10, 1, 1, '#f0e6cc'); P(9, 8, 1, 1, '#f0e6cc'); break;
+        case 'rod':
+          for (let i = 0; i < 13; i++) P(2 + i, 14 - i, 1, 1, i < 4 ? '#3a281b' : '#8a6238');
+          P(3, 11, 3, 3, '#5a6268'); P(4, 12, 1, 1, '#c3ccd2'); for (let i = 0; i < 9; i++) P(14, 2 + i, 1, 1, 'rgba(230,230,230,.7)'); P(13, 11, 3, 2, '#e04a3a'); P(13, 13, 3, 1, '#f2f2f2'); break;
+        case 'kupfererz': P(3, 6, 10, 7, '#6b6f73'); P(4, 4, 7, 3, '#7a7e82'); P(5, 6, 3, 2, '#3fa88a'); P(9, 9, 3, 2, '#c87a3a'); P(6, 10, 2, 1, '#3fa88a'); P(10, 5, 2, 1, '#c87a3a'); break;
+        case 'lankabel': for (let i = 0; i < 5; i++) { P(3 + i * 2, 3 + (i % 2) * 3, 2, 8, '#3a7ad8'); } P(2, 6, 12, 2, '#3a7ad8'); P(1, 11, 3, 3, '#c9cfd2'); P(12, 2, 3, 3, '#c9cfd2'); break;
         case 'axe':
           for (let i = 0; i < 10; i++) P(2 + i, 13 - i, 2, 2, i % 3 ? '#8a6238' : '#6e4c2a');
           P(9, 1, 3, 7, '#9aa4ab'); P(12, 2, 2, 5, '#7c868d'); P(9, 1, 3, 1, '#c3ccd2'); break;
@@ -646,6 +696,10 @@ class Sfx {
       case 'beep': this.tone(1200, .05, 'square', .08); break;
       case 'deny': this.tone(300, .1, 'square', .1); this.tone(200, .2, 'square', .1, 0, .1); break;
       case 'unlock': this.tone(800, .06, 'square', .1); this.tone(1200, .12, 'square', .1, 0, .07); this.noise(.15, .2, 1500, 'highpass', .1); break;
+      case 'cast': this.noise(.25, .2, 2500, 'bandpass'); this.tone(900, .2, 'sine', .06, -600); this.noise(.15, .15, 600, 'lowpass', .3); break;
+      case 'nibble': this.tone(500, .04, 'sine', .08); break;
+      case 'bite': this.noise(.2, .35, 800, 'lowpass'); this.tone(880, .08, 'square', .12); this.tone(1175, .1, 'square', .12, 0, .08); break;
+      case 'levelup': [523, 659, 784, 1047].forEach((f, i) => this.tone(f, .14, 'square', .1, 0, i * .09)); break;
       case 'chop': this.noise(.1, .45, 900); this.tone(220, .08, 'square', .12, -80); break;
       case 'mine': this.noise(.08, .4, 3000, 'highpass'); this.tone(660, .06, 'square', .08, -200); break;
       case 'fall': this.noise(.5, .45, 300); this.tone(80, .4, 'triangle', .25, -30); break;
@@ -685,7 +739,7 @@ class Input {
 // =====================================================================
 // KARTEN
 // =====================================================================
-const SOLID_TILES = new Set(['T', 'w', '#', 'W', 'X']);
+const SOLID_TILES = new Set(['T', 'w', 'r', 'C', '#', 'W', 'X']);
 class GameMap {
   constructor(id, w, h, opt = {}) {
     this.id = id; this.w = w; this.h = h; this.indoor = !!opt.indoor; this.style = opt.style || 'office';
@@ -734,19 +788,27 @@ function buildMaps() {
     }
   };
   // ---------- Farm (nur Anbau) ----------
-  const m = new GameMap('farm', 36, 28, { name: 'Grundstück 7' });
+  const m = new GameMap('farm', 56, 40, { name: 'Grundstück 7' });
   forest(m, 7);
-  m.rect(3, 2, 8, 8, 'g'); m.rect(FIELD.x - 1, FIELD.y - 1, FIELD.mw + 2, FIELD.mh + 2, 'g'); m.rect(21, 8, 11, 16, 'g');
-  m.rect(6, 7, 1, 2, 'p'); m.rect(6, 8, 30, 1, 'p'); m.rect(31, 7, 5, 3, 'g'); m.rect(31, 8, 5, 1, 'p'); m.rect(23, 8, 1, 2, 'p');
-  for (let y = 15; y <= 22; y++) for (let x = 23; x <= 31; x++) { const dx = (x - 27) / 3.8, dy = (y - 18.5) / 2.9; if (dx * dx + dy * dy < 1) m.set(x, y, 'w'); }
+  m.rect(3, 2, 8, 8, 'g');
+  // Fluss von Nord nach Süd, mit Brücke am Weg
+  for (let y = 0; y < m.h; y++) { const cx = 45 + Math.round(Math.sin(y * .23) * 1.6 + Math.sin(y * .07 + 1) * 1.2); for (let x = cx - 2; x <= cx + 1; x++) m.set(x, y, 'r'); if (y > 1 && y < m.h - 2) { m.set(cx - 3, y, 'g'); m.set(cx + 2, y, 'g'); } }
+  m.rect(6, 7, 1, 2, 'p'); m.rect(51, 7, 5, 3, 'g'); m.rect(6, 8, 50, 1, 'p'); m.rect(23, 8, 1, 2, 'p');
+  for (let y = 7; y <= 9; y++) for (let x = 38; x < 52; x++) if (m.get(x, y) === 'r') m.set(x, y, 'b');
+  for (let x = 38; x < 52; x++) if (m.get(x, 7) === 'b' || m.get(x, 9) === 'b') m.set(x, 8, 'b');
+  // Weg nach Süden zum Steinbruch
+  m.rect(25, 33, 7, 7, 'g'); m.rect(28, 9, 1, 31, 'p');
+  for (let y = 26; y <= 34; y++) for (let x = 8; x <= 20; x++) { const dx = (x - 14) / 4.6, dy = (y - 30) / 3.4; if (dx * dx + dy * dy < 1) m.set(x, y, 'w'); }
   m.add({ kind: 'house', x: 4, y: 3, w: 5, h: 4 });
   m.add({ kind: 'door', x: 6, y: 6, to: { map: 'house', x: 4, y: 7, dir: 'up' }, prompt: 'Haus betreten' });
   m.add({ kind: 'bin', x: 9, y: 6 });
   m.add({ kind: 'well', x: 23, y: 10 });
-  [[5, 9], [22, 9], [30, 7]].forEach(([x, y]) => m.add({ kind: 'lantern', x, y }));
-  m.add({ kind: 'sign', x: 32, y: 7, text: 'Ein verwittertes Schild: „→ OBELISK-Campus Nebelgrund“. Jemand hat mit Kreide darunter geschrieben: „Geisterstadt“.' });
-  [7, 8, 9].forEach(y => m.add({ kind: 'edge', x: 35, y, solid: false, to: { map: 'town', x: 1, y, dir: 'right' }, prompt: 'Zur Geisterstadt' }));
-  [[14, 23], [3, 14], [27, 4], [33, 20], [19, 25]].forEach(([x, y], i) => { if (m.get(x, y) !== 'T') m.add({ kind: 'shroom', x, y, solid: false, v: i }); });
+  [[5, 9], [22, 9], [30, 7], [38, 9], [51, 7], [29, 22], [27, 36]].forEach(([x, y]) => m.add({ kind: 'lantern', x, y }));
+  m.add({ kind: 'sign', x: 29, y: 36, text: 'Ein Holzschild: „↓ Steinbruch Nebelgrund – Betreten auf eigene Gefahr“. Darunter ein OBELISK-Aufkleber: „Entsorgungsfläche 3“.' });
+  m.add({ kind: 'sign', x: 52, y: 7, text: 'Ein verwittertes Schild: „→ OBELISK-Campus Nebelgrund“. Jemand hat mit Kreide darunter geschrieben: „Geisterstadt“.' });
+  [7, 8, 9].forEach(y => m.add({ kind: 'edge', x: 55, y, solid: false, to: { map: 'town', x: 1, y, dir: 'right' }, prompt: 'Zur Geisterstadt' }));
+  [27, 28, 29].forEach(x => m.add({ kind: 'edge', x, y: 39, solid: false, to: { map: 'quarry', x: x - 9, y: 1, dir: 'down' }, prompt: 'Zum Steinbruch' }));
+  [[14, 23], [3, 14], [27, 4], [33, 20], [19, 25], [52, 30], [36, 35], [4, 36]].forEach(([x, y], i) => { if (m.get(x, y) === 'g') m.add({ kind: 'shroom', x, y, solid: false, v: i % 5 }); });
   m.add({ kind: 'candidate', x: 12, y: 7, active: g => !!(g.mode === 'play' && g.state && g.state.candidate) });
   [0, 1, 2].forEach(i => m.add({ kind: 'worker', x: 22, y: 12 + i * 2, i, active: g => !!(g.mode === 'play' && g.state && g.state.workers && g.state.workers[i]) }));
   maps.farm = m;
@@ -770,9 +832,24 @@ function buildMaps() {
   t.rect(32, 21, 6, 3, 'g');
   t.add({ kind: 'figure', x: FIGURE.x, y: FIGURE.y, solid: false, active: g => nightEvent(g) && !g.figureGone });
   t.add({ kind: 'note', x: FIGURE.x - 2, y: FIGURE.y, solid: false, active: g => nightEvent(g), clue: 4 });
-  [7, 8, 9].forEach(y => t.add({ kind: 'edge', x: 0, y, solid: false, to: { map: 'farm', x: 34, y, dir: 'left' }, prompt: 'Zur Farm' }));
+  [7, 8, 9].forEach(y => t.add({ kind: 'edge', x: 0, y, solid: false, to: { map: 'farm', x: 54, y, dir: 'left' }, prompt: 'Zur Farm' }));
   [[13, 24], [33, 12], [3, 16], [36, 6], [20, 13]].forEach(([x, y], i) => { if (t.get(x, y) !== 'T') t.add({ kind: 'shroom', x, y, solid: false, v: i }); });
   maps.town = t;
+
+  // ---------- Steinbruch ----------
+  const q = new GameMap('quarry', 40, 30, { name: 'Steinbruch Nebelgrund', fill: 'q' });
+  for (let y = 0; y < q.h; y++) for (let x = 0; x < q.w; x++) {
+    const edge = Math.min(x, y, q.w - 1 - x, q.h - 1 - y), n = hash2(x, y, 21);
+    if (edge < 2 || (edge === 2 && n < .55) || (edge === 3 && n < .2)) q.set(x, y, 'C');
+  }
+  q.rect(17, 0, 5, 5, 'q'); q.rect(9, 10, 3, 2, 'C'); q.rect(24, 6, 2, 3, 'C'); q.rect(14, 20, 4, 2, 'C');
+  for (let y = 17; y <= 25; y++) for (let x = 24; x <= 36; x++) { const dx = (x - 30) / 4.2, dy = (y - 21) / 3; if (dx * dx + dy * dy < 1) q.set(x, y, 'w'); }
+  q.add({ kind: 'sign', x: 16, y: 3, text: 'Ein verbeultes Blechschild: „OBELISK GmbH – Entsorgungsfläche 3. Hardware ohne Asset-Tag hier abladen.“ Hier liegt eine Menge Hardware ohne Asset-Tag.' });
+  q.add({ kind: 'dump', x: 5, y: 4, w: 2, h: 1, text: 'Ein Haufen ausgemusterter Server, nass vom Nebel. Auf einem klebt ein Zettel: „Training abgeschlossen. Kann weg.“ Die Gehäuse sind noch warm.' });
+  q.add({ kind: 'dump', x: 32, y: 6, w: 2, h: 1, text: 'Stapelweise Laptops mit Firmenaufkleber. Jemand hat auf jeden einzelnen mit Edding „deprecated“ geschrieben.' });
+  [[16, 1], [22, 1], [20, 14], [8, 24]].forEach(([x, y]) => q.add({ kind: 'lantern', x, y }));
+  [18, 19, 20].forEach(x => q.add({ kind: 'edge', x, y: 0, solid: false, to: { map: 'farm', x: x + 9, y: 38, dir: 'up' }, prompt: 'Zur Farm' }));
+  maps.quarry = q;
 
   // ---------- Innenräume aus Textplänen ----------
   const fromRows = (id, rows, opt) => {
@@ -871,11 +948,12 @@ function newState() {
   const inv = new Array(INV_SIZE).fill(null);
   inv[0] = { id: 'hoe', n: 1, q: 0 }; inv[1] = { id: 'can', n: 1, q: 0 };
   inv[2] = { id: 'axe', n: 1, q: 0 }; inv[3] = { id: 'pickaxe', n: 1, q: 0 };
-  inv[4] = { id: 'seed_guarana', n: 6, q: 0 }; inv[5] = { id: 'seed_mate', n: 6, q: 0 }; inv[6] = { id: 'zucker', n: 3, q: 0 };
+  inv[4] = { id: 'rod', n: 1, q: 0 };
+  inv[5] = { id: 'seed_guarana', n: 6, q: 0 }; inv[6] = { id: 'seed_mate', n: 6, q: 0 }; inv[7] = { id: 'zucker', n: 3, q: 0 };
   return {
     v: 1, day: 1, time: DAY_START, money: 120, energy: 100, maxEnergy: 100, inv, sel: 0,
     hoeLv: 0, canLv: 0, water: CAN_CAP[0],
-    field: {}, debris: [], placed: [],
+    field: {}, debris: [], placed: [], xp: 0, lvl: 0, fished: 0,
     machines: mkMachines(),
     bin: [], flags: {}, clues: [], totalEarned: 0, weather: 'klar', workers: [], candidate: null,
     map: 'house', px: 3 * TS + 8, py: 3 * TS + 12, dir: 'down', talk: 0
@@ -938,24 +1016,24 @@ class Game {
       s.flags = d.flags || {}; s.clues = d.clues || []; s.bin = d.bin || [];
       if (!Array.isArray(s.inv) || s.inv.length !== INV_SIZE) s.inv = base.inv;
       if (!s.field || Array.isArray(s.field)) s.field = {};
-      if (!Array.isArray(s.debris)) s.debris = null;
+      if (!Array.isArray(s.debris)) s.debris = [];
       if (!Array.isArray(s.placed)) s.placed = [];
       return s;
     } catch (e) { return null; }
   }
   startNew() {
-    this.state = newState(); this.rebuildDyn(); this.state.debris = this.genDebris(1); this.enterPlay();
+    this.state = newState(); this.fixWorld(); this.enterPlay();
     this.ui.dialog({ name: 'Tag 1', text: [
-      'Die Abfindung ist fast weg. Übrig sind 120 €, eine Hacke, eine Gießkanne, ein paar Guarana- und Mate-Samen und drei Tüten Rohrzucker. Willkommen auf Grundstück 7.',
-      'So geht’s: Das Grundstück ist verwildert. Mit der Axt (Taste 3) fällst du Bäume, mit der Spitzhacke (Taste 4) zerschlägst du Steine, Unkraut reißt du mit E aus. Auf freiem Gras hackst du mit der Hacke (Taste 1) Beete, säst und gießt mit der Gießkanne (Taste 2). Pflanzen wachsen nur an gegossenen Tagen.',
-      'Die Gießkanne füllst du am Brunnen oder am Teich. Ernte legst du in die Verkaufskiste neben dem Haus – bezahlt wird morgen früh. Aus Holz, Stein und Altmetall baust du mit B Sprinkler, Vogelscheuchen und mehr.',
+      'Die Abfindung ist fast weg. Übrig sind 120 €, eine Hacke, eine Gießkanne, eine alte Angelrute, ein paar Guarana- und Mate-Samen und drei Tüten Rohrzucker. Willkommen auf Grundstück 7.',
+      'So geht’s: Das Grundstück ist verwildert. Mit der Axt (Taste 3) fällst du Bäume, mit der Spitzhacke (Taste 4) zerschlägst du Steine, Unkraut reißt du mit E aus. Roden, Ernten und Angeln bringen Erfahrung – mit jedem Farm-Level schaltest du neue Bau-Rezepte frei. Auf freiem Gras hackst du mit der Hacke (Taste 1) Beete, säst und gießt mit der Gießkanne (Taste 2). Pflanzen wachsen nur an gegossenen Tagen.',
+      'Die Gießkanne füllst du am Brunnen, am Teich oder am Fluss. Im Fluss kannst du mit der Angelrute (Taste 5) auch fischen. Südlich der Farm liegt ein alter Steinbruch mit Stein, Kupfer und E-Schrott. Ernte legst du in die Verkaufskiste neben dem Haus – bezahlt wird morgen früh. Aus Holz, Stein und Altmetall baust du mit B Sprinkler, Vogelscheuchen und mehr.',
       'Mehr Geld bringt die Verarbeitung. Östlich deiner Farm führt der Weg in die alte Firmensiedlung – eine Geisterstadt. Im großen Bürogebäude dort steht eine Werkstatt. Und am Waldrand der Siedlung wartet ein Händler… angeblich schon seit Jahren.',
       'Schlafen speichert das Spiel. Um 2:00 Uhr nachts ist spätestens Schluss – dann fährt dein Körper einfach herunter.'] });
   }
-  continueGame() { const s = this.loadSave(); if (!s) { this.startNew(); return; } this.state = s; if (!s.debris) { s.debris = []; this.rebuildDyn(); s.debris = this.genDebris(1); } this.enterPlay(); this.ui.toast(`Spielstand geladen: ${SEASONS[seasonOf(s.day)]}, Tag ${seasonDay(s.day)}`, 'good'); }
+  continueGame() { const s = this.loadSave(); if (!s) { this.startNew(); return; } this.state = s; this.fixWorld(); if (!Inv.has(s.inv, 'rod')) Inv.add(s.inv, 'rod', 1, 0); this.enterPlay(); this.ui.toast(`Spielstand geladen: ${SEASONS[seasonOf(s.day)]}, Tag ${seasonDay(s.day)}`, 'good'); }
   enterPlay() {
     this.rebuildDyn();
-    this.mode = 'play'; this.figureGone = false; this.particles = []; this.floats = [];
+    this.mode = 'play'; this.figureGone = false; this.particles = []; this.floats = []; this.fishing = null;
     this.ui.showTitle(false); this.ui.refresh();
   }
   toTitle() { this.mode = 'title'; this.ui.closePanel(); this.ui.closeDialog(true); this.ui.showTitle(true); }
@@ -984,23 +1062,52 @@ class Game {
   rebuildDyn() {
     const s = this.state; this.dyn = new Map(); this.dynList = [];
     if (!s) return;
-    for (const d of s.debris || []) { const w = DEBRIS[d.type].w || 1; const o = { kind: 'debris', type: d.type, x: d.x, y: d.y, w, h: 1, solid: true, ref: d }; this.dynList.push(o); for (let i = 0; i < w; i++) this.dyn.set((d.x + i) + ',' + d.y, o); }
-    for (const p of s.placed || []) { const o = { kind: 'placed', type: p.type, x: p.x, y: p.y, w: 1, h: 1, solid: true, ref: p }; this.dynList.push(o); this.dyn.set(p.x + ',' + p.y, o); }
+    for (const d of s.debris || []) { const w = DEBRIS[d.type].w || 1, mp = d.m || 'farm'; const o = { kind: 'debris', type: d.type, m: mp, x: d.x, y: d.y, w, h: 1, solid: true, ref: d }; this.dynList.push(o); for (let i = 0; i < w; i++) this.dyn.set(mp + ':' + (d.x + i) + ',' + d.y, o); }
+    for (const p of s.placed || []) { const o = { kind: 'placed', type: p.type, m: 'farm', x: p.x, y: p.y, w: 1, h: 1, solid: true, ref: p }; this.dynList.push(o); this.dyn.set('farm:' + p.x + ',' + p.y, o); }
   }
-  dynAt(mapId, x, y) { return mapId === 'farm' && this.dyn ? this.dyn.get(x + ',' + y) || null : null; }
-  genDebris(scale, count) {
-    const s = this.state, m = this.maps.farm, out = [], taken = new Set();
-    const free = (x, y) => m.get(x, y) === 'g' && !m.objAt(x, y, this) && !this.inHouseZone(x, y) && !taken.has(x + ',' + y) && !(s.field[x + ',' + y]) && !(this.dyn && this.dyn.get(x + ',' + y));
-    const put = (type, x, y) => { const w = DEBRIS[type].w || 1; for (let i = 0; i < w; i++) if (!free(x + i, y)) return false; for (let i = 0; i < w; i++) taken.add((x + i) + ',' + y); out.push({ type, x, y, hp: DEBRIS[type].hp }); return true; };
+  dynAt(mapId, x, y) { return this.dyn ? this.dyn.get(mapId + ':' + x + ',' + y) || null : null; }
+  // Spielstand an die aktuelle Karte anpassen und fehlende Hindernisse erzeugen
+  fixWorld() {
+    const s = this.state, F = this.maps.farm; this.dyn = null;
+    if (!Array.isArray(s.debris)) s.debris = [];
+    for (const d of s.debris) d.m = d.m || 'farm';
+    const okF = (x, y) => F.get(x, y) === 'g' && !F.objAt(x, y, this);
+    s.debris = s.debris.filter(d => DEBRIS[d.type] && (d.m !== 'farm' || Array.from({ length: DEBRIS[d.type].w || 1 }, (_, i) => i).every(i => okF(d.x + i, d.y))));
+    for (const k of Object.keys(s.field)) { const [x, y] = k.split(',').map(Number); if (!okF(x, y)) delete s.field[k]; }
+    s.placed = s.placed.filter(p => okF(p.x, p.y));
+    this.rebuildDyn();
+    if (!s.debris.some(d => d.m === 'farm')) { s.debris.push(...this.genDebris('farm')); this.rebuildDyn(); }
+    else if (s.mapVer !== 2) { s.debris.push(...this.genDebris('farm').filter(d => d.x >= 34 || d.y >= 26)); this.rebuildDyn(); }
+    s.mapVer = 2;
+    if (!s.debris.some(d => d.m === 'quarry')) { s.debris.push(...this.genDebris('quarry')); this.rebuildDyn(); }
+    if (s.xp == null) s.xp = 0; if (s.lvl == null) s.lvl = 0;
+  }
+  gainXP(n) {
+    const s = this.state; s.xp += n;
+    while (s.lvl < LEVELS.length - 1 && s.xp >= LEVELS[s.lvl + 1]) {
+      s.lvl++;
+      const neu = CRAFT.filter(r => r.lvl === s.lvl).map(r => ITEMS[r.out].name).join(', ');
+      this.sfx.play('levelup'); this.toast(`Farm-Level ${s.lvl}! Neu im Bau-Menü (B): ${neu}`, 'good');
+      s.levelMsg = (s.levelMsg || []).concat(`Farm-Level ${s.lvl} erreicht – freigeschaltet: ${neu}.`);
+    }
+  }
+  genDebris(mapId, count) {
+    const s = this.state, m = this.maps[mapId], out = [], taken = new Set(), farm = mapId === 'farm';
+    const free = (x, y) => m.get(x, y) === (farm ? 'g' : 'q') && !m.objAt(x, y, this) && !taken.has(x + ',' + y)
+      && !(farm && (this.inHouseZone(x, y) || s.field[x + ',' + y])) && !(!farm && y < 5 && x >= 15 && x <= 23);
+    const put = (type, x, y) => { const w = DEBRIS[type].w || 1; for (let i = 0; i < w; i++) if (!free(x + i, y)) return false; for (let i = 0; i < w; i++) taken.add((x + i) + ',' + y); out.push({ m: mapId, type, x, y, hp: DEBRIS[type].hp }); return true; };
+    const pickFarm = r => r < .55 ? 'weeds' : r < .85 ? 'rock' : r < .95 ? 'stump' : 'tree';
+    const pickQuarry = r => r < .5 ? 'rock' : r < .7 ? 'boulder' : r < .85 ? 'scrap' : 'copper';
     if (count == null) {
       for (let y = 1; y < m.h - 1; y++) for (let x = 1; x < m.w - 1; x++) {
         const r = Math.random();
-        if (r < .045) put('tree', x, y); else if (r < .052) put('log', x, y); else if (r < .062) put('boulder', x, y); else if (r < .13) put('rock', x, y); else if (r < .23) put('weeds', x, y);
+        if (farm) { if (r < .045) put('tree', x, y); else if (r < .052) put('log', x, y); else if (r < .062) put('boulder', x, y); else if (r < .13) put('rock', x, y); else if (r < .23) put('weeds', x, y); }
+        else { if (r < .07) put('rock', x, y); else if (r < .1) put('boulder', x, y); else if (r < .125) put('scrap', x, y); else if (r < .145) put('copper', x, y); }
       }
     } else {
-      for (let k = 0, tries = 0; k < count && tries < 200; tries++) {
-        const x = rnd(1, m.w - 2), y = rnd(1, m.h - 2), r = Math.random();
-        if (put(r < .55 ? 'weeds' : r < .85 ? 'rock' : r < .95 ? 'stump' : 'tree', x, y)) k++;
+      for (let k = 0, tries = 0; k < count && tries < 300; tries++) {
+        const x = rnd(1, m.w - 2), y = rnd(1, m.h - 2);
+        if (put((farm ? pickFarm : pickQuarry)(Math.random()), x, y)) k++;
       }
     }
     return out;
@@ -1047,6 +1154,7 @@ class Game {
     this.tickMachines(dt * TIME_RATE);
     if (s.time >= DAY_END) { this.sleep(true); return; }
 
+    this.updateFishing(dt);
     this.movePlayer(dt);
     if (inp.hit('e', ' ', 'enter')) this.act();
 
@@ -1083,6 +1191,7 @@ class Game {
   // ---------- Bewegung ----------
   movePlayer(dt) {
     const s = this.state, a = this.input.axis();
+    if (this.fishing) { this.moving = false; this.walkAnim = 0; return; }
     let dx = a.x, dy = a.y;
     this.moving = !!(dx || dy);
     if (!this.moving) { this.walkAnim = 0; this.bumpT = 0; return; }
@@ -1111,7 +1220,7 @@ class Game {
     return false;
   }
   warp(to) { if (this.trans) return; this.sfx.play('door'); this.trans = { phase: 'out', t: 0, to }; }
-  doWarp(to) { const s = this.state; s.map = to.map; s.px = to.x * TS + 8; s.py = to.y * TS + 12; s.dir = to.dir || 'down'; this.particles = []; this.floats = []; }
+  doWarp(to) { this.fishing = null; const s = this.state; s.map = to.map; s.px = to.x * TS + 8; s.py = to.y * TS + 12; s.dir = to.dir || 'down'; this.particles = []; this.floats = []; }
 
   // ---------- Zeit & Maschinen ----------
   hasRole(r) { return !!(this.state && this.state.workers && this.state.workers.some(w => w.role === r)); }
@@ -1125,6 +1234,7 @@ class Game {
 
   // ---------- Aktionen ----------
   act() {
+    if (this.fishing) return this.reel();
     const s = this.state, t = this.target(), map = this.map;
     if (s.map === 'farm') {
       const ft = this.fieldAt(t.x, t.y);
@@ -1136,12 +1246,49 @@ class Game {
     if (!it) return;
     if (it.id === 'hoe') return this.useHoe(t);
     if (it.id === 'can') return this.useCan(t);
+    if (it.id === 'rod') return this.cast(t);
     if (it.id === 'axe' || it.id === 'pickaxe') { this.sfx.play('error'); return this.toast(it.id === 'axe' ? 'Hier gibt es nichts zu fällen.' : 'Hier gibt es nichts zu zerschlagen.', 'bad'); }
     const def = ITEMS[it.id];
     if (def.type === 'seed') return this.plant(t, it);
     if (def.type === 'place') return this.place(t, it);
     if (def.type === 'fertilizer') return this.fertilize(t, it);
     if (def.energy) return this.consume(it);
+  }
+  isWater(ch) { return ch === 'w' || ch === 'r'; }
+  cast(t) {
+    const s = this.state, ch = this.map.get(t.x, t.y);
+    if (this.map.indoor || !this.isWater(ch)) { this.sfx.play('error'); return this.toast('Zum Angeln musst du vor Wasser stehen: Fluss, Teich oder See.', 'bad'); }
+    if (!this.useEnergy(3)) return;
+    this.fishing = { phase: 'wait', t: 1.2 + Math.random() * 3.8, tx: t.x, ty: t.y, loc: ch, bites: 0 };
+    this.sfx.play('cast'); this.burst(t.x * TS + 8, t.y * TS + 8, '#7fc6e8', 5, 20, 30);
+  }
+  updateFishing(dt) {
+    const f = this.fishing; if (!f) return;
+    f.t -= dt;
+    if (f.phase === 'wait' && f.t <= 0) {
+      // Manchmal nur ein Zupfen, bevor der echte Biss kommt
+      if (f.bites < 2 && Math.random() < .3) { f.bites++; f.t = .6 + Math.random() * 1.2; this.sfx.play('nibble'); f.nib = this.t; return; }
+      f.phase = 'bite'; f.t = .55 + Math.random() * .3; this.sfx.play('bite');
+    } else if (f.phase === 'bite' && f.t <= 0) { this.fishing = null; this.toast('Der Fisch hat den Köder geklaut und ist weg.', 'bad'); }
+  }
+  reel() {
+    const s = this.state, f = this.fishing; this.fishing = null;
+    if (f.phase !== 'bite') { this.sfx.play('error'); return this.toast(f.nib && this.t - f.nib < .5 ? 'Nur ein Zupfen – zu früh angeschlagen!' : 'Zu früh eingeholt. Nichts dran.', 'bad'); }
+    const night = s.time >= 1200 || s.time < 360, season = seasonOf(s.day);
+    let id;
+    if (Math.random() < .08) id = Math.random() < .5 ? 'lankabel' : 'altmetall';
+    else {
+      const pool = FISH.filter(x => x.where.includes(f.loc) && (x.seasons || [0, 1, 2, 3]).includes(season) && (!x.night || night));
+      let r = Math.random() * pool.reduce((a, x) => a + x.w * (s.weather === 'Regen' && x.w < 10 ? 2 : 1), 0);
+      for (const x of pool) { r -= x.w * (s.weather === 'Regen' && x.w < 10 ? 2 : 1); if (r <= 0) { id = x.id; break; } }
+      id = id || pool[0].id;
+    }
+    if (!Inv.canAdd(s.inv, id, 1, 0)) { this.sfx.play('error'); return this.toast('Inventar voll – du lässt den Fang wieder frei.', 'bad'); }
+    Inv.add(s.inv, id, 1, 0); s.fished = (s.fished || 0) + 1;
+    this.sfx.play('collect'); this.burst(f.tx * TS + 8, f.ty * TS + 8, '#7fc6e8', 10, 40, 60);
+    this.float(s.px, s.py - 28, id === 'altmetall' ? 'Ein versunkener Router! +1 Altmetall' : `${ITEMS[id].name}!`, '#bfe3f2');
+    if (ITEMS[id].fish) this.gainXP(3);
+    this.ui.refresh();
   }
   hitDebris(o) {
     const s = this.state, d = o.ref, def = DEBRIS[d.type], h = this.held();
@@ -1154,6 +1301,7 @@ class Game {
     if (d.hp > 0) return;
     const got = [];
     for (const [id, a, b, chance] of def.drops) { if (chance && Math.random() > chance) continue; const n = rnd(a, b); if (!n) continue; const left = Inv.add(s.inv, id, n, 0); got.push(`+${n - left} ${ITEMS[id].name}`); if (left) this.toast(`Inventar voll – ${left}× ${ITEMS[id].name} verloren.`, 'bad'); }
+    this.gainXP(d.type === 'weeds' ? 1 : d.type === 'rock' || d.type === 'stump' ? 2 : 4);
     if (def.into) { d.type = def.into; d.hp = DEBRIS[def.into].hp; this.sfx.play('fall'); }
     else s.debris.splice(s.debris.indexOf(d), 1);
     this.rebuildDyn();
@@ -1186,7 +1334,7 @@ class Game {
   toolTiles(t, n) { const d = DIRS[this.state.dir], out = []; for (let i = 0; i < n; i++) out.push({ x: t.x + d[0] * i, y: t.y + d[1] * i }); return out; }
   useHoe(t) {
     const s = this.state;
-    if (s.map !== 'farm') return this.toast('Hier drinnen gibt es nichts zu hacken.', 'bad');
+    if (s.map !== 'farm') return this.toast(this.map.indoor ? 'Hier drinnen gibt es nichts zu hacken.' : 'Anbauen kannst du nur auf deiner Farm.', 'bad');
     const cost = s.hoeLv >= 1 ? 1 : 2, tiles = this.toolTiles(t, s.hoeLv >= 2 ? 3 : 1);
     let done = 0, reason = '';
     for (const p of tiles) {
@@ -1205,7 +1353,7 @@ class Game {
   }
   useCan(t) {
     const s = this.state, map = this.map;
-    if (map.get(t.x, t.y) === 'w') return this.refill('Teich');
+    if (this.isWater(map.get(t.x, t.y))) return this.refill(map.get(t.x, t.y) === 'r' ? 'Fluss' : 'Teich');
     if (s.map !== 'farm') return this.toast('Hier gibt es nichts zu gießen.', 'bad');
     if (s.water <= 0) { this.sfx.play('error'); return this.toast('Die Gießkanne ist leer. Fülle sie am Brunnen oder Teich.', 'bad'); }
     const tiles = this.toolTiles(t, s.canLv >= 2 ? 3 : 1);
@@ -1251,7 +1399,7 @@ class Game {
   harvest(ft, t) {
     const s = this.state, d = CROPS[ft.crop.type], y = this.rollHarvest(ft);
     if (!Inv.canAdd(s.inv, y.id, y.n, y.q)) { this.sfx.play('error'); return this.toast('Inventar voll! Leg etwas in die Verkaufskiste.', 'bad'); }
-    Inv.add(s.inv, y.id, y.n, y.q); this.afterHarvest(ft);
+    Inv.add(s.inv, y.id, y.n, y.q); this.afterHarvest(ft); this.gainXP(3);
     this.sfx.play('harvest'); this.burst(t.x * TS + 8, t.y * TS + 6, d.leaf, 10);
     this.float(t.x * TS + 8, t.y * TS - 4, `+${y.n} ${ITEMS[y.id].name}${y.q ? ' ★' + QUALITY[y.q].name : ''}`, y.q === 2 ? '#f2c14e' : y.q === 1 ? '#dfe7ea' : '#f2e6c0');
     this.ui.refresh();
@@ -1270,7 +1418,7 @@ class Game {
     switch (o.kind) {
       case 'door': case 'exit': case 'steeldoor': return this.tryDoor(o);
       case 'edge': return this.warp(o.to);
-      case 'sign': case 'ruin': return this.ui.dialog({ text: o.text });
+      case 'sign': case 'ruin': case 'dump': return this.ui.dialog({ text: o.text });
       case 'bed': return this.ui.dialog({ text: 'Schlafen gehen? Der Tag endet und dein Fortschritt wird gespeichert.', choices: [{ label: 'Schlafen', fn: () => this.sleep(false) }, { label: 'Noch nicht' }] });
       case 'debris': return this.hitDebris(o);
       case 'placed': return this.usePlaced(o);
@@ -1457,7 +1605,11 @@ class Game {
     }
     if (n) msgs.push(`Ernte-Bot: ${n} Stück geerntet${toBin ? ` (${toBin} in die Verkaufskiste)` : ''}.`);
     // Neue Hindernisse wachsen nach
-    if (s.debris.length < 180) { this.rebuildDyn(); const add = this.genDebris(1, rnd(2, 5)); s.debris.push(...add); if (add.length) msgs.push(`Über Nacht ist auf der Farm wieder etwas gewachsen (${add.length}× Unkraut, Steine oder Holz).`); }
+    this.rebuildDyn();
+    if (s.debris.filter(d => d.m === 'farm').length < 380) { const add = this.genDebris('farm', rnd(3, 6)); s.debris.push(...add); this.rebuildDyn(); if (add.length) msgs.push(`Über Nacht ist auf der Farm wieder etwas gewachsen (${add.length}× Unkraut, Steine oder Holz).`); }
+    const qc = s.debris.filter(d => d.m === 'quarry').length;
+    if (qc < 75) { const add = this.genDebris('quarry', Math.min(14, 75 - qc)); s.debris.push(...add); if (add.length) msgs.push('Im Steinbruch ist neues Geröll abgegangen.'); }
+    if (s.levelMsg) { msgs.push(...s.levelMsg); s.levelMsg = null; }
     this.rebuildDyn();
   }
   morningWorkers(msgs) {
@@ -1558,6 +1710,7 @@ class Game {
   craft(i) {
     const s = this.state, r = CRAFT[i];
     if (!r.in.every(([id, n]) => Inv.count(s.inv, id) >= n)) return this.shopMsg('Dir fehlen Materialien.');
+    if (r.lvl > s.lvl) return this.shopMsg(`Erst ab Farm-Level ${r.lvl}.`);
     if (!Inv.canAdd(s.inv, r.out, r.n, 0)) return this.shopMsg('Kein Platz im Inventar.');
     for (const [id, n] of r.in) Inv.take(s.inv, id, n);
     Inv.add(s.inv, r.out, r.n, 0); this.sfx.play('collect'); this.toast(`Gebaut: ${r.n}× ${ITEMS[r.out].name}`, 'good'); this.ui.refresh(); this.ui.openCraft();
@@ -1566,7 +1719,7 @@ class Game {
 
   // ---------- Tageswechsel ----------
   sleep(passedOut) {
-    const s = this.state;
+    const s = this.state; this.fishing = null;
     const late = s.time >= 1440;
     this.tickMachines(1800 - s.time);
     let earned = 0; const sold = [];
@@ -1636,6 +1789,10 @@ class Renderer {
       } else switch (ch) {
         case 'p': img = Sprites.ground('path', season, v); break;
         case 'w': img = Sprites.water((wf + x + y) % 3); break;
+        case 'r': img = Sprites.water((Math.floor(g.t * 4) + y * 2 + x) % 3); break;
+        case 'q': img = Sprites.ground('gravel', 0, v); break;
+        case 'C': img = Sprites.ground(map.get(x, y + 1) === 'C' || y === map.h - 1 ? 'cliff' : 'cliffFace', 0, v); break;
+        case 'b': img = Sprites.ground('bridge', 0, v); break;
         case '.': img = Sprites.ground('wood', 0, (y % 2)); break;
         case ',': img = Sprites.ground('carpet', 0, hash2(x, y, 9) < .12 ? 1 : 0); break;
         case 's': img = Sprites.ground('stone', 0, v); break;
@@ -1644,7 +1801,9 @@ class Renderer {
         default: img = Sprites.ground('grass', season, vv);
       }
       ctx.drawImage(img, sx, sy);
-      if (ch === 'w' && map.get(x, y - 1) !== 'w') { ctx.fillStyle = '#122530'; ctx.fillRect(sx, sy, TS, 2); }
+      if ((ch === 'w' || ch === 'r') && !this.g.isWater(map.get(x, y - 1)) && map.get(x, y - 1) !== 'b') { ctx.fillStyle = '#122530'; ctx.fillRect(sx, sy, TS, 2); }
+      if (ch === 'r' && hash2(x, y, Math.floor(g.t * 3)) < .12) { ctx.fillStyle = 'rgba(200,230,240,.35)'; ctx.fillRect(sx + (hash2(x, y, 8) * 12 | 0), sy + (hash2(x, y, 9) * 14 | 0), 3, 1); }
+      if (ch === 'b') { const up = map.get(x, y - 1) !== 'b', dn = map.get(x, y + 1) !== 'b'; ctx.fillStyle = '#3a261b'; if (up) ctx.fillRect(sx, sy, TS, 2); if (dn) ctx.fillRect(sx, sy + 13, TS, 3); ctx.fillStyle = '#8a6238'; if (up) ctx.fillRect(sx, sy, TS, 1); if (dn) ctx.fillRect(sx, sy + 13, TS, 1); }
       if (ft && ft.fert) { ctx.fillStyle = 'rgba(30,20,10,.55)'; ctx.fillRect(sx + 3, sy + 5, 2, 1); ctx.fillRect(sx + 10, sy + 9, 2, 1); ctx.fillRect(sx + 6, sy + 13, 2, 1); }
     }
     // flache Objekte
@@ -1657,7 +1816,9 @@ class Renderer {
     }
     if (map.id === 'farm' && g.mode === 'play') {
       for (let y = y0; y <= Math.min(map.h - 1, y1 + 2); y++) for (let x = x0; x <= x1; x++) { const ft = s.field[x + ',' + y]; if (ft && ft.crop) list.push({ y: (y + 1) * TS - 2, k: 1, ft, x, ty: y }); }
-      for (const o of g.dynList || []) if (o.x * TS > camX - 48 && o.x * TS < camX + W + 16 && o.y * TS > camY - 16 && o.y * TS < camY + H + 40) list.push({ y: (o.y + 1) * TS - 1, k: 2, o });
+    }
+    if (g.mode === 'play') {
+      for (const o of g.dynList || []) if (o.m === map.id && o.x * TS > camX - 48 && o.x * TS < camX + W + 16 && o.y * TS > camY - 16 && o.y * TS < camY + H + 40) list.push({ y: (o.y + 1) * TS - 1, k: 2, o });
     }
     for (const o of map.objects) {
       if (o.kind === 'rug' || o.kind === 'sigil' || o.kind === 'cables' || o.kind === 'door' || o.kind === 'edge') continue;
@@ -1677,6 +1838,16 @@ class Renderer {
     if (g.mode === 'play' && !g.ui.blocking()) {
       const t = g.target(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1;
       ctx.strokeRect(t.x * TS - camX + .5, t.y * TS - camY + .5, TS - 1, TS - 1);
+    }
+    // Angelschnur und Pose
+    if (g.fishing && g.mode === 'play') {
+      const f = g.fishing, bx = f.tx * TS + 8 - camX, dip = f.phase === 'bite' ? 2 : (f.nib && g.t - f.nib < .25 ? 1 : 0);
+      const by = f.ty * TS + 8 - camY + Math.round(Math.sin(g.t * 3) * .8) + dip;
+      const hx = Math.round(s.px - camX) + (s.dir === 'left' ? -8 : s.dir === 'right' ? 8 : 4), hy = Math.round(s.py - camY) - 18;
+      ctx.strokeStyle = 'rgba(230,230,230,.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(hx + .5, hy + .5); ctx.quadraticCurveTo((hx + bx) / 2, Math.max(hy, by) + 6, bx + .5, by + .5); ctx.stroke();
+      ctx.fillStyle = '#e04a3a'; ctx.fillRect(bx - 1, by - 2, 3, 2); ctx.fillStyle = '#f2f2f2'; ctx.fillRect(bx - 1, by, 3, 1);
+      if (dip) { ctx.strokeStyle = 'rgba(200,230,240,.5)'; ctx.strokeRect(bx - 4.5, by - .5, 9, 3); }
+      if (f.phase === 'bite') { ctx.fillStyle = '#f2b35a'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.fillText('❗', Math.round(s.px - camX), Math.round(s.py - camY) - 34); ctx.textAlign = 'left'; }
     }
     // Partikel
     for (const p of g.particles) { ctx.globalAlpha = clamp(p.life * 2, 0, 1); ctx.fillStyle = p.col; ctx.fillRect(Math.round(p.x - camX), Math.round(p.y - camY), p.s, p.s); }
@@ -1816,7 +1987,7 @@ class Renderer {
     }
     // gehaltenes Werkzeug
     const it = pal ? null : this.g.held();
-    if (it && (it.id === 'hoe' || it.id === 'can' || it.id === 'axe' || it.id === 'pickaxe') && dir !== 'up') {
+    if (it && (it.id === 'hoe' || it.id === 'can' || it.id === 'axe' || it.id === 'pickaxe' || it.id === 'rod') && dir !== 'up') {
       const img = Sprites.icon(it.id);
       ctx.save(); ctx.globalAlpha = .95;
       if (dir === 'down') ctx.drawImage(img, x + 2, y - 12 + bob, 8, 8);
@@ -1954,6 +2125,10 @@ class Renderer {
         R(7, 1, 1, 8, '#5f9a4a'); R(8, -1, 1, 1, '#e86a8a');
         break;
       case 'edge': break;
+      case 'dump': { const R = rectFn(ctx, x, y);
+        R(1, 2, 14, 12, '#2a2e33'); R(1, 2, 14, 1, '#4a5058'); R(3, 4, 8, 1, '#14181b'); R(3, 7, 8, 1, '#14181b'); R(12, 4, 1, 1, '#5fe08a');
+        R(14, 5, 16, 10, '#3a3f46'); R(14, 5, 16, 1, '#5a6068'); R(16, 7, 6, 1, '#14181b'); R(16, 10, 6, 1, '#14181b'); R(27, 7, 1, 1, '#e04a3a');
+        R(6, -4, 14, 7, '#555b63'); R(6, -4, 14, 1, '#747b84'); R(8, -2, 10, 3, '#1a1e22'); R(0, 14, 32, 2, 'rgba(0,0,0,.35)'); break; }
       case 'debris': this.drawDebris(ctx, o, x, y, s); break;
       case 'placed': this.drawPlaced(ctx, o, x, y); break;
       case 'sign':
@@ -2064,6 +2239,12 @@ class Renderer {
       case 'boulder':
         R(1, 4, 14, 11, '#5d6266'); R(2, 1, 11, 4, '#6b6f73'); R(3, 1, 7, 1, '#8a8f93'); R(2, 5, 4, 2, '#7a7e82'); R(10, 9, 4, 4, '#4a4f53');
         R(5, 8, 2, 1, '#2f6a4a'); R(6, 9, 1, 1, '#c9a54a'); R(11, 5, 1, 2, '#8a5a32'); R(1, 15, 14, 1, 'rgba(0,0,0,.3)'); break;
+      case 'scrap':
+        R(1, 8, 14, 7, '#3a3f46'); R(2, 6, 8, 4, '#2f6a4a'); R(2, 6, 8, 1, '#3f8a5a'); R(3, 7, 2, 2, '#14181b'); R(6, 8, 3, 1, '#c9a54a');
+        R(9, 4, 6, 6, '#555b63'); R(9, 4, 6, 1, '#747b84'); R(10, 6, 4, 2, '#1a1e22'); R(4, 11, 7, 1, '#c87a3a'); R(11, 11, 1, 3, '#3a7ad8'); R(12, 13, 3, 1, '#3a7ad8'); R(1, 15, 14, 1, 'rgba(0,0,0,.3)'); break;
+      case 'copper':
+        R(1, 4, 14, 11, '#5d6266'); R(2, 2, 11, 3, '#6b6f73'); R(3, 2, 7, 1, '#8a8f93');
+        R(3, 6, 3, 2, '#3fa88a'); R(9, 8, 3, 2, '#c87a3a'); R(5, 10, 2, 2, '#c87a3a'); R(11, 5, 2, 1, '#3fa88a'); R(7, 12, 3, 1, '#3fa88a'); R(1, 15, 14, 1, 'rgba(0,0,0,.3)'); break;
       case 'weeds': { const c1 = seasonOf(s.day) === 3 ? '#7f8c86' : '#4d6b34', c2 = seasonOf(s.day) === 3 ? '#93a19b' : '#5f8a3a';
         R(4, 7, 1, 8, c1); R(5, 9, 1, 6, c2); R(7, 6, 1, 9, c2); R(8, 8, 1, 7, c1); R(10, 7, 1, 8, c1); R(11, 10, 1, 5, c2); R(3, 6, 2, 1, c2); R(9, 5, 2, 1, c2); break; }
     }
@@ -2218,13 +2399,14 @@ class UI {
   promptText() {
     const g = this.g, s = g.state, t = g.target(), map = g.map;
     const key = this.isTouch ? 'E' : 'E';
+    if (g.fishing) return g.fishing.phase === 'bite' ? '❗ Biss! Jetzt E drücken!' : 'Angeln … warte auf einen Biss (E: einholen)';
     if (s.map === 'farm') {
       const ft = g.fieldAt(t.x, t.y);
       if (ft && ft.crop && !ft.crop.dead && cropInfo(ft.crop).mature) return `${key}: Ernten`;
     }
     const o = map.objAt(t.x, t.y, g);
     if (o) {
-      const P = { bin: 'Verkaufskiste', well: 'Gießkanne füllen', merchant: 'Mit Grau reden', cart: 'Mit Grau reden', bed: 'Schlafen', lantern: 'Laterne', table: 'Laptop', shelf: 'Regal', window: 'Fenster', fireplace: 'Ofen', cactus: 'Kaktus', board: 'Rezepte lesen', rack: 'Server-Schrank', desk: 'Schreibtisch', cooler: 'Wasserspender', printer: 'Drucker', ficus: 'Ficus', cabinet: 'Aktenschrank', terminal: 'Terminal', note: 'Zettel aufheben', figure: '…', monitor: 'Monitor', shroom: 'Pilz', sign: 'Schild lesen', ruin: 'Ruine ansehen' };
+      const P = { bin: 'Verkaufskiste', well: 'Gießkanne füllen', merchant: 'Mit Grau reden', cart: 'Mit Grau reden', bed: 'Schlafen', lantern: 'Laterne', dump: 'Schrotthaufen ansehen', table: 'Laptop', shelf: 'Regal', window: 'Fenster', fireplace: 'Ofen', cactus: 'Kaktus', board: 'Rezepte lesen', rack: 'Server-Schrank', desk: 'Schreibtisch', cooler: 'Wasserspender', printer: 'Drucker', ficus: 'Ficus', cabinet: 'Aktenschrank', terminal: 'Terminal', note: 'Zettel aufheben', figure: '…', monitor: 'Monitor', shroom: 'Pilz', sign: 'Schild lesen', ruin: 'Ruine ansehen' };
       if (MACHINES[o.kind]) { const m = s.machines[o.kind]; return `${key}: ${MACHINES[o.kind].name}${m.ready ? ' – abholen' : m.busy ? ' – arbeitet (' + fmtDur(m.left) + ')' : ''}`; }
       if (o.kind === 'edge') return `→ ${o.prompt}`;
       if (o.kind === 'debris') { const D = DEBRIS[o.type], h = g.held(); return D.tool && (!h || h.id !== D.tool) ? `${D.name} – braucht ${D.tool === 'axe' ? 'Axt' : 'Spitzhacke'}` : `${key}: ${D.name} ${D.tool === 'axe' ? 'hacken' : D.tool ? 'zerschlagen' : 'ausreißen'}`; }
@@ -2235,7 +2417,8 @@ class UI {
       if (P[o.kind]) return `${key}: ${P[o.kind]}`;
     }
     const it = g.held(); if (!it) return '';
-    if (it.id === 'can' && map.get(t.x, t.y) === 'w') return `${key}: Gießkanne füllen`;
+    if (it.id === 'can' && g.isWater(map.get(t.x, t.y))) return `${key}: Gießkanne füllen`;
+    if (it.id === 'rod' && !map.indoor && g.isWater(map.get(t.x, t.y))) return `${key}: Angeln (${map.get(t.x, t.y) === 'r' ? 'Fluss' : 'Teich'})`;
     if (s.map === 'farm') {
       const ft = g.fieldAt(t.x, t.y);
       if (it.id === 'hoe' && !ft && g.freeGrass(t.x, t.y)) return `${key}: Hacken`;
@@ -2372,10 +2555,13 @@ class UI {
   }
   openCraft() {
     const s = this.g.state;
-    let html = `<h2>🔨 Bauen</h2><button class="close" data-a="close">✕</button><p style="font-size:13px">Aus Rohstoffen von der Farm baust du Gegenstände, die dir Arbeit abnehmen. Holz gibt es mit der Axt, Stein und Altmetall mit der Spitzhacke, Fasern aus Unkraut.</p>`;
-    html += `<p style="font-size:12px;color:var(--dim)">Vorrat: ${['holz', 'stein', 'fasern', 'altmetall'].map(id => `${ITEMS[id].name} ${Inv.count(s.inv, id)}`).join(' · ')}</p>`;
+    const nxt = LEVELS[s.lvl + 1];
+    let html = `<h2>🔨 Bauen</h2><button class="close" data-a="close">✕</button><p style="font-size:13px">Aus Rohstoffen baust du Gegenstände, die dir Arbeit abnehmen. Holz gibt es mit der Axt, Stein und Altmetall mit der Spitzhacke, Fasern aus Unkraut, Kupfererz und viel E-Schrott im Steinbruch südlich der Farm.</p>`;
+    html += `<p style="font-size:13px"><b>Farm-Level ${s.lvl}</b> · ${s.xp} EP${nxt ? ` · nächstes Level bei ${nxt} EP` : ' · alles freigeschaltet'}<br><small style="color:var(--dim)">EP gibt es fürs Roden, Ernten und Angeln.</small></p>`;
+    html += `<p style="font-size:12px;color:var(--dim)">Vorrat: ${['holz', 'stein', 'fasern', 'altmetall', 'kupfererz'].map(id => `${ITEMS[id].name} ${Inv.count(s.inv, id)}`).join(' · ')}</p>`;
     CRAFT.forEach((r, i) => {
       const ok = r.in.every(([id, n]) => Inv.count(s.inv, id) >= n);
+      if (r.lvl > s.lvl) { html += `<div class="row" style="opacity:.45"><div class="ic" style="background-image:url(${Sprites.iconURL(r.out)});filter:brightness(.2)"></div><div class="info"><b>🔒 ${esc(ITEMS[r.out].name)}</b><br><small>Wird mit Farm-Level ${r.lvl} freigeschaltet (${LEVELS[r.lvl]} EP).</small></div><button disabled>Gesperrt</button></div>`; return; }
       html += `<div class="row"><div class="ic" style="background-image:url(${Sprites.iconURL(r.out)})"></div><div class="info"><b>${r.n > 1 ? r.n + '× ' : ''}${esc(ITEMS[r.out].name)}</b><br><small>${esc(ITEMS[r.out].desc)}</small><br><small>${r.in.map(([id, n]) => `<span style="color:${Inv.count(s.inv, id) >= n ? 'var(--eerie)' : 'var(--bad)'}">${n}× ${esc(ITEMS[id].name)}</span>`).join(' + ')}</small></div><button data-a="craft" data-v="${i}" ${ok ? '' : 'disabled'}>Bauen</button></div>`;
     });
     this.openPanel('craft', html);
