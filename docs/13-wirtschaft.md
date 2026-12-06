@@ -1,0 +1,18 @@
+# Wirtschaft
+
+[← Übersicht](../README.md) · [← Zurück](12-mystery.md) · [Weiter →](14-technik.md)
+
+Die Wirtschaft ist bewusst knapp kalkuliert. Sie zwingt zum Planen:
+- **Start:** 120 €, 12 Samen für genau 12 Beete und 3 Rohrzucker für die ersten drei Energydrinks. Die Gießkanne reicht mit 12 Wasser genau für einmal Gießen. Wasser wird außerdem zum Waschen der Kaffeekirschen, für Espresso und für Energydrinks gebraucht.
+- **Wertschöpfung durch Verarbeitung:**
+  - 2 Arabica-Kirschen bringen roh 28 €, als Espresso 90 € Warenwert und als Cappuccino im Café 136 € plus Trinkgeld.
+  - 3 Teeblätter bringen roh 30 €, als Schwarztee 58 €.
+  - Guarana, Mate und Zucker kosten zusammen 22 € Warenwert, als Energydrink bringen sie 55 €.
+- **Engpässe:** Jede Maschine schafft höchstens 5 Portionen pro Durchgang. Die Kaffeekette braucht drei Maschinen hintereinander. Energie gibt es nur durch Schlaf oder Trinken der eigenen Produkte.
+- **Laufende Kosten:** Mitarbeiter kosten 20–35 € pro Tag.
+- **Jahreszeiten-Planung:** Arabica früh im Frühling pflanzen, Mate vor dem Sommer bevorraten, Robusta als Herbst-Kaffee, Tee läuft das ganze Jahr.
+- **Langfristige Ziele:** Upgrades bis 1.100 €, die ganze Farm roden und mit Sprinklern und Ernte-Bots automatisieren. Altmetall ist dabei der knappe Rohstoff.
+
+---
+
+[← Übersicht](../README.md) · [← Zurück](12-mystery.md) · [Weiter →](14-technik.md)

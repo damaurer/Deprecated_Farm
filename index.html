@@ -78,6 +78,11 @@ button:focus{outline:none}
 #panel .clue{padding:8px 0;border-bottom:1px solid #22332f;font-size:13px;line-height:1.55}
 #panel .clue b{color:var(--eerie)}
 #panel .clue.unknown{color:#5b6b66}
+#panel details.clue summary{cursor:pointer}#panel details.clue p{margin:6px 0}
+#panel .chapter{text-align:center;padding:8px 6px}#panel .chapter h2{font-size:26px;color:var(--eerie);margin:4px 0 14px;padding:0}
+#panel .chapter .chno{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+#panel .chapter p{text-align:left;line-height:1.6;font-size:14px}#panel .chapter .goal{border-top:1px solid #22332f;padding-top:10px;color:var(--warm)}
+#title .sound{margin-top:12px;font-size:13px;padding:6px 14px;min-width:0}
 #panel table{border-collapse:collapse;font-size:13px;width:100%}
 #panel td{padding:4px 6px;border-bottom:1px solid #22332f;vertical-align:top}
 #panel td:first-child{color:var(--warm);white-space:nowrap}
@@ -146,6 +151,7 @@ button:focus{outline:none}
   <div class="tag">v1.0.0 · @deprecated since: KI-Rollout</div>
   <p class="intro panel">Du warst Softwareentwickler. Dann kam die KI – und du wurdest <em>deprecated</em>. Mit deiner Abfindung hast du ein verwildertes Grundstück tief im Nebelwald gekauft. Zwischen den Bäumen stehen die verlassenen Bürogebäude einer Firma, über die niemand spricht. Zeit für einen Neustart: Kaffee, Tee und Energydrinks statt Sprints und Stand-ups.<br><br>Nur eine Frage lässt dich nicht los: Warum brennt nachts Licht in den Büros?</p>
   <div class="buttons"><button id="btn-new">Neues Spiel</button><button id="btn-continue">Fortsetzen</button></div>
+  <button id="btn-sound" class="sound">🔊 Sound: an</button>
   <div class="hint">WASD / Pfeiltasten: Laufen · E / Leertaste: Aktion · 1–0 / Mausrad: Hotbar · I: Inventar · J: Tagebuch · Esc: Pause<br>Auf dem Handy: Steuerkreuz links, Aktionsknopf rechts. Gespeichert wird beim Schlafen.</div>
 </div>
 <div id="fade"></div>
@@ -365,6 +371,35 @@ const CLUES = [
   { id: 3, title: 'Akte #0451', text: 'Eine Personalakte mit DEINEM Namen. Status: DEPRECATED. Vermerk: „Abfindung so bemessen, dass sie exakt für Grundstück 7 reicht. Subjekt wird Ertrag liefern.“ Die Aktennummer ist rot eingekreist: 0451.' },
   { id: 4, title: 'Nachricht im Nebel', text: 'Eine Gestalt im Kapuzenmantel stand nachts am Waldrand und verschwand, als du näher kamst. Zurück blieb ein Zettel: „Hör auf zu graben, #0451. Unter dem Archiv schläft Phase 3. – O.“' },
   { id: 5, title: 'Phase 3', text: 'Im Keller unter dem Archiv lief ein Monitor: „HALLO, #0451. DEINE ERNTE WIRD BEREITS ERWARTET. PHASE 3 BEGINNT MIT DEM NÄCHSTEN VOLLMOND.“ Dann wurde der Bildschirm schwarz – und irgendwo über dir fiel eine Tür ins Schloss.' }
+];
+
+// ---------- Kapitel der Geschichte ----------
+// reached(g): Bedingung, ab der das Kapitel beginnt (der Reihe nach geprüft)
+const CHAPTERS = [
+  { title: 'Deprecated', reached: () => true, goal: 'Räum ein Stück Wildnis frei, leg Beete an und bring deine erste Ernte ein.',
+    text: ['Die Mail kam an einem Dienstag. Betreff: „Organisatorische Veränderungen“. Drei Absätze, kein Name, kein Gruß. Dein Code wird jetzt von einem Modell geschrieben, das nie Urlaub nimmt. Du bist deprecated.',
+      'Die Abfindung reicht für genau ein Grundstück: Nummer 7, tief im Nebelwald, „für Selbstversorger, Bestlage“. Der Makler hat dir die Schlüssel durchs Autofenster gereicht und ist nicht ausgestiegen.',
+      'Jetzt stehst du vor einer Hütte, einem Fluss und sehr viel Unkraut. Kaffee, Tee, Energydrinks. Ehrliche Arbeit. Wie schwer kann das sein?'] },
+  { title: 'Wurzeln schlagen', reached: g => (g.state.harvested || 0) >= 1, goal: 'Folge dem Weg nach Osten in die Geisterstadt. In einem der Bürogebäude soll eine alte Werkstatt stehen.',
+    text: ['Die erste Ernte. Eine Handvoll Beeren, ein paar Blätter, nichts Großes. Trotzdem hast du sie länger angesehen als jeden Release der letzten zehn Jahre.',
+      'Roh bringen sie kaum etwas. Wer Geld verdienen will, muss verarbeiten. Hinter der Brücke im Osten liegt der alte OBELISK-Campus. Leer, sagen sie. Seit Jahren.',
+      'Aber warum brennt dann nachts grünes Licht in den Büros?'] },
+  { title: 'Café 404', reached: g => g.hasClue(1), goal: 'Stell in der Werkstatt Espresso, Tee oder Energydrinks her und bediene im Café 404 deinen ersten Gast.',
+    text: ['Das Memo auf dem Schreibtisch lässt dich nicht los. „Freisetzung von Fachkräften verläuft planmäßig.“ Planmäßig. Und die Grundstücke im Nebelwald werden „an Freigesetzte veräußert“.',
+      'Du redest dir ein, dass das nichts mit dir zu tun hat. Du hast eine Farm. Und gleich neben der Werkstatt steht die alte Kantine, staubig, aber mit funktionierender Milchschaumdüse.',
+      'Du schreibst mit Kreide „Café 404“ über die Tür. Not found – bis jetzt. Mal sehen, wer kommt.'] },
+  { title: 'Das Klammer-Auge', reached: g => g.state.cafe.served >= 1, goal: 'Sieh dir den Server-Schrank in der Werkstatt genauer an und frag Grau nach dem Archiv. Er will Geld sehen.',
+    text: ['Sie kommen. Scrum Master, Data Scientists, ein CTO a. D. Alle mit derselben Mail im Postfach, alle mit demselben Blick. Und alle bestellen doppelt.',
+      'Zwischen zwei Cappuccini erzählt dir jemand, dass ihr Grundstück auch „über einen Makler, der nicht ausgestiegen ist“ verkauft wurde. Und dass auf ihrer Kündigung ein seltsames Zeichen war. Ein Auge. Aus geschweiften Klammern.',
+      'Grau, der Händler, lächelt nur, als du danach fragst. „Das Archiv“, sagt er, „ist verschlossen. Schlüssel sind teuer.“'] },
+  { title: 'Akte #0451', reached: g => g.hasClue(3), goal: 'Halte nachts nach dem Zettel in der Geisterstadt Ausschau. Jemand im Nebel weiß mehr.',
+    text: ['Dein Name. In einer Personalakte. Status: DEPRECATED. „Abfindung so bemessen, dass sie exakt für Grundstück 7 reicht. Subjekt wird Ertrag liefern.“',
+      'Es war kein Zufall. Nicht die Kündigung, nicht das Grundstück, nicht der Makler. Jemand hat dich hierher gesetzt wie eine Pflanze in ein Beet.',
+      'In dieser Nacht schläfst du schlecht. Draußen, am Rand der Geisterstadt, steht jemand im Nebel und sieht zu deiner Hütte herüber.'] },
+  { title: 'Phase 3', reached: g => g.hasClue(4), goal: 'Unter dem Archiv liegt eine Stahltür. Die Aktennummer könnte der Code sein.',
+    text: ['„Hör auf zu graben, #0451. Unter dem Archiv schläft Phase 3. – O.“',
+      'O. Wie OBELISK? Oder wie jemand, der dort einmal gearbeitet hat und dich warnen will? Die Handschrift zittert.',
+      'Natürlich hörst du nicht auf zu graben. Du bist Entwickler. Du hörst nie auf, bevor du weißt, warum es kaputt ist.'] }
 ];
 
 // ---------- Hilfsfunktionen ----------
@@ -708,7 +743,8 @@ const Sprites = {
 // AUDIO (Web Audio, generierte Effekte)
 // =====================================================================
 class Sfx {
-  constructor() { this.ctx = null; this.on = true; }
+  constructor() { this.ctx = null; this.on = true; try { this.on = localStorage.getItem('deprecated-farm-sound') !== 'off'; } catch (e) {} }
+  setOn(v) { this.on = v; try { localStorage.setItem('deprecated-farm-sound', v ? 'on' : 'off'); } catch (e) {} if (this.master) this.master.gain.value = v ? .3 : 0; }
   init() {
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
     try {
@@ -1037,6 +1073,7 @@ function newState() {
     v: 1, day: 1, time: DAY_START, money: 120, energy: 100, maxEnergy: 100, inv, sel: 0,
     hoeLv: 0, canLv: 0, water: CAN_CAP[0],
     field: {}, debris: [], placed: [], xp: 0, lvl: 0, fished: 0,
+    chapter: 0, harvested: 0,
     cafe: { served: 0, earned: 0, ratings: [], known: {}, dayServed: 0, dayEarned: 0 },
     machines: mkMachines(),
     bin: [], flags: {}, clues: [], totalEarned: 0, weather: 'klar', workers: [], candidate: null,
@@ -1107,7 +1144,7 @@ class Game {
     } catch (e) { return null; }
   }
   startNew() {
-    this.state = newState(); this.fixWorld(); this.enterPlay();
+    this.state = newState(); this.fixWorld(); this.enterPlay(); this.pendingChapter = 0;
     this.ui.dialog({ name: 'Tag 1', text: [
       'Die Abfindung ist fast weg. Übrig sind 120 €, eine Hacke, eine Gießkanne, eine alte Angelrute, ein paar Guarana- und Mate-Samen und drei Tüten Rohrzucker. Willkommen auf Grundstück 7.',
       'So geht’s: Das Grundstück ist verwildert. Mit der Axt (Taste 3) fällst du Bäume, mit der Spitzhacke (Taste 4) zerschlägst du Steine, Unkraut reißt du mit E aus. Roden, Ernten und Angeln bringen Erfahrung – mit jedem Farm-Level schaltest du neue Bau-Rezepte frei. Auf freiem Gras hackst du mit der Hacke (Taste 1) Beete, säst und gießt mit der Gießkanne (Taste 2). Pflanzen wachsen nur an gegossenen Tagen.',
@@ -1118,7 +1155,7 @@ class Game {
   continueGame() { const s = this.loadSave(); if (!s) { this.startNew(); return; } this.state = s; this.fixWorld(); if (!Inv.has(s.inv, 'rod')) Inv.add(s.inv, 'rod', 1, 0); this.enterPlay(); this.ui.toast(`Spielstand geladen: ${SEASONS[seasonOf(s.day)]}, Tag ${seasonDay(s.day)}`, 'good'); }
   enterPlay() {
     this.rebuildDyn();
-    this.mode = 'play'; this.figureGone = false; this.particles = []; this.floats = []; this.fishing = null;
+    this.pendingChapter = null; this.mode = 'play'; this.figureGone = false; this.particles = []; this.floats = []; this.fishing = null;
     this.ui.showTitle(false); this.ui.refresh();
   }
   toTitle() { this.mode = 'title'; this.ui.closePanel(); this.ui.closeDialog(true); this.ui.showTitle(true); }
@@ -1166,6 +1203,14 @@ class Game {
     s.mapVer = 2;
     if (!s.debris.some(d => d.m === 'quarry')) { s.debris.push(...this.genDebris('quarry')); this.rebuildDyn(); }
     if (s.xp == null) s.xp = 0; if (s.lvl == null) s.lvl = 0;
+    if (s.harvested == null) s.harvested = s.totalEarned > 0 ? 1 : 0;
+    if (s.chapter == null) { s.chapter = 0; this.checkChapter(true); }
+  }
+  // Kapitel weiterschalten, sobald die Bedingung des nächsten erfüllt ist
+  checkChapter(silent) {
+    const s = this.state; let moved = false;
+    while (s.chapter < CHAPTERS.length - 1 && CHAPTERS[s.chapter + 1].reached(this)) { s.chapter++; moved = true; }
+    if (moved && !silent) this.pendingChapter = s.chapter;
   }
   gainXP(n) {
     const s = this.state; s.xp += n;
@@ -1226,6 +1271,7 @@ class Game {
       return;
     }
     if (this.ui.blocking()) { this.ui.handleInput(inp); return; }
+    if (this.pendingChapter != null) { const c = this.pendingChapter; this.pendingChapter = null; this.ui.openChapter(c); return; }
 
     if (inp.hit('escape', 'p')) { this.ui.openPause(); return; }
     if (inp.hit('i', 'tab')) { this.ui.openInventory(); return; }
@@ -1401,8 +1447,8 @@ class Game {
     const price = Math.round(base * 1.4 + extras * 5);
     let stars = frac > .6 ? 5 : frac > .3 ? 4 : 3; if (peeked) stars = Math.min(stars, 4); if (g.arabica && robusta) stars = Math.max(2, stars - 2);
     const tip = Math.round(price * .3 * frac * (this.cafeRating() / 4) * (g.arabica && robusta ? 0 : 1));
-    s.money += price + tip; s.cafe.served++; s.cafe.earned += price + tip; s.cafe.dayServed++; s.cafe.dayEarned += price + tip;
-    s.cafe.known[g.rec] = (s.cafe.known[g.rec] || 0) + 1;
+    s.money += price + tip; s.totalEarned += price + tip; s.cafe.served++; s.cafe.earned += price + tip; s.cafe.dayServed++; s.cafe.dayEarned += price + tip;
+    s.cafe.known[g.rec] = (s.cafe.known[g.rec] || 0) + 1; this.checkChapter();
     this.rate(stars); c.slots[i] = null;
     this.sfx.play('coin'); this.gainXP(2); this.ui.refresh();
     const lines = { 5: '„Perfekt. Genau so. Ich komme wieder.“', 4: '„Gut! Hat ein bisschen gedauert, aber gut.“', 3: '„Okay. Passt schon.“', 2: '„Schmeckt… robust. Ich hatte Arabica gesagt.“' };
@@ -1549,7 +1595,7 @@ class Game {
     const gold = .05 + .1 * soil, silver = .2 + .1 * soil;
     return { id: d.yield, n, q: r < gold ? 2 : r < gold + silver ? 1 : 0 };
   }
-  afterHarvest(ft) { const d = CROPS[ft.crop.type]; if (d.regrow) ft.crop.age = cropTotal(ft.crop.type) - d.regrow; else ft.crop = null; }
+  afterHarvest(ft) { this.state.harvested = (this.state.harvested || 0) + 1; this.checkChapter(); const d = CROPS[ft.crop.type]; if (d.regrow) ft.crop.age = cropTotal(ft.crop.type) - d.regrow; else ft.crop = null; }
   harvest(ft, t) {
     const s = this.state, d = CROPS[ft.crop.type], y = this.rollHarvest(ft);
     if (!Inv.canAdd(s.inv, y.id, y.n, y.q)) { this.sfx.play('error'); return this.toast('Inventar voll! Leg etwas in die Verkaufskiste.', 'bad'); }
@@ -1646,7 +1692,7 @@ class Game {
   findClue(id, intro) {
     const c = CLUES[id - 1];
     if (this.hasClue(id)) return this.ui.dialog({ text: `${intro}\n\n(Schon im Tagebuch notiert: „${c.title}“)` });
-    this.state.clues.push(id); this.sfx.play('clue');
+    this.state.clues.push(id); this.sfx.play('clue'); this.checkChapter();
     this.ui.dialog({ name: 'Hinweis gefunden', text: [intro, c.text], onClose: () => this.toast(`Tagebuch: „${c.title}“ (${this.state.clues.length}/5) – J zum Nachlesen`, 'eerie') });
   }
   cliffhanger() {
@@ -2525,6 +2571,8 @@ class UI {
       this.confirmNew = false; $('btn-new').textContent = 'Neues Spiel'; this.g.startNew();
     });
     $('btn-continue').addEventListener('click', () => { this.g.sfx.init(); this.g.continueGame(); });
+    $('btn-sound').addEventListener('click', () => { this.g.sfx.setOn(!this.g.sfx.on); this.updateSoundBtn(); if (this.g.sfx.on) { this.g.sfx.init(); this.g.sfx.play('select'); } });
+    this.updateSoundBtn();
     document.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') e.target.blur(); });
     // Touch
     this.isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0 || matchMedia('(pointer:coarse)').matches;
@@ -2694,6 +2742,7 @@ class UI {
         return;
       }
       if (this.panel === 'order' && this.order && this.order.result) { if (inp.hit('e', ' ', 'enter', 'escape')) { this.order = null; this.closePanel(); } return; }
+      if (this.panel === 'chapter') { if (inp.hit('e', ' ', 'enter', 'escape')) this.closePanel(); return; }
       if (this.panel === 'summary' || this.panel === 'cliff') { if (inp.hit('e', ' ', 'enter', 'escape')) this.closePanel(); return; }
       if (inp.hit('escape') || (this.panel === 'inv' && inp.hit('i', 'tab')) || (this.panel === 'journal' && inp.hit('j')) || (this.panel === 'craft' && inp.hit('b')) || (this.panel === 'pause' && inp.hit('p'))) this.closePanel();
       return;
@@ -2731,7 +2780,7 @@ class UI {
       case 'tool': g.buyTool(v); break;
       case 'item': { const [id, n] = v.split(':'); g.buyItem(id, +n); break; }
       case 'craft': g.craft(+v); break;
-      case 'sound': g.sfx.on = !g.sfx.on; this.openPause(); break;
+      case 'sound': g.sfx.setOn(!g.sfx.on); this.updateSoundBtn(); this.openPause(); break;
       case 'menu': this.closePanel(); g.toTitle(); break;
       case 'journal': this.openJournal(); break;
       case 'key': {
@@ -2809,14 +2858,21 @@ class UI {
     }
     this.renderOrder();
   }
+  updateSoundBtn() { const b = this.$('btn-sound'); if (b) b.textContent = this.g.sfx.on ? '🔊 Sound: an' : '🔇 Sound: aus'; }
+  openChapter(i) {
+    const c = CHAPTERS[i]; this.g.sfx.play('clue');
+    this.openPanel('chapter', `<div class="chapter"><div class="chno">Kapitel ${i + 1} von ${CHAPTERS.length}</div><h2>${esc(c.title)}</h2>${c.text.map(t => `<p>${esc(t)}</p>`).join('')}<p class="goal"><b>Ziel:</b> ${esc(c.goal)}</p><button data-a="close">Weiter</button></div>`);
+  }
   openJournal() {
     const s = this.g.state;
     let html = `<h2>📓 Tagebuch</h2><button class="close" data-a="close">✕</button>`;
-    html += `<p>Tag ${s.day} auf Grundstück 7. Verdient insgesamt: <span class="money">${s.totalEarned} €</span>. Hinweise: ${s.clues.length}/5.</p><h3>Die Geheimgesellschaft</h3>`;
+    html += `<p>Tag ${s.day} auf Grundstück 7. Verdient insgesamt: <span class="money">${s.totalEarned} €</span>. Hinweise: ${s.clues.length}/5.</p>`;
+    html += `<h3>Geschichte</h3>`;
+    CHAPTERS.forEach((c, i) => { html += i <= s.chapter ? `<details class="clue" ${i === s.chapter ? 'open' : ''}><summary><b>Kapitel ${i + 1}: ${esc(c.title)}</b>${i === s.chapter ? ' <small>(aktuell)</small>' : ''}</summary>${c.text.map(t => `<p>${esc(t)}</p>`).join('')}</details>` : `<div class="clue unknown">Kapitel ${i + 1}: ???</div>`; });
+    html += `<h3>Die Geheimgesellschaft</h3>`;
     for (const c of CLUES) html += s.clues.includes(c.id) ? `<div class="clue"><b>${c.id}. ${esc(c.title)}</b><br>${esc(c.text)}</div>` : `<div class="clue unknown">${c.id}. ??? – noch nicht entdeckt</div>`;
-    let hint = 'Sieh dich in der Werkstatt im Nordosten um.';
-    if (this.g.hasClue(1)) hint = s.flags.gotKey ? 'Das Archiv im Südosten lässt sich mit der Zugangskarte öffnen.' : 'Der Händler weiß etwas über das Archiv. Verdiene erst etwas Geld.';
-    if (this.g.hasClue(3)) hint = 'Eine Stahltür im Archiv. Und nachts gehen Gestalten durch den Nebel…';
+    let hint = CHAPTERS[s.chapter].goal;
+    if (s.chapter === 3 && this.g.hasClue(2)) hint = s.flags.gotKey ? 'Das Archiv im Südosten lässt sich mit der Zugangskarte öffnen.' : 'Der Händler weiß etwas über das Archiv. Verdiene erst etwas Geld.';
     if (s.clues.length >= 5) hint = 'Phase 3 beginnt mit dem nächsten Vollmond. Fortsetzung folgt…';
     html += `<h3>Notiz an mich selbst</h3><p>${esc(hint)}</p>`;
     html += `<h3>Dein Team (${s.workers.length}/${MAX_WORKERS})</h3>`;
