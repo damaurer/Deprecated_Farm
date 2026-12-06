@@ -52,6 +52,16 @@ button:focus{outline:none}
 #overlay{position:fixed;inset:0;background:rgba(3,6,8,.62);display:flex;align-items:center;justify-content:center;z-index:25}
 #panel{width:min(94vw,660px);max-height:90vh;overflow:auto;padding:16px 18px;position:relative}
 #panel h2{margin:0 0 10px;color:var(--warm);font-size:18px;padding-right:40px}
+#panel .patience{height:8px;background:#1a2024;border:1px solid #333;margin:6px 0 10px;border-radius:4px;overflow:hidden}
+#panel .patience div{height:100%;background:var(--eerie);transition:width .1s linear}
+#panel .ordwrap{display:flex;gap:16px;align-items:flex-start}
+#panel .cupbox{display:flex;flex-direction:column;align-items:center;position:relative;min-width:84px}
+#panel .cup{width:64px;height:84px;border:3px solid #e8e2d0;border-top:none;border-radius:0 0 14px 14px;display:flex;flex-direction:column-reverse;overflow:hidden;background:#101417}
+#panel .cup div{flex:0 0 13px;border-top:1px solid rgba(0,0,0,.25)}
+#panel .cuphandle{position:absolute;right:-2px;top:18px;width:14px;height:26px;border:3px solid #e8e2d0;border-left:none;border-radius:0 10px 10px 0}
+#panel .recipe{flex:1;font-size:13px}#panel .recipe ol{margin:6px 0;padding-left:20px}
+#panel .ings{display:flex;flex-wrap:wrap;gap:6px}#panel .ings button{font-size:12px;padding:5px 8px}
+#panel .ings i{display:inline-block;width:10px;height:10px;margin-right:5px;border:1px solid #000;vertical-align:-1px}
 #panel h3{margin:14px 0 6px;font-size:14px;color:var(--eerie)}
 #panel p{line-height:1.5;margin:6px 0}
 #panel .close{position:absolute;right:10px;top:10px;padding:2px 9px}
@@ -236,6 +246,54 @@ const CRAFT = [
   { out: 'sprinkler', n: 1, lvl: 1, in: [['altmetall', 2], ['stein', 6], ['holz', 2]] },
   { out: 'sprinkler2', n: 1, lvl: 2, in: [['altmetall', 5], ['kupfererz', 3], ['stein', 10], ['holz', 5]] },
   { out: 'harvester', n: 1, lvl: 3, in: [['altmetall', 10], ['kupfererz', 6], ['holz', 15], ['stein', 10]] }
+];
+// ---------- Café 404 ----------
+const CAFE_OPEN = 480, CAFE_CLOSE = 1200;
+const CAFE_ONLY = new Set(['espresso_a', 'espresso_r', 'gruentee', 'oolong', 'schwarztee', 'energy']);
+// Zutaten an der Theke: Produkte aus dem Inventar und kostenlose Extras
+const ING = {
+  esp_a:      { name: 'Espresso (Arabica)', item: 'espresso_a', col: '#3b2414' },
+  esp_r:      { name: 'Espresso (Robusta)', item: 'espresso_r', col: '#2a1a10' },
+  gruentee:   { name: 'Grüntee', item: 'gruentee', col: '#9cbf5a' },
+  oolong:     { name: 'Oolong', item: 'oolong', col: '#c98a3a' },
+  schwarztee: { name: 'Schwarztee', item: 'schwarztee', col: '#7a3a1a' },
+  energy:     { name: 'Energydrink', item: 'energy', col: '#c6e83a' },
+  wasser:     { name: 'Heißes Wasser', col: '#a9cfdc' },
+  milch:      { name: 'Warme Milch', col: '#efe6d6' },
+  schaum:     { name: 'Milchschaum', col: '#fffaf0' },
+  eis:        { name: 'Eiswürfel', col: '#cfe9f2' },
+  tonic:      { name: 'Tonic Water', col: '#e3f2ec' },
+  zitrone:    { name: 'Zitrone', col: '#f2e15a' },
+  honig:      { name: 'Honig', col: '#d9a53a' },
+  zucker:     { name: 'Rohrzucker-Sirup', col: '#e8d2a8' },
+  vanille:    { name: 'Vanillesirup', col: '#f3e3b3' },
+  gewuerz:    { name: 'Chai-Gewürz', col: '#a0522d' }
+};
+// Kreationen: Zutaten in Einfüll-Reihenfolge. 'esp' = Espresso, egal welche Sorte
+const CREATIONS = {
+  espresso:   { name: 'Espresso', steps: ['esp'], say: 'Einen Espresso. Schnell. Ich hab gleich ein Meeting… ach nein, hab ich ja nicht mehr.' },
+  doppio:     { name: 'Doppio', steps: ['esp', 'esp'], say: 'Einen Doppio, bitte. Einer reicht nicht, seit das Ticket-System weg ist.' },
+  americano:  { name: 'Americano', steps: ['esp', 'wasser'], say: 'Einen Americano. Espresso zuerst, dann Wasser – sonst ist es ein Long Black, und das bin ich nicht.' },
+  cappuccino: { name: 'Cappuccino', steps: ['esp', 'milch', 'schaum'], say: 'Einen Cappuccino, bitte. Mit ordentlich Schaum.' },
+  latte:      { name: 'Latte Macchiato', steps: ['milch', 'schaum', 'esp'], say: 'Latte Macchiato! Mit den schönen Schichten, so wie früher in der Kantine.' },
+  flatwhite:  { name: 'Flat White', steps: ['esp', 'esp', 'milch'], say: 'Einen Flat White. Doppelter Espresso, wenig Milch. Ich war mal in Melbourne. Remote.' },
+  tonic:      { name: 'Espresso Tonic', steps: ['eis', 'tonic', 'esp'], say: 'Einen Espresso Tonic. Erst Eis, dann Tonic, Espresso obendrauf. Ich bin Frontend, ich mag es hübsch.' },
+  gruen:      { name: 'Grüntee mit Honig', steps: ['gruentee', 'honig'], say: 'Einen Grüntee mit Honig. Ich versuche, weniger Koffein… nein, wem mach ich was vor.' },
+  oolong:     { name: 'Oolong pur', steps: ['oolong'], say: 'Einen Oolong, pur. Halbfermentiert, wie mein letztes Projekt.' },
+  chai:       { name: 'Chai Latte', steps: ['schwarztee', 'gewuerz', 'milch', 'schaum'], say: 'Einen Chai Latte, bitte. Mit Gewürz, mit Schaum, mit Liebe.' },
+  londonfog:  { name: 'London Fog', steps: ['schwarztee', 'vanille', 'schaum'], say: 'Einen London Fog. Passt zum Wetter hier, oder?' },
+  eistee:     { name: 'Eistee Zitrone', steps: ['eis', 'schwarztee', 'zitrone', 'zucker'], say: 'Selbstgemachten Eistee mit Zitrone. Nicht dieses Pulverzeug aus dem Automaten im 3. Stock.' },
+  energyice:  { name: 'Energy on the Rocks', steps: ['eis', 'energy'], say: 'Energy auf Eis. Ich hab heute noch… nichts vor. Aber trotzdem.' },
+  legacy:     { name: 'Legacy-System', steps: ['schwarztee', 'milch', 'zucker'], say: 'Einmal „Legacy-System“: Schwarztee mit Milch und Zucker. Wie im Büro 2009. Läuft seit Jahren, keiner weiß warum.' },
+  hotfix:     { name: 'Hotfix', steps: ['eis', 'energy', 'esp'], say: 'Ich brauch einen Hotfix. Eis, Energy, Espresso. Es ist Freitag, 16:55.' },
+  deadline:   { name: 'Deadline', steps: ['esp', 'esp', 'energy'], say: 'Einmal „Deadline“. Doppelter Espresso mit Energy. Nein, ich will nicht darüber reden.' }
+};
+const GUESTS = [
+  ['Jana', 'Scrum Master', '#c0392b', '#3a281b'], ['Kevin', 'Werkstudent', '#2e86c1', '#e0c080'], ['Dr. Ahrens', 'CTO a. D.', '#2c3e50', '#bdbdbd'],
+  ['Mehmet', 'Data Scientist', '#16a085', '#1a1a1a'], ['Lukas', 'Frontend', '#e67e22', '#6b4a2e'], ['Sabine', 'Product Owner', '#8e44ad', '#a0522d'],
+  ['Tobias', 'Security', '#1b2631', '#3a281b'], ['Anna', 'UX-Designerin', '#f1948a', '#1a1a1a'], ['Herr Becker', 'Controlling', '#5d6d7e', '#7a7a7a'],
+  ['Lea', 'Prompt Engineer', '#48c9b0', '#d8b45a'], ['Jonas', 'Blockchain (immer noch)', '#f4d03f', '#3a281b'], ['Uwe', 'COBOL-Entwickler', '#7d6608', '#e0e0e0'],
+  ['Mira', 'Agile Coach', '#a3e4d7', '#6b2f3a'], ['Sven', 'Ex-Teamlead', '#34495e', '#c8a070']
 ];
 // Farm-Level: Erfahrungspunkte (EP) aus Roden, Ernten und Angeln schalten Bau-Rezepte frei
 const LEVELS = [0, 40, 150, 350];
@@ -696,6 +754,7 @@ class Sfx {
       case 'beep': this.tone(1200, .05, 'square', .08); break;
       case 'deny': this.tone(300, .1, 'square', .1); this.tone(200, .2, 'square', .1, 0, .1); break;
       case 'unlock': this.tone(800, .06, 'square', .1); this.tone(1200, .12, 'square', .1, 0, .07); this.noise(.15, .2, 1500, 'highpass', .1); break;
+      case 'pour': this.noise(.25, .18, 700, 'bandpass'); break;
       case 'cast': this.noise(.25, .2, 2500, 'bandpass'); this.tone(900, .2, 'sine', .06, -600); this.noise(.15, .15, 600, 'lowpass', .3); break;
       case 'nibble': this.tone(500, .04, 'sine', .08); break;
       case 'bite': this.noise(.2, .35, 800, 'lowpass'); this.tone(880, .08, 'square', .12); this.tone(1175, .1, 'square', .12, 0, .08); break;
@@ -823,7 +882,9 @@ function buildMaps() {
   t.add({ kind: 'officeB', x: 26, y: 14, w: 7, h: 5 });
   t.add({ kind: 'door', x: 29, y: 18, to: { map: 'archive', x: 5, y: 8, dir: 'up' }, prompt: 'Archiv betreten', archive: true, locked: g => !g.state.flags.archiveOpen });
   t.add({ kind: 'ruin', x: 18, y: 3, w: 4, h: 3, text: 'Ein verlassenes Mitarbeiterhaus. Die Fenster sind vernagelt. An der Tür klebt noch ein Zettel: „Bitte Badge tragen.“' });
-  t.add({ kind: 'ruin', x: 9, y: 13, w: 4, h: 3, text: 'Die alte Kantine. Auf der Tafel steht noch das letzte Tagesgericht: „Pizza zum Release“. Darunter, durchgestrichen: „Release verschoben“.' });
+  t.add({ kind: 'cafebld', x: 9, y: 12, w: 5, h: 4 });
+  t.add({ kind: 'door', x: 11, y: 15, to: { map: 'cafe', x: 6, y: 8, dir: 'up' }, prompt: 'Café 404 betreten' });
+  t.rect(6, 16, 6, 1, 'p');
   t.add({ kind: 'ruin', x: 15, y: 18, w: 4, h: 3, text: 'Ein ehemaliger „Kreativraum“. Durch die Bretter siehst du ein Tischkicker-Gerippe und einen Sitzsack, der langsam zu Moos wird.' });
   t.add({ kind: 'sign', x: 3, y: 6, text: 'OBELISK-Campus Nebelgrund. Einwohner: 0. Darunter klein: „Stand: nach dem KI-Rollout.“' });
   [[16, 9], [23, 10], [28, 12], [5, 21], [21, 22]].forEach(([x, y]) => t.add({ kind: 'lantern', x, y }));
@@ -902,6 +963,28 @@ function buildMaps() {
   ws.add({ kind: 'ficus', x: 12, y: 8 });
   maps.workshop = ws;
 
+  const cf = fromRows('cafe', [
+    '##############',
+    '#WWWWWWWWWWWW#',
+    '#............#',
+    '#............#',
+    '#............#',
+    '#............#',
+    '#............#',
+    '#............#',
+    '#............#',
+    '##############'], { style: 'wood', name: 'Café 404 (ehem. Kantine)', darkBase: .08, darkMul: .5 });
+  cf.add({ kind: 'exit', x: 6, y: 9, to: { map: 'town', x: 11, y: 16, dir: 'down' }, prompt: 'Nach draußen' });
+  cf.add({ kind: 'counter', x: 2, y: 4, w: 8 });
+  cf.add({ kind: 'cafemachine', x: 3, y: 2 });
+  cf.add({ kind: 'cafeshelf', x: 6, y: 1, w: 3 });
+  cf.add({ kind: 'menu', x: 10, y: 1 });
+  [[9, 7], [3, 7]].forEach(([x, y]) => cf.add({ kind: 'cafetable', x, y, w: 2 }));
+  cf.add({ kind: 'ficus', x: 12, y: 8 });
+  cf.add({ kind: 'rug', x: 5, y: 6, w: 3, h: 2, solid: false });
+  [3, 5, 7].forEach((x, i) => cf.add({ kind: 'customer', x, y: 5, i, active: g => !!(g.cafe && g.cafe.slots[i]) }));
+  maps.cafe = cf;
+
   const ar = fromRows('archive', [
     '############',
     '#WWWWWWWWWW#',
@@ -954,6 +1037,7 @@ function newState() {
     v: 1, day: 1, time: DAY_START, money: 120, energy: 100, maxEnergy: 100, inv, sel: 0,
     hoeLv: 0, canLv: 0, water: CAN_CAP[0],
     field: {}, debris: [], placed: [], xp: 0, lvl: 0, fished: 0,
+    cafe: { served: 0, earned: 0, ratings: [], known: {}, dayServed: 0, dayEarned: 0 },
     machines: mkMachines(),
     bin: [], flags: {}, clues: [], totalEarned: 0, weather: 'klar', workers: [], candidate: null,
     map: 'house', px: 3 * TS + 8, py: 3 * TS + 12, dir: 'down', talk: 0
@@ -1018,6 +1102,7 @@ class Game {
       if (!s.field || Array.isArray(s.field)) s.field = {};
       if (!Array.isArray(s.debris)) s.debris = [];
       if (!Array.isArray(s.placed)) s.placed = [];
+      s.cafe = Object.assign(base.cafe, d.cafe || {});
       return s;
     } catch (e) { return null; }
   }
@@ -1027,7 +1112,7 @@ class Game {
       'Die Abfindung ist fast weg. Übrig sind 120 €, eine Hacke, eine Gießkanne, eine alte Angelrute, ein paar Guarana- und Mate-Samen und drei Tüten Rohrzucker. Willkommen auf Grundstück 7.',
       'So geht’s: Das Grundstück ist verwildert. Mit der Axt (Taste 3) fällst du Bäume, mit der Spitzhacke (Taste 4) zerschlägst du Steine, Unkraut reißt du mit E aus. Roden, Ernten und Angeln bringen Erfahrung – mit jedem Farm-Level schaltest du neue Bau-Rezepte frei. Auf freiem Gras hackst du mit der Hacke (Taste 1) Beete, säst und gießt mit der Gießkanne (Taste 2). Pflanzen wachsen nur an gegossenen Tagen.',
       'Die Gießkanne füllst du am Brunnen, am Teich oder am Fluss. Im Fluss kannst du mit der Angelrute (Taste 5) auch fischen. Südlich der Farm liegt ein alter Steinbruch mit Stein, Kupfer und E-Schrott. Ernte legst du in die Verkaufskiste neben dem Haus – bezahlt wird morgen früh. Aus Holz, Stein und Altmetall baust du mit B Sprinkler, Vogelscheuchen und mehr.',
-      'Mehr Geld bringt die Verarbeitung. Östlich deiner Farm führt der Weg in die alte Firmensiedlung – eine Geisterstadt. Im großen Bürogebäude dort steht eine Werkstatt. Und am Waldrand der Siedlung wartet ein Händler… angeblich schon seit Jahren.',
+      'Mehr Geld bringt die Verarbeitung. Östlich deiner Farm führt der Weg in die alte Firmensiedlung – eine Geisterstadt. Im großen Bürogebäude dort steht eine Werkstatt. Und am Waldrand der Siedlung wartet ein Händler… angeblich schon seit Jahren. Deine Getränke verkaufst du in der alten Kantine – die du als „Café 404“ wieder aufmachst.',
       'Schlafen speichert das Spiel. Um 2:00 Uhr nachts ist spätestens Schluss – dann fährt dein Körper einfach herunter.'] });
   }
   continueGame() { const s = this.loadSave(); if (!s) { this.startNew(); return; } this.state = s; this.fixWorld(); if (!Inv.has(s.inv, 'rod')) Inv.add(s.inv, 'rod', 1, 0); this.enterPlay(); this.ui.toast(`Spielstand geladen: ${SEASONS[seasonOf(s.day)]}, Tag ${seasonDay(s.day)}`, 'good'); }
@@ -1155,6 +1240,7 @@ class Game {
     if (s.time >= DAY_END) { this.sleep(true); return; }
 
     this.updateFishing(dt);
+    this.updateCafe(dt * TIME_RATE);
     this.movePlayer(dt);
     if (inp.hit('e', ' ', 'enter')) this.act();
 
@@ -1220,7 +1306,7 @@ class Game {
     return false;
   }
   warp(to) { if (this.trans) return; this.sfx.play('door'); this.trans = { phase: 'out', t: 0, to }; }
-  doWarp(to) { this.fishing = null; const s = this.state; s.map = to.map; s.px = to.x * TS + 8; s.py = to.y * TS + 12; s.dir = to.dir || 'down'; this.particles = []; this.floats = []; }
+  doWarp(to) { this.fishing = null; if (to.map === 'cafe') this.enterCafe(); else this.cafe = null; const s = this.state; s.map = to.map; s.px = to.x * TS + 8; s.py = to.y * TS + 12; s.dir = to.dir || 'down'; this.particles = []; this.floats = []; }
 
   // ---------- Zeit & Maschinen ----------
   hasRole(r) { return !!(this.state && this.state.workers && this.state.workers.some(w => w.role === r)); }
@@ -1253,6 +1339,74 @@ class Game {
     if (def.type === 'place') return this.place(t, it);
     if (def.type === 'fertilizer') return this.fertilize(t, it);
     if (def.energy) return this.consume(it);
+  }
+  // ---------- Café 404 ----------
+  cafeOpen() { const t = this.state.time; return t >= CAFE_OPEN && t < CAFE_CLOSE; }
+  cafeRating() { const r = this.state.cafe.ratings; return (r.reduce((a, b) => a + b, 0) + 9) / (r.length + 3); }
+  enterCafe() {
+    this.cafe = { slots: [null, null, null], t: 4 };
+    const s = this.state;
+    setTimeout(() => {
+      if (!this.cafeOpen()) this.toast('Das Café hat von 8:00 bis 20:00 Uhr geöffnet. Jetzt ist zu.', 'bad');
+      else if (!this.possibleCreations().length) this.toast('Ohne Espresso, Tee oder Energydrink im Inventar kommt niemand. Erst in der Werkstatt etwas herstellen.', 'bad');
+      else this.toast(`Café 404 ist geöffnet. Bewertung: ${'★'.repeat(Math.round(this.cafeRating()))}${'☆'.repeat(5 - Math.round(this.cafeRating()))}`, 'good');
+    }, 300);
+  }
+  hasIng(k, n = 1) { const i = ING[k]; return !i.item || Inv.count(this.state.inv, i.item) >= n; }
+  possibleCreations() {
+    const inv = this.state.inv, esp = Inv.count(inv, 'espresso_a') + Inv.count(inv, 'espresso_r');
+    return Object.keys(CREATIONS).filter(id => {
+      const need = {}; for (const st of CREATIONS[id].steps) need[st] = (need[st] || 0) + 1;
+      return Object.entries(need).every(([k, n]) => k === 'esp' ? esp >= n : this.hasIng(k, n));
+    });
+  }
+  updateCafe(mins) {
+    const c = this.cafe; if (!c || this.state.map !== 'cafe') return;
+    for (let i = 0; i < 3; i++) { const g = c.slots[i]; if (!g) continue; g.wait -= mins; if (g.wait <= 0) this.guestLeaves(i, 'Zu lange gewartet', 2); }
+    if (!this.cafeOpen()) { if (c.slots.some(x => x)) { c.slots = [null, null, null]; this.toast('Feierabend. Die letzten Gäste gehen.', 'good'); } return; }
+    c.t -= mins;
+    if (c.t > 0) return;
+    const rating = this.cafeRating();
+    c.t = rnd(14, 30) - (rating - 3) * 4;
+    const free = c.slots.map((x, i) => x ? -1 : i).filter(i => i >= 0), pool = this.possibleCreations();
+    if (!free.length || !pool.length) return;
+    const busy = c.slots.filter(Boolean).map(x => x.name);
+    const cand = GUESTS.filter(gs => !busy.includes(gs[0])), gs = cand[rnd(0, cand.length - 1)];
+    const rec = pool[rnd(0, pool.length - 1)], hasEsp = CREATIONS[rec].steps.includes('esp');
+    const slot = free[rnd(0, free.length - 1)];
+    c.slots[slot] = { name: gs[0], job: gs[1], top: gs[2], hair: gs[3], rec, arabica: hasEsp && Inv.count(this.state.inv, 'espresso_a') >= CREATIONS[rec].steps.filter(x => x === 'esp').length && Math.random() < .3, wait: 150 };
+    this.sfx.play('door');
+  }
+  guestLeaves(i, why, stars) {
+    const c = this.cafe; if (!c || !c.slots[i]) return;
+    const g = c.slots[i]; c.slots[i] = null;
+    if (stars != null) this.rate(stars);
+    if (why) this.toast(`${g.name} geht: ${why}.`, 'bad');
+  }
+  rate(stars) { const r = this.state.cafe.ratings; r.push(stars); if (r.length > 10) r.shift(); }
+  // Prüft die Tasse und kassiert ab
+  serveCup(i, cup, frac, peeked) {
+    const s = this.state, c = this.cafe, g = c && c.slots[i]; if (!g) return;
+    const want = CREATIONS[g.rec].steps;
+    const ok = cup.length === want.length && cup.every((k, j) => want[j] === 'esp' ? (k === 'esp_a' || k === 'esp_r') : k === want[j]);
+    if (!ok) { this.sfx.play('error'); c.slots[i] = null; this.rate(1); return { ok: false, text: `„Das… hab ich nicht bestellt.“ ${g.name} lässt die Tasse stehen und geht.` }; }
+    for (const k of cup) if (ING[k].item && !Inv.has(s.inv, ING[k].item)) { this.sfx.play('error'); return { ok: false, keep: true, text: `Dir fehlt ${ING[k].name} im Inventar.` }; }
+    let base = 0, extras = 0, robusta = false;
+    for (const k of cup) {
+      const it = ING[k].item;
+      if (!it) { extras++; continue; }
+      let best = -1; s.inv.forEach((x, j) => { if (x && x.id === it && (best < 0 || x.q > s.inv[best].q)) best = j; });
+      const q = Inv.take(s.inv, it, 1, best); base += priceOf(it, q); if (k === 'esp_r') robusta = true;
+    }
+    const price = Math.round(base * 1.4 + extras * 5);
+    let stars = frac > .6 ? 5 : frac > .3 ? 4 : 3; if (peeked) stars = Math.min(stars, 4); if (g.arabica && robusta) stars = Math.max(2, stars - 2);
+    const tip = Math.round(price * .3 * frac * (this.cafeRating() / 4) * (g.arabica && robusta ? 0 : 1));
+    s.money += price + tip; s.cafe.served++; s.cafe.earned += price + tip; s.cafe.dayServed++; s.cafe.dayEarned += price + tip;
+    s.cafe.known[g.rec] = (s.cafe.known[g.rec] || 0) + 1;
+    this.rate(stars); c.slots[i] = null;
+    this.sfx.play('coin'); this.gainXP(2); this.ui.refresh();
+    const lines = { 5: '„Perfekt. Genau so. Ich komme wieder.“', 4: '„Gut! Hat ein bisschen gedauert, aber gut.“', 3: '„Okay. Passt schon.“', 2: '„Schmeckt… robust. Ich hatte Arabica gesagt.“' };
+    return { ok: true, text: `${lines[stars] || lines[3]}\n${CREATIONS[g.rec].name}: ${price} €${tip ? ` + ${tip} € Trinkgeld` : ''} · ${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}` };
   }
   isWater(ch) { return ch === 'w' || ch === 'r'; }
   cast(t) {
@@ -1422,6 +1576,12 @@ class Game {
       case 'bed': return this.ui.dialog({ text: 'Schlafen gehen? Der Tag endet und dein Fortschritt wird gespeichert.', choices: [{ label: 'Schlafen', fn: () => this.sleep(false) }, { label: 'Noch nicht' }] });
       case 'debris': return this.hitDebris(o);
       case 'placed': return this.usePlaced(o);
+      case 'customer': return this.ui.openOrder(o.i);
+      case 'counter': { const t = this.target(), c = this.cafe; let best = -1, bd = 9; if (c) c.slots.forEach((g, i) => { if (g) { const d = Math.abs([3, 5, 7][i] - t.x); if (d < bd) { bd = d; best = i; } } }); if (best >= 0 && bd <= 1) return this.ui.openOrder(best); return this.toast(this.cafeOpen() ? 'An dieser Stelle der Theke wartet gerade niemand.' : 'Das Café ist geschlossen (8:00–20:00 Uhr).'); }
+      case 'menu': return this.ui.dialog({ name: 'Karte – Café 404', text: [Object.values(CREATIONS).slice(0, 8).map(c => c.name).join(' · '), Object.values(CREATIONS).slice(8).map(c => c.name).join(' · '), 'Darunter mit Kreide: „Rezepte stehen auf den Bestellzetteln. Wer sie auswendig kann, kriegt mehr Trinkgeld.“'] });
+      case 'cafemachine': return this.ui.dialog({ text: 'Die alte Siebträgermaschine der Kantine. Sie dampft noch. Die Espressi bringst du aber aus der Werkstatt mit – die hier zieht nur noch Milchschaum.' });
+      case 'cafeshelf': return this.ui.dialog({ text: 'Tassen mit Firmenlogos: „OBELISK – Think Ahead“, „Hackathon 2024“, „I survived the migration“. Eine trägt deinen Namen.' });
+      case 'cafetable': return this.ui.dialog({ text: 'Ein Tisch mit eingeritzten Initialen. Und einer Zeile Code: if (rewrite) { panic(); }' });
       case 'bin': return this.useBin();
       case 'candidate': return this.talkCandidate();
       case 'worker': return this.talkWorker(o.i);
@@ -1500,6 +1660,7 @@ class Game {
   }
   useBin() {
     const s = this.state, h = this.held(), def = h && ITEMS[h.id];
+    if (def && CAFE_ONLY.has(h.id)) { this.sfx.play('error'); return this.toast('Getränke verkaufst du frisch zubereitet im Café 404 in der Geisterstadt (8–20 Uhr). Dort bringen sie deutlich mehr.', 'bad'); }
     if (def && def.price) {
       s.bin.push({ id: h.id, n: h.n, q: h.q }); s.inv[s.sel] = null;
       this.sfx.play('coin'); this.toast(`${h.n}× ${def.name} eingelegt (${priceOf(h.id, h.q) * h.n} €, Auszahlung morgen früh)`, 'good'); this.ui.refresh();
@@ -1574,6 +1735,7 @@ class Game {
   }
   morningFarm(msgs) {
     const s = this.state;
+    if (s.cafe.dayServed) { msgs.push(`Café 404: ${s.cafe.dayServed} ${s.cafe.dayServed === 1 ? 'Gast' : 'Gäste'} bedient, ${s.cafe.dayEarned} € eingenommen. Bewertung ${this.cafeRating().toFixed(1)} ★.`); s.cafe.dayServed = 0; s.cafe.dayEarned = 0; }
     // Krähen
     const crops = Object.entries(s.field).filter(([, ft]) => ft.crop && !ft.crop.dead);
     if (s.day >= 5 && crops.length >= 8 && Math.random() < .45) {
@@ -2125,6 +2287,38 @@ class Renderer {
         R(7, 1, 1, 8, '#5f9a4a'); R(8, -1, 1, 1, '#e86a8a');
         break;
       case 'edge': break;
+      case 'cafebld': {
+        const open = this.g.mode === 'play' && this.g.state && this.g.cafeOpen && this.g.cafeOpen();
+        R(0, 10, 80, 54, '#5a3e2b'); for (let j = 14; j < 64; j += 6) R(0, j, 80, 1, '#4a3223');
+        R(-4, -6, 88, 18, '#3a2a22'); R(-4, -6, 88, 3, '#5a463a'); for (let i = -4; i < 84; i += 8) R(i, 9, 4, 3, '#2a1d17');
+        R(18, 14, 44, 12, '#1a120c'); R(19, 15, 42, 10, '#2e2018');
+        ctx.fillStyle = open ? '#f2b35a' : '#7a6a5a'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'center'; ctx.fillText('CAFÉ 404', x + 40, y + 23); ctx.textAlign = 'left';
+        const win = open ? '#f2c76a' : '#2a3a44'; R(6, 32, 18, 14, '#2a1d17'); R(7, 33, 16, 12, win); R(56, 32, 18, 14, '#2a1d17'); R(57, 33, 16, 12, win);
+        R(14, 33, 1, 12, '#2a1d17'); R(64, 33, 1, 12, '#2a1d17'); R(7, 39, 16, 1, '#2a1d17'); R(57, 39, 16, 1, '#2a1d17');
+        R(32, 40, 16, 24, '#2a1d17'); R(33, 41, 14, 23, '#6b4a2e'); R(44, 52, 2, 2, '#c9a54a');
+        R(26, 34, 4, 3, '#efe6d6'); R(27, 33, 2, 1, 'rgba(255,255,255,.4)');
+        if (!open) { R(33, 46, 14, 6, '#efe6d6'); ctx.fillStyle = '#3a281b'; ctx.font = '5px monospace'; ctx.fillText('ZU', x + 36, y + 51); }
+        break; }
+      case 'counter':
+        R(0, -4, o.w * 16, 6, '#8a6238'); R(0, -4, o.w * 16, 1, '#b8905e'); R(0, 2, o.w * 16, 14, '#5a3e2b');
+        for (let i = 6; i < o.w * 16; i += 12) R(i, 4, 1, 10, '#4a3223'); R(0, 15, o.w * 16, 1, '#2a1d17');
+        R(20, -9, 6, 5, '#efe6d6'); R(26, -8, 2, 2, '#efe6d6'); R(70, -10, 8, 6, '#9aa4ab'); R(71, -11, 6, 1, '#c3ccd2'); R(100, -8, 4, 4, '#c87a3a'); break;
+      case 'cafemachine':
+        R(1, -6, 14, 14, '#9aa4ab'); R(1, -6, 14, 2, '#c3ccd2'); R(3, -2, 10, 4, '#2a2e33'); R(4, -1, 2, 1, '#5fe08a'); R(7, 2, 2, 3, '#5a6268'); R(5, 6, 6, 2, '#1a1a1a');
+        if (Math.sin(t * 2) > 0) { R(11, -10 - Math.floor(t * 4) % 3, 1, 2, 'rgba(255,255,255,.35)'); } break;
+      case 'cafeshelf':
+        R(0, 0, 48, 14, '#4a3223'); R(0, 6, 48, 1, '#2a1d17'); [[3, '#c0392b'], [11, '#efe6d6'], [19, '#2e86c1'], [27, '#efe6d6'], [35, '#16a085'], [42, '#f4d03f']].forEach(([cx, c]) => { R(cx, 2, 4, 4, c); R(cx + 4, 3, 1, 2, c); R(cx, 9, 4, 4, c); }); break;
+      case 'menu':
+        R(0, 1, 16, 13, '#1a1e1a'); R(0, 1, 16, 1, '#5a3e2b'); R(0, 13, 16, 1, '#5a3e2b');
+        for (let j = 0; j < 4; j++) { R(2, 3 + j * 2.5, 8, 1, '#e8e2d0'); R(12, 3 + j * 2.5, 2, 1, '#f2b35a'); } break;
+      case 'cafetable':
+        R(4, 6, 24, 5, '#8a6238'); R(4, 6, 24, 1, '#b8905e'); R(14, 11, 4, 5, '#4a3223'); R(0, 9, 4, 5, '#6b2f3a'); R(28, 9, 4, 5, '#6b2f3a'); R(9, 3, 4, 3, '#efe6d6'); R(20, 4, 3, 2, '#3b2414'); break;
+      case 'customer': {
+        const gu = this.g.cafe && this.g.cafe.slots[o.i]; if (!gu) break;
+        this.drawPlayer(ctx, x + 8, y + 15, 'up', 0, false, { top: gu.top, hair: gu.hair, npc: true });
+        const b = Math.round(Math.sin(t * 3 + o.i) * 1.5), lw = gu.wait < 50;
+        R(3, -24 + b, 10, 8, lw ? '#f28b6a' : '#efe6d6'); R(7, -16 + b, 2, 2, lw ? '#f28b6a' : '#efe6d6'); R(5, -22 + b, 5, 4, '#3b2414'); R(10, -21 + b, 1, 2, '#3b2414');
+        break; }
       case 'dump': { const R = rectFn(ctx, x, y);
         R(1, 2, 14, 12, '#2a2e33'); R(1, 2, 14, 1, '#4a5058'); R(3, 4, 8, 1, '#14181b'); R(3, 7, 8, 1, '#14181b'); R(12, 4, 1, 1, '#5fe08a');
         R(14, 5, 16, 10, '#3a3f46'); R(14, 5, 16, 1, '#5a6068'); R(16, 7, 6, 1, '#14181b'); R(16, 10, 6, 1, '#14181b'); R(27, 7, 1, 1, '#e04a3a');
@@ -2406,12 +2600,13 @@ class UI {
     }
     const o = map.objAt(t.x, t.y, g);
     if (o) {
-      const P = { bin: 'Verkaufskiste', well: 'Gießkanne füllen', merchant: 'Mit Grau reden', cart: 'Mit Grau reden', bed: 'Schlafen', lantern: 'Laterne', dump: 'Schrotthaufen ansehen', table: 'Laptop', shelf: 'Regal', window: 'Fenster', fireplace: 'Ofen', cactus: 'Kaktus', board: 'Rezepte lesen', rack: 'Server-Schrank', desk: 'Schreibtisch', cooler: 'Wasserspender', printer: 'Drucker', ficus: 'Ficus', cabinet: 'Aktenschrank', terminal: 'Terminal', note: 'Zettel aufheben', figure: '…', monitor: 'Monitor', shroom: 'Pilz', sign: 'Schild lesen', ruin: 'Ruine ansehen' };
+      const P = { bin: 'Verkaufskiste', well: 'Gießkanne füllen', merchant: 'Mit Grau reden', cart: 'Mit Grau reden', bed: 'Schlafen', lantern: 'Laterne', dump: 'Schrotthaufen ansehen', menu: 'Karte lesen', cafemachine: 'Siebträger', cafeshelf: 'Tassenregal', cafetable: 'Tisch', counter: 'Bestellung annehmen', table: 'Laptop', shelf: 'Regal', window: 'Fenster', fireplace: 'Ofen', cactus: 'Kaktus', board: 'Rezepte lesen', rack: 'Server-Schrank', desk: 'Schreibtisch', cooler: 'Wasserspender', printer: 'Drucker', ficus: 'Ficus', cabinet: 'Aktenschrank', terminal: 'Terminal', note: 'Zettel aufheben', figure: '…', monitor: 'Monitor', shroom: 'Pilz', sign: 'Schild lesen', ruin: 'Ruine ansehen' };
       if (MACHINES[o.kind]) { const m = s.machines[o.kind]; return `${key}: ${MACHINES[o.kind].name}${m.ready ? ' – abholen' : m.busy ? ' – arbeitet (' + fmtDur(m.left) + ')' : ''}`; }
       if (o.kind === 'edge') return `→ ${o.prompt}`;
       if (o.kind === 'debris') { const D = DEBRIS[o.type], h = g.held(); return D.tool && (!h || h.id !== D.tool) ? `${D.name} – braucht ${D.tool === 'axe' ? 'Axt' : 'Spitzhacke'}` : `${key}: ${D.name} ${D.tool === 'axe' ? 'hacken' : D.tool ? 'zerschlagen' : 'ausreißen'}`; }
       if (o.kind === 'placed') return `${key}: ${ITEMS[o.type].name}`;
       if (o.kind === 'candidate') return `${key}: Mit ${s.candidate.name} reden (Bewerbung)`;
+      if (o.kind === 'customer') { const gu = g.cafe && g.cafe.slots[o.i]; return gu ? `${key}: Bestellung von ${gu.name} (${gu.job})` : ''; }
       if (o.kind === 'worker') return `${key}: ${s.workers[o.i].name}`;
       if (o.kind === 'door' || o.kind === 'exit' || o.kind === 'steeldoor') return `${key}: ${o.prompt}${o.locked && o.locked(g) ? ' (verschlossen)' : ''}`;
       if (P[o.kind]) return `${key}: ${P[o.kind]}`;
@@ -2449,6 +2644,11 @@ class UI {
         if (Math.floor(d.shown) !== before) { this.el.dialog.querySelector('.text').textContent = full.slice(0, Math.floor(d.shown)); if (Math.floor(d.shown) % 3 === 0) this.g.sfx.play('blip'); }
         if (d.shown >= full.length) this.renderDialog();
       }
+    }
+    if (this.panel === 'order' && this.order && !this.order.result) {
+      const o = this.order; o.left -= dt;
+      const bar = document.getElementById('patbar'); if (bar) { bar.style.width = Math.max(0, o.left / o.max * 100) + '%'; bar.style.background = o.left / o.max < .3 ? 'var(--bad)' : ''; }
+      if (o.left <= 0) { this.g.guestLeaves(o.i, 'Keine Geduld mehr', 1); o.result = { ok: false, text: 'Zu langsam. Der Gast ist gegangen.' }; this.renderOrder(); }
     }
     this.updateHUD();
   }
@@ -2493,6 +2693,7 @@ class UI {
         if (inp.hit('escape')) this.closePanel();
         return;
       }
+      if (this.panel === 'order' && this.order && this.order.result) { if (inp.hit('e', ' ', 'enter', 'escape')) { this.order = null; this.closePanel(); } return; }
       if (this.panel === 'summary' || this.panel === 'cliff') { if (inp.hit('e', ' ', 'enter', 'escape')) this.closePanel(); return; }
       if (inp.hit('escape') || (this.panel === 'inv' && inp.hit('i', 'tab')) || (this.panel === 'journal' && inp.hit('j')) || (this.panel === 'craft' && inp.hit('b')) || (this.panel === 'pause' && inp.hit('p'))) this.closePanel();
       return;
@@ -2518,7 +2719,8 @@ class UI {
   onAction(a, v) {
     const g = this.g;
     switch (a) {
-      case 'close': this.closePanel(); break;
+      case 'close': this.order = null; this.closePanel(); break;
+      case 'ing': case 'emptycup': case 'peek': case 'decline': case 'serve': this.orderAction(a, v); break;
       case 'slot': {
         const i = +v, s = g.state;
         if (this.invPick === null) { if (s.inv[i]) this.invPick = i; }
@@ -2565,6 +2767,47 @@ class UI {
       html += `<div class="row"><div class="ic" style="background-image:url(${Sprites.iconURL(r.out)})"></div><div class="info"><b>${r.n > 1 ? r.n + '× ' : ''}${esc(ITEMS[r.out].name)}</b><br><small>${esc(ITEMS[r.out].desc)}</small><br><small>${r.in.map(([id, n]) => `<span style="color:${Inv.count(s.inv, id) >= n ? 'var(--eerie)' : 'var(--bad)'}">${n}× ${esc(ITEMS[id].name)}</span>`).join(' + ')}</small></div><button data-a="craft" data-v="${i}" ${ok ? '' : 'disabled'}>Bauen</button></div>`;
     });
     this.openPanel('craft', html);
+  }
+  openOrder(i) {
+    const g = this.g, gu = g.cafe && g.cafe.slots[i]; if (!gu) return;
+    const rec = CREATIONS[gu.rec], known = (g.state.cafe.known[gu.rec] || 0) >= 2;
+    this.order = { i, cup: [], max: 22 + rec.steps.length * 4, left: 22 + rec.steps.length * 4, peeked: false, showRecipe: !known, result: null };
+    g.sfx.play('select'); this.renderOrder();
+  }
+  renderOrder() {
+    const g = this.g, o = this.order, gu = g.cafe && g.cafe.slots[o.i], s = g.state;
+    if (!gu && !o.result) return this.closePanel();
+    if (o.result) {
+      this.openPanel('order', `<h2>☕ ${o.result.ok ? 'Serviert!' : 'Hmm…'}</h2><p style="white-space:pre-line">${esc(o.result.text)}</p><button data-a="close">Weiter</button>`); return;
+    }
+    const rec = CREATIONS[gu.rec];
+    const stepName = k => k === 'esp' ? (gu.arabica ? 'Espresso (Arabica)' : 'Espresso') : ING[k].name;
+    let html = `<h2>☕ ${esc(gu.name)} <small style="color:var(--dim);font-weight:normal">${esc(gu.job)}</small></h2><button class="close" data-a="close" title="Später">✕</button>`;
+    html += `<p style="font-size:13px">„${esc(rec.say)}“${gu.arabica ? ' <b style="color:var(--warm)">Aber nur mit Arabica!</b>' : ''}</p>`;
+    html += `<div class="patience"><div id="patbar" style="width:${Math.max(0, o.left / o.max * 100)}%"></div></div>`;
+    html += `<div class="ordwrap"><div class="cupbox"><div class="cup">${o.cup.map(k => `<div style="background:${ING[k].col}" title="${esc(ING[k].name)}"></div>`).join('')}</div><div class="cuphandle"></div><small>${esc(rec.name)}</small></div>`;
+    html += `<div class="recipe">${o.showRecipe ? `<b>Rezeptzettel: ${esc(rec.name)}</b><ol>${rec.steps.map((k, j) => `<li style="${j < o.cup.length ? 'color:var(--eerie)' : ''}">${esc(stepName(k))}</li>`).join('')}</ol><small style="color:var(--dim)">${(s.cafe.known[gu.rec] || 0) < 2 ? 'Neues Rezept – der Zettel liegt dabei.' : 'Gespickt: höchstens 4 ★.'}</small>` : `<b>${esc(rec.name)}</b><p style="font-size:12px;color:var(--dim)">Das kennst du auswendig. Reihenfolge = Einfüllreihenfolge, von unten nach oben.</p><button data-a="peek">Rezept spicken (max. 4 ★)</button>`}</div></div>`;
+    html += `<h3>Aus dem Inventar</h3><div class="ings">`;
+    for (const k of ['esp_a', 'esp_r', 'gruentee', 'oolong', 'schwarztee', 'energy']) { const n = Inv.count(s.inv, ING[k].item) - o.cup.filter(x => x === k).length; html += `<button data-a="ing" data-v="${k}" ${n > 0 ? '' : 'disabled'}><i style="background:${ING[k].col}"></i>${esc(ING[k].name)} <small>(${n})</small></button>`; }
+    html += `</div><h3>Von der Theke</h3><div class="ings">`;
+    for (const k of ['wasser', 'milch', 'schaum', 'eis', 'tonic', 'zitrone', 'honig', 'zucker', 'vanille', 'gewuerz']) html += `<button data-a="ing" data-v="${k}"><i style="background:${ING[k].col}"></i>${esc(ING[k].name)}</button>`;
+    html += `</div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button data-a="serve" ${o.cup.length ? '' : 'disabled'}>✔ Servieren</button><button data-a="emptycup" ${o.cup.length ? '' : 'disabled'}>Ausleeren</button><button data-a="decline">Ablehnen</button></div>`;
+    this.openPanel('order', html);
+  }
+  orderAction(a, v) {
+    const g = this.g, o = this.order; if (!o) return;
+    if (a === 'ing') {
+      if (o.cup.length >= 6) { g.sfx.play('error'); return; }
+      o.cup.push(v); g.sfx.play(ING[v].item ? 'pour' : 'blip');
+    } else if (a === 'emptycup') { o.cup = []; o.left -= o.max * .1; g.sfx.play('water'); }
+    else if (a === 'peek') { o.peeked = true; o.showRecipe = true; }
+    else if (a === 'decline') { g.guestLeaves(o.i, 'Du hast abgelehnt', null); this.order = null; return this.closePanel(); }
+    else if (a === 'serve') {
+      const r = g.serveCup(o.i, o.cup, Math.max(0, o.left / o.max), o.peeked);
+      if (r.keep) { g.toast(r.text, 'bad'); }
+      else { o.result = r; }
+    }
+    this.renderOrder();
   }
   openJournal() {
     const s = this.g.state;
