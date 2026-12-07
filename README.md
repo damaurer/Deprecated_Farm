@@ -1,35 +1,132 @@
 # Deprecated Farm – Vom Coder zum Kaffeebauer
 
-Ein gemütlich-düsteres Farming-Browsergame in Pixel-Art-Optik, angelehnt an das Genre von Stardew Valley. Das ganze Spiel ist **eine einzige HTML-Datei** (`index.html`). HTML, CSS und JavaScript stehen inline darin, es gibt keine Bibliotheken, keine CDNs und keine externen Bilder oder Sounds. Alle Grafiken werden zur Laufzeit per Canvas gezeichnet, alle Soundeffekte mit der Web Audio API erzeugt. Zum Spielen öffnet man die Datei einfach im Browser, das geht auch offline.
+![Startmenü](screenshots/01-startmenue.png)
 
-## Schnellstart
+**Du warst Softwareentwickler. Dann kam die KI und du wurdest *deprecated*.**
 
-- `index.html` im Browser öffnen, fertig. Es gibt keine Installation und keinen Build-Schritt.
-- Online spielen über GitHub Pages: https://damaurer.github.io/Deprecated_Farm/ (sobald Pages im Repository aktiviert ist).
-- Steuerung: WASD oder Pfeiltasten zum Laufen, E für die Aktion, 1–0 für die Hotbar, I Inventar, J Tagebuch, C Bauen, Esc Pause. Mit B öffnet sich der Boss-Modus: ein erfundener Bürokalender verdeckt das Spiel. Auf dem Handy gibt es ein Steuerkreuz und einen Aktionsknopf.
-- Der Ton lässt sich schon im Startmenü und jederzeit im Pausemenü ausschalten.
+Mit der Abfindung kaufst du ein verwildertes Grundstück tief im Nebelwald. Dort rodest du Wildnis, baust echte Kaffee- und Teesorten an und verarbeitest sie in einer verlassenen Firmenwerkstatt. Im eigenen Café verkaufst du sie an andere entlassene IT-Leute. Und du fragst dich, warum in den alten Büros nachts grünes Licht brennt.
 
-## Worum geht es?
+*Deprecated Farm* ist ein gemütlich-düsteres Farming-Spiel in Pixel-Art für den Browser, angelehnt an das Genre von Stardew Valley. Das ganze Spiel ist **eine einzige HTML-Datei** ohne Bibliotheken, ohne externe Bilder und ohne Sounddateien. Jede Grafik wird zur Laufzeit gezeichnet, jeder Ton mit der Web Audio API erzeugt. Das Spiel läuft offline, am Rechner und auf dem Handy.
 
-Du warst Softwareentwickler, bis die KI deinen Job übernommen hat. Mit der Abfindung kaufst du ein verwildertes Grundstück im Nebelwald, rodest, baust Kaffee, Tee, Guarana und Mate an, verarbeitest alles in einer alten Firmenwerkstatt und verkaufst es in deinem eigenen Café an andere entlassene IT-Leute. Nebenbei findest du heraus, dass die Firma OBELISK nie verschwunden ist, und dass dein Grundstück kein Zufall war. Die Geschichte ist in sechs Kapitel gegliedert und endet mit einem Cliffhanger. Danach läuft die Farm endlos weiter.
+## ▶ Spielen
+
+- **Lokal:** `index.html` herunterladen und im Browser öffnen. Es gibt keine Installation und keinen Build.
+- **Online:** https://damaurer.github.io/Deprecated_Farm/ (sobald GitHub Pages für das Repository aktiv ist)
+- Gespeichert wird automatisch beim Schlafengehen, im Browser (`localStorage`).
+
+---
+
+## Die Geschichte
+
+Die Kündigung kam an einem Dienstag. Die Abfindung reicht für genau ein Grundstück: **Nummer 7**, im Nebelwald, gleich neben dem verlassenen Campus der **OBELISK GmbH**. Der Makler hat dir die Schlüssel durchs Autofenster gereicht und ist nicht ausgestiegen.
+
+Mit der Zeit merkst du, dass das kein Zufall war. In der Werkstatt liegt ein Memo über die „planmäßige Freisetzung von Fachkräften“. In einen Server-Schrank ist ein Auge aus geschweiften Klammern geritzt `{ ◉ }`. Im Archiv liegt eine Personalakte mit deinem Namen und dem Vermerk *„Subjekt wird Ertrag liefern“*. Nachts steht jemand im Nebel.
+
+![Die Geisterstadt bei Nacht](screenshots/06-geisterstadt-nacht.png)
+
+Die Geschichte ist in **sechs Kapitel** gegliedert: *Deprecated*, *Wurzeln schlagen*, *Café 404*, *Das Klammer-Auge*, *Akte #0451* und *Phase 3*. Jedes Kapitel beginnt mit einer eigenen Einblendung und einem Ziel. Am Ende steht ein Cliffhanger, danach läuft die Farm endlos weiter.
+
+![Kapitel-Einblendung](screenshots/10-kapitel.png)
+
+→ Die ganze Geschichte (mit Spoilern): [docs/01-story.md](docs/01-story.md)
+
+---
+
+## So spielt es sich
+
+### 1. Roden und anbauen
+Am Anfang ist das Grundstück zugewuchert. Mit Axt und Spitzhacke räumst du Bäume, Stämme, Steine und Felsen weg und bekommst dafür Holz, Stein, Fasern und Altmetall. Jedes freie Grasfeld kann ein Beet werden.
+
+Angebaut werden echte Nutzpflanzen: **Arabica**, **Robusta**, **Teestrauch** (*Camellia sinensis*), **Guarana**, **Mate** und **Tomaten**. Jede Pflanze hat ihre eigenen Jahreszeiten. Gegossen wird von Hand, bis du dir Sprinkler bauen kannst. Je nach Boden gibt es die Ernte in den Qualitätsstufen *Beta*, *Stable* oder *LTS*.
+
+![Die Farm](screenshots/02-farm.png)
+
+### 2. Bauen und automatisieren
+Roden, Ernten und Angeln bringen Erfahrung. Mit jedem **Farm-Level** schaltest du neue Bau-Rezepte frei: Dünger, die Vogelscheuche „Firewall“ gegen Krähen, die Sprinkler „cron“ und „cron Pro“ und am Ende den Ernte-Bot „Webhook“, der morgens selbst erntet.
+
+![Bau-Menü](screenshots/11-bauen.png)
+
+### 3. Fluss und Steinbruch
+Quer über die Farm fließt ein Fluss. Dort angelst du echte heimische Fische, von Rotauge und Bachforelle bis zum seltenen Wels in Sommernächten. Wenn das ❗ erscheint, musst du schnell sein. Südlich der Farm liegt ein **Steinbruch** mit Kupferadern und Bergen von E-Schrott, auf denen „deprecated“ steht.
+
+| Angeln | Steinbruch |
+|---|---|
+| ![Angeln am Fluss](screenshots/03-fluss-angeln.png) | ![Steinbruch](screenshots/04-steinbruch.png) |
+
+### 4. Verarbeiten in der Werkstatt
+Östlich der Farm liegt die Geisterstadt mit dem alten OBELISK-Campus. In der Werkstatt stehen fünf umgebaute Maschinen, die so arbeiten wie in echt. Kaffeekirschen gehen durch die Nassaufbereitung zu Rohkaffee, dann in den Röster und schließlich in den Siebträger zum Espresso. Teeblätter werden je nach Oxidation zu Grüntee, Oolong oder Schwarztee. Aus Guarana, Mate, Rohrzucker und Wasser entsteht ein Energydrink.
+
+| Geisterstadt | Werkstatt |
+|---|---|
+| ![Geisterstadt](screenshots/05-geisterstadt.png) | ![Werkstatt](screenshots/07-werkstatt.png) |
+
+### 5. Verkaufen im Café 404
+Getränke verkaufst du in deinem eigenen Café in der alten Kantine. Ehemalige Kolleginnen und Kollegen bestellen **Kreationen**: Cappuccino, Latte Macchiato, Flat White, Chai Latte, London Fog und IT-Spezialitäten wie „Hotfix“ oder „Legacy-System“. Im Minigame gibst du die Zutaten in der richtigen Reihenfolge in die Tasse, bevor die Geduld des Gastes abläuft. Wer schnell ist und die Rezepte auswendig kann, bekommt mehr Trinkgeld und bessere Bewertungen.
+
+| Café | Bestell-Minigame |
+|---|---|
+| ![Café 404](screenshots/08-cafe.png) | ![Minigame](screenshots/09-cafe-minigame.png) |
+
+Alles andere, also Ernte, Bohnen, Fische und Rohstoffe, kommt in die Verkaufskiste neben der Hütte. Ausgezahlt wird über Nacht.
+
+### 6. Leute einstellen und weitergraben
+Die KI hat nicht nur dich ersetzt. Immer wieder suchen ehemalige Sysadmins, Entwicklerinnen, DevOps-Leute, Tester und Vertriebler Arbeit. Gegen Tageslohn gießen, ernten und verkaufen sie für dich. Nebenbei sammelst du im Tagebuch Hinweise auf das, was OBELISK wirklich vorhat.
+
+![Tagebuch](screenshots/12-tagebuch.png)
+
+---
+
+## Steuerung
+
+| Taste | Aktion |
+|---|---|
+| WASD / Pfeiltasten | Laufen |
+| E / Leertaste / Enter / Klick | Aktion: hacken, gießen, ernten, reden, Maschinen bedienen |
+| 1–0 / Mausrad | Hotbar-Platz wählen |
+| I / Tab | Inventar |
+| J | Tagebuch mit Kapiteln und Hinweisen |
+| C | Bau-Menü |
+| Esc / P | Pause |
+| **B** | **Boss-Modus** |
+
+Auf dem Handy gibt es ein Steuerkreuz, einen großen E-Knopf und Menü-Knöpfe am Rand.
+
+| Handy: Start | Handy: Farm |
+|---|---|
+| ![Handy Startmenü](screenshots/14-handy-start.png) | ![Handy Farm](screenshots/15-handy-farm.png) |
+
+### Boss-Modus
+Kommt jemand rein, drückst du **B**. Sofort verdeckt ein ganz unauffälliger Bürokalender das Spiel, mit Terminen wie „Retro der Retro“, „Kickoff zum Kickoff“ und „Quick Call – ‚dauert nur 5 Minuten‘“. Das Spiel steht still und der Ton ist aus. Nochmal **B** (oder ein Doppelklick) bringt dich zurück auf die Farm.
+
+![Boss-Modus](screenshots/13-boss-modus.png)
+
+---
 
 ## Dokumentation
+
+Jeder Spielschritt ist ausführlich beschrieben:
 
 | Teil | Inhalt |
 |---|---|
 | [Die Geschichte](docs/01-story.md) | Sechs Kapitel vom Rauswurf bis zum Cliffhanger |
-| [Spielstart und Bedienung](docs/02-bedienung.md) | Startbildschirm, Steuerung (Tastatur, Maus, Touch), HUD |
+| [Spielstart und Bedienung](docs/02-bedienung.md) | Startbildschirm, Steuerung, HUD, Boss-Modus |
 | [Die Spielwelt](docs/03-spielwelt.md) | Farm, Geisterstadt, Steinbruch und alle Innenräume |
 | [Spielablauf](docs/04-spielablauf.md) | Zeit, Energie, Wetter und der Spielkreislauf Schritt für Schritt |
 | [Farm: Hindernisse, Rohstoffe und Bauen](docs/05-farm-und-bauen.md) | Roden, Rohstoffe, Farm-Level, Bau-Menü, Krähen |
 | [Angeln](docs/06-angeln.md) | Angelrute, Biss-Timing, alle Fischarten |
-| [Café 404 und Verkauf](docs/07-cafe-und-verkauf.md) | Café 404 mit Bestell-Minigame, Kreationen, Verkaufskiste, Preise |
-| [Pflanzen und Qualität](docs/08-pflanzen-und-qualitaet.md) | Kaffee, Tee, Guarana, Mate und die drei Qualitätsstufen |
-| [Verarbeitung in der Werkstatt](docs/09-verarbeitung.md) | Kaffee-, Tee- und Energydrink-Herstellung in der Werkstatt |
+| [Café 404 und Verkauf](docs/07-cafe-und-verkauf.md) | Bestell-Minigame, alle Kreationen, Verkaufskiste, Preise |
+| [Pflanzen und Qualität](docs/08-pflanzen-und-qualitaet.md) | Alle Pflanzen und die drei Qualitätsstufen |
+| [Verarbeitung in der Werkstatt](docs/09-verarbeitung.md) | Kaffee-, Tee- und Energydrink-Herstellung |
 | [Händler und Mitarbeiter](docs/10-haendler-und-mitarbeiter.md) | Grau und sein Shop, ehemalige IT-Leute einstellen |
-| [Inventar, Tagesende und Speichern](docs/11-inventar-und-speichern.md) | Inventar, Hotbar, Schlafen, Tageszusammenfassung, Pausemenü |
-| [Mystery: alle Hinweise](docs/12-mystery.md) | Alle fünf Hinweise mit Fundort und Wortlaut (Spoiler!) |
-| [Wirtschaft](docs/13-wirtschaft.md) | Zahlen und Balancing im Überblick |
+| [Inventar, Tagesende und Speichern](docs/11-inventar-und-speichern.md) | Inventar, Schlafen, Tageszusammenfassung, Pausemenü |
+| [Mystery: alle Hinweise](docs/12-mystery.md) | Alle fünf Hinweise mit Fundort (Spoiler!) |
+| [Wirtschaft](docs/13-wirtschaft.md) | Zahlen und Balancing |
 | [Technik](docs/14-technik.md) | Aufbau der Datei, Rendering, Speichern, Sound |
 
-Die Dokumentation beschreibt den aktuellen Stand von `index.html` und wird bei jeder Änderung am Spiel mit angepasst.
+## Technik in Kürze
+
+- Eine Datei: `index.html` mit HTML, CSS und JavaScript inline. Keine Abhängigkeiten, kein CDN, kein Build.
+- Prozedurale Pixel-Art auf dem Canvas, mit dynamischem Licht, Nebel, Tag-Nacht-Wechsel, Wetter und vier Jahreszeiten.
+- Alle Soundeffekte werden mit der Web Audio API erzeugt. Der Ton lässt sich schon im Startmenü ausschalten.
+- Tastatur, Maus und Touch werden unterstützt.
+- Alle Texte sind auf Deutsch.
