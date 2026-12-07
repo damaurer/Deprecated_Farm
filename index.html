@@ -82,6 +82,23 @@ button:focus{outline:none}
 #panel .chapter{text-align:center;padding:8px 6px}#panel .chapter h2{font-size:26px;color:var(--eerie);margin:4px 0 14px;padding:0}
 #panel .chapter .chno{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 #panel .chapter p{text-align:left;line-height:1.6;font-size:14px}#panel .chapter .goal{border-top:1px solid #22332f;padding-top:10px;color:var(--warm)}
+#boss{position:fixed;inset:0;z-index:100;background:#f3f4f6;color:#222;font:13px/1.35 "Segoe UI",system-ui,Arial,sans-serif;display:flex;flex-direction:column;cursor:default}
+#boss.hidden{display:none}#boss button{font:inherit;background:#fff;color:#222;border:1px solid #c8ccd2;border-radius:3px;padding:4px 10px;box-shadow:none;min-width:0}
+#boss button.on{background:#dfe8f5;border-color:#4a86c8}
+#boss .btop{background:#2f5f98;color:#fff;display:flex;align-items:center;gap:18px;padding:8px 14px}#boss .bapp{font-weight:600;font-size:15px}
+#boss .bsearch{flex:1;max-width:420px;background:#ffffff26;border-radius:3px;padding:4px 10px;color:#e8eef6}#boss .buser{margin-left:auto;opacity:.9}
+#boss .btool{display:flex;align-items:center;gap:6px;padding:8px 14px;border-bottom:1px solid #d8dbe0;background:#fff}#boss .btool b{margin-left:10px;font-size:15px}
+#boss .bmain{flex:1;display:flex;min-height:0}#boss .bside{width:210px;padding:12px;border-right:1px solid #d8dbe0;background:#fafbfc;overflow:auto}
+#boss .bside h4{margin:14px 0 6px;font-size:12px;color:#555}#boss .bside label{display:flex;align-items:center;gap:6px;padding:2px 0}#boss .bside label i{width:10px;height:10px;border-radius:2px;display:inline-block}
+#boss .bmini{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:11px}#boss .bmini i{font-style:normal;color:#888}#boss .bmini span.on{background:#2f5f98;color:#fff;border-radius:50%}
+#boss .bgrid{flex:1;display:flex;overflow:auto;background:#fff}#boss .bhours{width:52px;color:#777;font-size:11px;text-align:right;padding-right:6px}#boss .bhours>div:not(.bdh){border-top:1px solid #eee}
+#boss .bday{flex:1;min-width:120px;border-left:1px solid #e3e5e8}#boss .bdh{height:34px;padding:8px;border-bottom:1px solid #d8dbe0;font-size:13px;color:#555;box-sizing:border-box}
+#boss .bday.today .bdh{color:#2f5f98;border-bottom:2px solid #2f5f98}#boss .bdb{position:relative;background:repeating-linear-gradient(#fff 0 43px,#eee 43px 44px)}
+#boss .bev{position:absolute;left:3px;right:3px;border-left:3px solid;border-radius:2px;padding:2px 5px;overflow:hidden;font-size:11.5px;box-sizing:border-box}
+#boss .bev b{display:block;font-weight:600;color:#1d2a38}#boss .bev span{color:#555;font-size:10.5px}#boss .bnow{position:absolute;left:0;right:0;border-top:2px solid #d13438}
+#boss .bremind{position:absolute;right:18px;bottom:36px;background:#fff;border:1px solid #c8ccd2;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:10px 14px;max-width:320px;font-size:12.5px}
+#boss .bremind u{color:#2f5f98;cursor:pointer}#boss .bstatus{border-top:1px solid #d8dbe0;background:#fafbfc;color:#666;font-size:11.5px;padding:4px 14px}
+@media (max-width:700px){#boss .bside{display:none}#boss .bday{min-width:90px}#boss .btool button:not(:first-child){display:none}#boss .btool b{font-size:13px}#boss .bsearch{display:none}}
 #title .sound{margin-top:12px;font-size:13px;padding:6px 14px;min-width:0}
 #panel table{border-collapse:collapse;font-size:13px;width:100%}
 #panel td{padding:4px 6px;border-bottom:1px solid #22332f;vertical-align:top}
@@ -133,7 +150,7 @@ button:focus{outline:none}
 <div id="hud" class="hidden">
   <div id="hud-left" class="panel"><div id="hud-date"></div><div id="hud-weather"></div></div>
   <div id="hud-right" class="panel"><div id="hud-time">06:00</div><div id="hud-money">0 €</div><div id="energy"><div id="energy-fill"></div></div></div>
-  <div id="hud-buttons"><button data-hud="inv" title="Inventar (I)">🎒</button><button data-hud="journal" title="Tagebuch (J)">📓</button><button data-hud="craft" title="Bauen (B)">🔨</button><button data-hud="pause" title="Pause (Esc)">☰</button></div>
+  <div id="hud-buttons"><button data-hud="inv" title="Inventar (I)">🎒</button><button data-hud="journal" title="Tagebuch (J)">📓</button><button data-hud="craft" title="Bauen (C)">🔨</button><button data-hud="pause" title="Pause (Esc)">☰</button></div>
   <div id="itemname"></div>
   <div id="prompt" class="panel hidden"></div>
   <div id="hotbar" class="panel"></div>
@@ -152,9 +169,10 @@ button:focus{outline:none}
   <p class="intro panel">Du warst Softwareentwickler. Dann kam die KI – und du wurdest <em>deprecated</em>. Mit deiner Abfindung hast du ein verwildertes Grundstück tief im Nebelwald gekauft. Zwischen den Bäumen stehen die verlassenen Bürogebäude einer Firma, über die niemand spricht. Zeit für einen Neustart: Kaffee, Tee und Energydrinks statt Sprints und Stand-ups.<br><br>Nur eine Frage lässt dich nicht los: Warum brennt nachts Licht in den Büros?</p>
   <div class="buttons"><button id="btn-new">Neues Spiel</button><button id="btn-continue">Fortsetzen</button></div>
   <button id="btn-sound" class="sound">🔊 Sound: an</button>
-  <div class="hint">WASD / Pfeiltasten: Laufen · E / Leertaste: Aktion · 1–0 / Mausrad: Hotbar · I: Inventar · J: Tagebuch · Esc: Pause<br>Auf dem Handy: Steuerkreuz links, Aktionsknopf rechts. Gespeichert wird beim Schlafen.</div>
+  <div class="hint">WASD / Pfeiltasten: Laufen · E / Leertaste: Aktion · 1–0 / Mausrad: Hotbar · I: Inventar · J: Tagebuch · C: Bauen · Esc: Pause · B: Boss-Modus<br>Auf dem Handy: Steuerkreuz links, Aktionsknopf rechts. Gespeichert wird beim Schlafen.</div>
 </div>
 <div id="fade"></div>
+<div id="boss" class="hidden" ondblclick="window.game && game.boss && game.toggleBoss()"></div>
 
 <script>
 'use strict';
@@ -401,6 +419,54 @@ const CHAPTERS = [
       'O. Wie OBELISK? Oder wie jemand, der dort einmal gearbeitet hat und dich warnen will? Die Handschrift zittert.',
       'Natürlich hörst du nicht auf zu graben. Du bist Entwickler. Du hörst nie auf, bevor du weißt, warum es kaputt ist.'] }
 ];
+
+// ---------- Boss-Modus: erfundene Termine ----------
+const BOSS_EVENTS = [
+  ['Daily Stand-up (Sitzplätze vorhanden)', 'Raum Pluto, 4. OG', 15], ['Weekly Sync zum Daily', 'Videocall', 30], ['Retro der Retro', 'Raum „Lessons Learned“', 60],
+  ['Alignment: Wer aligned eigentlich wen?', 'Videocall', 60], ['1:1 mit dem Chatbot (Feedbackgespräch)', 'Chatfenster', 30], ['Brainstorming: Synergien heben (Pflicht)', 'Raum „Innovation“', 90],
+  ['Fokuszeit – bitte nicht stören', 'überall', 120], ['Kickoff zum Kickoff', 'Großer Saal', 60], ['Town Hall: Zahlen Q3 (Kamera an!)', 'Videocall', 60],
+  ['Workshop: Agiler Wasserfall', 'Raum Saturn', 120], ['Vorbesprechung zur Vorbereitung des Steering Committee', 'Raum Merkur', 45], ['Lunch & Learn: Excel als Datenbank', 'Kantine', 60],
+  ['Review: Folie 3 von 87', 'Raum Venus', 90], ['Pflichtschulung: Phishing erkennen (Link im Anhang klicken)', 'Lernplattform', 45], ['Offsite-Planung (remote)', 'Videocall', 60],
+  ['Go/No-Go für das Go/No-Go', 'Raum Mars', 30], ['Mittagspause (verschoben)', 'Schreibtisch', 30], ['Migration der Cloud in die Cloud', 'Rechenzentrum', 120],
+  ['Kurzer Sync (2 Std.)', 'Videocall', 120], ['Abstimmung zur Terminabstimmung', 'Raum Jupiter', 30], ['Teamevent-Umfrage auswerten', 'Raum „Spaß“', 45],
+  ['Quick Call – „dauert nur 5 Minuten“', 'Videocall', 60], ['Strategie 2030: Vision für die Mission', 'Vorstandsetage', 90], ['Ticket-Grooming (Backlog: 4.711)', 'Raum Neptun', 60],
+  ['Post-Mortem: Warum das Post-Mortem ausfiel', 'Raum Uranus', 45], ['Kaffee-Chat (verpflichtend, locker)', 'Teeküche', 30], ['Budgetfreigabe für das Freigabe-Tool', 'Raum Merkur', 30]
+];
+const BOSS_COLS = ['#4a86c8', '#5a9a6a', '#c0805a', '#8a6ab8', '#c86a7a', '#4aa8a8'];
+function isoWeek(d) { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - y0) / 864e5 + 1) / 7); }
+function buildBossCalendar() {
+  const now = new Date(), mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7)); mon.setHours(0, 0, 0, 0);
+  const days = ['Mo', 'Di', 'Mi', 'Do', 'Fr'], H0 = 8, H1 = 18, PX = 44;
+  const pool = BOSS_EVENTS.slice().sort(() => Math.random() - .5); let k = 0;
+  let cols = '';
+  for (let d = 0; d < 5; d++) {
+    const date = new Date(mon); date.setDate(mon.getDate() + d);
+    const today = date.toDateString() === now.toDateString();
+    let ev = '', t = H0 * 60 + 30 * Math.floor(Math.random() * 2), n = 0;
+    while (t < H1 * 60 - 30 && n++ < 7) {
+      const [title, loc, dur] = pool[k++ % pool.length]; const end = Math.min(t + dur, H1 * 60), col = BOSS_COLS[(k + d) % BOSS_COLS.length];
+      const hh = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+      ev += `<div class="bev" style="top:${(t - H0 * 60) / 60 * PX}px;height:${(end - t) / 60 * PX - 2}px;border-left-color:${col};background:${col}22"><b>${esc(title)}</b><span>${hh(t)}–${hh(end)} · ${esc(loc)}</span></div>`;
+      t = end + 15 * Math.floor(Math.random() * 3);
+    }
+    const nowLine = today && now.getHours() >= H0 && now.getHours() < H1 ? `<div class="bnow" style="top:${((now.getHours() - H0) * 60 + now.getMinutes()) / 60 * PX}px"></div>` : '';
+    cols += `<div class="bday${today ? ' today' : ''}"><div class="bdh">${days[d]} <b>${date.getDate()}.</b></div><div class="bdb" style="height:${(H1 - H0) * PX}px">${ev}${nowLine}</div></div>`;
+  }
+  let hours = ''; for (let h = H0; h < H1; h++) hours += `<div style="height:${PX}px">${h}:00</div>`;
+  const mName = now.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+  const first = new Date(now.getFullYear(), now.getMonth(), 1), off = (first.getDay() + 6) % 7, dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  let mini = '<div class="bmini">' + ['M', 'D', 'M', 'D', 'F', 'S', 'S'].map(x => `<i>${x}</i>`).join('');
+  for (let i = 0; i < off; i++) mini += '<span></span>';
+  for (let i = 1; i <= dim; i++) mini += `<span class="${i === now.getDate() ? 'on' : ''}">${i}</span>`;
+  mini += '</div>';
+  const remind = pool[Math.floor(Math.random() * pool.length)][0];
+  return `<div class="btop"><span class="bapp">▦ Kalender</span><span class="bsearch">🔍 Suchen</span><span class="buser">Du (abwesend)</span></div>
+  <div class="btool"><button>＋ Neuer Termin</button><button>Heute</button><button>‹</button><button>›</button><b>${esc(mName)} · KW ${isoWeek(now)}</b><span style="flex:1"></span><button class="on">Arbeitswoche</button><button>Woche</button><button>Monat</button></div>
+  <div class="bmain"><div class="bside">${mini}<h4>Meine Kalender</h4><label><i style="background:#4a86c8"></i>Kalender</label><label><i style="background:#c0805a"></i>Projekt Synergie</label><label><i style="background:#5a9a6a"></i>Feiertage (keine)</label><h4>Freigegebene Kalender</h4><label><i style="background:#8a6ab8"></i>Team „Transformation“</label><label><i style="background:#c86a7a"></i>Vorstand (nur frei/gebucht)</label></div>
+  <div class="bgrid"><div class="bhours"><div class="bdh">&nbsp;</div>${hours}</div>${cols}</div></div>
+  <div class="bremind">🔔 Erinnerung: <b>${esc(remind)}</b> beginnt in 5 Minuten. <u>Schlummern</u> · <u>Schließen</u></div>
+  <div class="bstatus">Alle Ordner sind auf dem neuesten Stand. · Verbunden · 1.337 ungelesene Einladungen</div>`;
+}
 
 // ---------- Hilfsfunktionen ----------
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -744,6 +810,7 @@ const Sprites = {
 // =====================================================================
 class Sfx {
   constructor() { this.ctx = null; this.on = true; try { this.on = localStorage.getItem('deprecated-farm-sound') !== 'off'; } catch (e) {} }
+  muteAll(m) { if (this.master) this.master.gain.value = m || !this.on ? 0 : .3; }
   setOn(v) { this.on = v; try { localStorage.setItem('deprecated-farm-sound', v ? 'on' : 'off'); } catch (e) {} if (this.master) this.master.gain.value = v ? .3 : 0; }
   init() {
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
@@ -1148,7 +1215,7 @@ class Game {
     this.ui.dialog({ name: 'Tag 1', text: [
       'Die Abfindung ist fast weg. Übrig sind 120 €, eine Hacke, eine Gießkanne, eine alte Angelrute, ein paar Guarana- und Mate-Samen und drei Tüten Rohrzucker. Willkommen auf Grundstück 7.',
       'So geht’s: Das Grundstück ist verwildert. Mit der Axt (Taste 3) fällst du Bäume, mit der Spitzhacke (Taste 4) zerschlägst du Steine, Unkraut reißt du mit E aus. Roden, Ernten und Angeln bringen Erfahrung – mit jedem Farm-Level schaltest du neue Bau-Rezepte frei. Auf freiem Gras hackst du mit der Hacke (Taste 1) Beete, säst und gießt mit der Gießkanne (Taste 2). Pflanzen wachsen nur an gegossenen Tagen.',
-      'Die Gießkanne füllst du am Brunnen, am Teich oder am Fluss. Im Fluss kannst du mit der Angelrute (Taste 5) auch fischen. Südlich der Farm liegt ein alter Steinbruch mit Stein, Kupfer und E-Schrott. Ernte legst du in die Verkaufskiste neben dem Haus – bezahlt wird morgen früh. Aus Holz, Stein und Altmetall baust du mit B Sprinkler, Vogelscheuchen und mehr.',
+      'Die Gießkanne füllst du am Brunnen, am Teich oder am Fluss. Im Fluss kannst du mit der Angelrute (Taste 5) auch fischen. Südlich der Farm liegt ein alter Steinbruch mit Stein, Kupfer und E-Schrott. Ernte legst du in die Verkaufskiste neben dem Haus – bezahlt wird morgen früh. Aus Holz, Stein und Altmetall baust du mit C Sprinkler, Vogelscheuchen und mehr.',
       'Mehr Geld bringt die Verarbeitung. Östlich deiner Farm führt der Weg in die alte Firmensiedlung – eine Geisterstadt. Im großen Bürogebäude dort steht eine Werkstatt. Und am Waldrand der Siedlung wartet ein Händler… angeblich schon seit Jahren. Deine Getränke verkaufst du in der alten Kantine – die du als „Café 404“ wieder aufmachst.',
       'Schlafen speichert das Spiel. Um 2:00 Uhr nachts ist spätestens Schluss – dann fährt dein Körper einfach herunter.'] });
   }
@@ -1206,6 +1273,13 @@ class Game {
     if (s.harvested == null) s.harvested = s.totalEarned > 0 ? 1 : 0;
     if (s.chapter == null) { s.chapter = 0; this.checkChapter(true); }
   }
+  // ---------- Boss-Modus: Kalender statt Spiel ----------
+  toggleBoss() {
+    this.boss = !this.boss;
+    const el = document.getElementById('boss');
+    if (this.boss) { el.innerHTML = buildBossCalendar(); el.classList.remove('hidden'); this.bossTitle = document.title; document.title = 'Kalender – Woche ' + isoWeek(new Date()); this.sfx.muteAll(true); }
+    else { el.classList.add('hidden'); el.innerHTML = ''; document.title = this.bossTitle || document.title; this.sfx.muteAll(false); }
+  }
   // Kapitel weiterschalten, sobald die Bedingung des nächsten erfüllt ist
   checkChapter(silent) {
     const s = this.state; let moved = false;
@@ -1217,7 +1291,7 @@ class Game {
     while (s.lvl < LEVELS.length - 1 && s.xp >= LEVELS[s.lvl + 1]) {
       s.lvl++;
       const neu = CRAFT.filter(r => r.lvl === s.lvl).map(r => ITEMS[r.out].name).join(', ');
-      this.sfx.play('levelup'); this.toast(`Farm-Level ${s.lvl}! Neu im Bau-Menü (B): ${neu}`, 'good');
+      this.sfx.play('levelup'); this.toast(`Farm-Level ${s.lvl}! Neu im Bau-Menü (C): ${neu}`, 'good');
       s.levelMsg = (s.levelMsg || []).concat(`Farm-Level ${s.lvl} erreicht – freigeschaltet: ${neu}.`);
     }
   }
@@ -1259,6 +1333,8 @@ class Game {
     requestAnimationFrame(t => this.loop(t));
   }
   update(dt) {
+    if (this.input.hit('b')) this.toggleBoss();
+    if (this.boss) return;
     this.t += dt;
     this.ui.update(dt);
     this.updateParticles(dt);
@@ -1276,7 +1352,7 @@ class Game {
     if (inp.hit('escape', 'p')) { this.ui.openPause(); return; }
     if (inp.hit('i', 'tab')) { this.ui.openInventory(); return; }
     if (inp.hit('j')) { this.ui.openJournal(); return; }
-    if (inp.hit('b')) { this.ui.openCraft(); return; }
+    if (inp.hit('c')) { this.ui.openCraft(); return; }
     for (let i = 0; i < 10; i++) if (inp.hit(String((i + 1) % 10))) this.select(i);
     if (inp.wheel) this.select((s.sel + inp.wheel + HOTBAR) % HOTBAR);
 
@@ -2744,7 +2820,7 @@ class UI {
       if (this.panel === 'order' && this.order && this.order.result) { if (inp.hit('e', ' ', 'enter', 'escape')) { this.order = null; this.closePanel(); } return; }
       if (this.panel === 'chapter') { if (inp.hit('e', ' ', 'enter', 'escape')) this.closePanel(); return; }
       if (this.panel === 'summary' || this.panel === 'cliff') { if (inp.hit('e', ' ', 'enter', 'escape')) this.closePanel(); return; }
-      if (inp.hit('escape') || (this.panel === 'inv' && inp.hit('i', 'tab')) || (this.panel === 'journal' && inp.hit('j')) || (this.panel === 'craft' && inp.hit('b')) || (this.panel === 'pause' && inp.hit('p'))) this.closePanel();
+      if (inp.hit('escape') || (this.panel === 'inv' && inp.hit('i', 'tab')) || (this.panel === 'journal' && inp.hit('j')) || (this.panel === 'craft' && inp.hit('c')) || (this.panel === 'pause' && inp.hit('p'))) this.closePanel();
       return;
     }
     if (this.dlg) {
@@ -2783,6 +2859,7 @@ class UI {
       case 'sound': g.sfx.setOn(!g.sfx.on); this.updateSoundBtn(); this.openPause(); break;
       case 'menu': this.closePanel(); g.toTitle(); break;
       case 'journal': this.openJournal(); break;
+      case 'boss': this.closePanel(); this.g.toggleBoss(); break;
       case 'key': {
         if (v === 'C') this.keyCode = this.keyCode.slice(0, -1);
         else if (v === 'OK') { if (this.keyCode.length === 4) { if (!g.checkCode(this.keyCode)) { this.keyCode = ''; this.keyErr = true; } } }
@@ -2896,11 +2973,12 @@ class UI {
       <tr><td>1–0 / Mausrad</td><td>Hotbar-Platz wählen (Handy: antippen)</td></tr>
       <tr><td>I / Tab</td><td>Inventar (Plätze tauschen)</td></tr>
       <tr><td>J</td><td>Tagebuch mit Hinweisen</td></tr>
-      <tr><td>B</td><td>Bauen (Sprinkler, Vogelscheuche, Dünger …)</td></tr>
+      <tr><td>C</td><td>Bauen (Sprinkler, Vogelscheuche, Dünger …)</td></tr>
+      <tr><td>B</td><td>Boss-Modus: Kalender einblenden (nochmal B zurück)</td></tr>
       <tr><td>Esc / P</td><td>Pause</td></tr></table>
       <h3>Kurz erklärt</h3>
       <p>Hindernisse mit Axt und Spitzhacke wegräumen, dann hacken → säen → gießen. Pflanzen wachsen nur an Tagen, an denen sie gegossen wurden. Ernte in die Verkaufskiste (Auszahlung über Nacht) oder in der Werkstatt veredeln. Jede Aktion kostet Energie. Spätestens um 2:00 Uhr endet der Tag. Gespeichert wird beim Schlafen.</p>
-      <div class="btns"><button data-a="close">Weiterspielen</button><button data-a="journal">Tagebuch</button><button data-a="sound">Sound: ${g.sfx.on ? 'an' : 'aus'}</button><button data-a="menu">Hauptmenü</button></div>
+      <div class="btns"><button data-a="close">Weiterspielen</button><button data-a="journal">Tagebuch</button><button data-a="boss">Boss-Modus</button><button data-a="sound">Sound: ${g.sfx.on ? 'an' : 'aus'}</button><button data-a="menu">Hauptmenü</button></div>
       <p style="font-size:12px;color:var(--dim)">Hinweis: Fortschritt seit dem letzten Schlafen geht beim Verlassen verloren.</p>`;
     this.openPanel('pause', html);
   }

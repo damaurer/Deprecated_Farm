@@ -6,7 +6,7 @@ Ein gemütlich-düsteres Farming-Browsergame in Pixel-Art-Optik, angelehnt an da
 
 - `index.html` im Browser öffnen, fertig. Es gibt keine Installation und keinen Build-Schritt.
 - Online spielen über GitHub Pages: https://damaurer.github.io/Deprecated_Farm/ (sobald Pages im Repository aktiviert ist).
-- Steuerung: WASD oder Pfeiltasten zum Laufen, E für die Aktion, 1–0 für die Hotbar, I Inventar, J Tagebuch, B Bauen, Esc Pause. Auf dem Handy gibt es ein Steuerkreuz und einen Aktionsknopf.
+- Steuerung: WASD oder Pfeiltasten zum Laufen, E für die Aktion, 1–0 für die Hotbar, I Inventar, J Tagebuch, C Bauen, Esc Pause. Mit B öffnet sich der Boss-Modus: ein erfundener Bürokalender verdeckt das Spiel. Auf dem Handy gibt es ein Steuerkreuz und einen Aktionsknopf.
 - Der Ton lässt sich schon im Startmenü und jederzeit im Pausemenü ausschalten.
 
 ## Worum geht es?

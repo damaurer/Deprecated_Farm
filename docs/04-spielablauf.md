@@ -74,7 +74,7 @@ Die Ernte in die Werkstatt bringen, die passende Zutat in die Hand nehmen und di
 - **Alles andere** (Ernte, Bohnen, Fische, Rohstoffe) legst du auf der Farm in die Verkaufskiste. Ausgezahlt wird über Nacht.
 
 ### Schritt 9 – Aufrüsten und Leute einstellen
-Mit dem Geld beim Händler Grau mehr Samen, Rohrzucker, Altmetall, eine bessere Hacke oder eine größere Gießkanne kaufen. Mit Rohstoffen im Bau-Menü (B) Sprinkler, Vogelscheuchen, Dünger und Ernte-Bots bauen. Wartet ein Bewerber an der Farm, kann man ihn einstellen.
+Mit dem Geld beim Händler Grau mehr Samen, Rohrzucker, Altmetall, eine bessere Hacke oder eine größere Gießkanne kaufen. Mit Rohstoffen im Bau-Menü (C) Sprinkler, Vogelscheuchen, Dünger und Ernte-Bots bauen. Wartet ein Bewerber an der Farm, kann man ihn einstellen.
 
 ### Schritt 10 – Schlafen
 Ins Bett gehen. Der Tag endet, die Tageszusammenfassung erscheint, und das Spiel wird gespeichert. Am nächsten Morgen geht es mit Schritt 1 oder 3 weiter.

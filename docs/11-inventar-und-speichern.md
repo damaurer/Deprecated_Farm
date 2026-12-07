@@ -41,7 +41,7 @@ Wer bis 2:00 Uhr wach bleibt, bricht zusammen („Watchdog-Neustart“, „Kerne
 
 ### Pausemenü (Esc)
 - Steuerungsübersicht und Kurzerklärung
-- Knöpfe: Weiterspielen, Tagebuch, Sound an/aus, Hauptmenü
+- Knöpfe: Weiterspielen, Tagebuch, Boss-Modus, Sound an/aus, Hauptmenü
 - Fortschritt seit dem letzten Schlafen geht beim Verlassen verloren.
 
 ---

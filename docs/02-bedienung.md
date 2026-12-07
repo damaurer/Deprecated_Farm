@@ -21,9 +21,22 @@ Ein neues Spiel beginnt in deiner Hütte. Fünf Dialogseiten erklären die Ausga
 | 1–9, 0 / Mausrad | Hotbar-Platz wählen |
 | I / Tab | Inventar |
 | J | Tagebuch mit Kapiteln, Hinweisen, Team und Spickzettel |
-| B | Bau-Menü |
+| C | Bau-Menü |
+| B | **Boss-Modus** (siehe unten) |
 | Esc / P | Pausemenü mit Steuerungsübersicht |
 | Handy | Virtuelles Steuerkreuz links, E-Knopf rechts, Hotbar antippen, Knöpfe 🎒 📓 🔨 ☰ oben rechts. Dialoge antippen zum Weiterblättern. |
+
+## Boss-Modus
+
+Kommt jemand ins Zimmer, drückt man **B**. Sofort verdeckt ein bildschirmfüllender, ganz unauffälliger **Kalender** das Spiel. Er sieht aus wie ein gewöhnliches Büro-Kalenderprogramm, ist aber frei erfunden und trägt kein echtes Logo.
+
+- **Arbeitswoche Montag bis Freitag** der echten aktuellen Woche, 8 bis 18 Uhr, mit Kalenderwoche, Monatsübersicht und einer roten Linie für die aktuelle Uhrzeit.
+- **Termine, die es so nicht gibt**, bei jedem Öffnen neu gemischt, zum Beispiel „Retro der Retro“, „Kickoff zum Kickoff“, „Go/No-Go für das Go/No-Go“, „Quick Call – ‚dauert nur 5 Minuten‘“ (60 Minuten), „Workshop: Agiler Wasserfall“, „Lunch & Learn: Excel als Datenbank“ oder „Pflichtschulung: Phishing erkennen (Link im Anhang klicken)“. Insgesamt gibt es 27 Termine mit Raum oder „Videocall“.
+- Seitenleiste mit Kalendern wie „Projekt Synergie“, „Feiertage (keine)“ und „Vorstand (nur frei/gebucht)“, unten rechts eine Erinnerung („… beginnt in 5 Minuten“) und eine Statuszeile mit „1.337 ungelesene Einladungen“.
+- Der Tab-Titel des Browsers wechselt zu „Kalender – Woche 50“ (je nach Woche).
+- Das Spiel ist währenddessen **komplett angehalten**: Die Spielzeit läuft nicht weiter und der Ton ist stumm.
+- **Nochmal B** (oder auf dem Handy ein Doppeltipp auf den Kalender) bringt das Spiel genau so zurück, wie es war. B funktioniert überall: im Startmenü, im Spiel und auch bei offenen Dialogen und Menüs.
+- Im Pausemenü gibt es dafür zusätzlich den Knopf **Boss-Modus**.
 
 **Wie die Aktion funktioniert:** Vor der Spielfigur ist immer ein Zielfeld markiert. Unten am Bildschirm zeigt ein Hinweis, was E dort gerade tun würde, zum Beispiel „E: Hacken“, „E: Ernten“, „→ Zur Geisterstadt“ oder „Guarana: noch 2 Tag(e) – durstig!“. Für die Aktion gilt diese Reihenfolge:
 1. Steht auf dem Zielfeld eine **reife Pflanze**, wird sie geerntet, egal was du in der Hand hältst.

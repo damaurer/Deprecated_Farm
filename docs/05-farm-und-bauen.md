@@ -50,7 +50,7 @@ Am Anfang kennst du nur die einfachen Rezepte. Für Arbeit auf der Farm bekommst
 
 Beim Aufstieg ertönt eine kleine Fanfare, ein Hinweis nennt das neue Rezept, und die Tageszusammenfassung erwähnt es noch einmal. Im Bau-Menü stehen oben das aktuelle Level und die EP bis zum nächsten. Gesperrte Rezepte sind abgedunkelt, mit Schloss und „Wird mit Farm-Level X freigeschaltet“.
 
-## Bau-Menü (B oder 🔨)
+## Bau-Menü (C oder 🔨)
 
 | Gegenstand | Material | Wirkung |
 |---|---|---|
