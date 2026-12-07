@@ -210,6 +210,7 @@ const ITEMS = {
   seed_robusta: { name: 'Robusta-Setzling', type: 'seed', crop: 'robusta', desc: 'Coffea canephora – robust, kräftig, etwa doppelt so viel Koffein wie Arabica, aber weniger wert. 6 Tage, danach alle 3 Tage. Frühling bis Herbst.' },
   seed_tee:     { name: 'Teestrauch-Steckling', type: 'seed', crop: 'tee', desc: 'Camellia sinensis – aus demselben Strauch entstehen Grüntee, Oolong und Schwarztee. Den Unterschied macht nur die Verarbeitung. 5 Tage, danach alle 3 Tage. Ganzjährig.' },
   seed_guarana: { name: 'Guarana-Samen', type: 'seed', crop: 'guarana', desc: 'Paullinia cupana – Samen mit bis zu 6 % Koffein. 3 Tage, einmalige Ernte. Frühling bis Herbst.' },
+  seed_tomate:  { name: 'Tomaten-Setzling „Release Candidate“', type: 'seed', crop: 'tomate', desc: 'Solanum lycopersicum. Braucht Wärme: nur Frühling und Sommer. 7 Tage, danach alle 3 Tage neue Früchte. Wird an einem Stab hochgebunden.' },
   seed_mate:    { name: 'Mate-Samen', type: 'seed', crop: 'mate', desc: 'Ilex paraguariensis – Blätter mit Koffein und Theobromin. 3 Tage, einmalige Ernte. Herbst, Winter und Frühling – nicht im Sommer.' },
   kirsche_a:    { name: 'Arabica-Kirschen', price: 14, desc: 'Reife, rote Kaffeekirschen. In der Nassaufbereitung werden sie entpulpt, fermentiert, gewaschen und getrocknet.' },
   kirsche_r:    { name: 'Robusta-Kirschen', price: 9, desc: 'Kleiner und dunkler als Arabica. Ab in die Nassaufbereitung damit.' },
@@ -224,6 +225,7 @@ const ITEMS = {
   oolong:       { name: 'Oolong „Half-Merged“', price: 50, energy: 20, desc: 'Gewelkt, gerollt, etwa zur Hälfte oxidiert. Blumig, irgendwo zwischen Grün und Schwarz. Trinken: +20 Energie.' },
   schwarztee:   { name: 'Schwarztee „Stacktrace Black“', price: 58, energy: 25, desc: 'Gewelkt, gerollt, voll oxidiert, getrocknet. Malzig und kräftig. Trinken: +25 Energie.' },
   guarana:      { name: 'Guarana-Beeren', price: 10, desc: 'Die Samen enthalten bis zu viermal so viel Koffein wie Kaffeebohnen. Sieht aus wie ein Auge. Starrt zurück.' },
+  tomate:       { name: 'Tomaten', price: 12, desc: 'Rot wie ein fehlgeschlagener Build, aber deutlich gesünder. Botanisch eine Beere. Diskussion darüber bitte nicht im Team-Channel.' },
   mate:         { name: 'Mate-Blätter', price: 8, desc: 'Bitter, ehrlich, koffeinhaltig.' },
   zucker:       { name: 'Rohrzucker', type: 'ingredient', desc: 'Für den Sirup der Energydrinks. Gibt es beim Händler.' },
   energy:       { name: 'Null-Pointer-Energy', price: 55, energy: 50, desc: 'Guarana- und Mate-Extrakt, Rohrzuckersirup, Zitronensäure, Kohlensäure. Referenziert nichts, bewirkt alles. Trinken: +50 Energie.' },
@@ -248,6 +250,7 @@ const CROPS = {
   robusta: { name: 'Robusta-Kaffee', seed: 'seed_robusta', cost: 70, stages: [1, 2, 2, 1], regrow: 3, yield: 'kirsche_r', min: 2, max: 3, seasons: [0, 1, 2], leaf: '#2a5f34', leaf2: '#1f4a28', berry: '#8a1f2a', berry2: '#b8404a', pack: '#5a2a2a', draw: 'coffee' },
   tee:     { name: 'Teestrauch', seed: 'seed_tee', cost: 50, stages: [1, 1, 2, 1], regrow: 3, yield: 'teeblatt', min: 2, max: 3, seasons: [0, 1, 2, 3], leaf: '#4f9a4a', leaf2: '#3d7a3a', pack: '#3f8a4a', draw: 'tea' },
   guarana: { name: 'Guarana', seed: 'seed_guarana', cost: 15, stages: [1, 1, 1], regrow: 0, yield: 'guarana', min: 1, max: 2, seasons: [0, 1, 2], leaf: '#3f7a3a', leaf2: '#2f5f2f', pack: '#b8322a', draw: 'guarana' },
+  tomate:  { name: 'Tomate', seed: 'seed_tomate', cost: 40, stages: [1, 2, 2, 2], regrow: 3, yield: 'tomate', min: 2, max: 4, seasons: [0, 1], leaf: '#3f7a2f', leaf2: '#2f5f24', pack: '#c0392b', draw: 'tomato' },
   mate:    { name: 'Mate', seed: 'seed_mate', cost: 12, stages: [1, 1, 1], regrow: 0, yield: 'mate', min: 1, max: 2, seasons: [0, 2, 3], leaf: '#7fa84a', leaf2: '#5f8a3a', pack: '#a8b84a', draw: 'mate' }
 };
 const SHOP_ITEMS = [{ id: 'zucker', cost: 4 }, { id: 'altmetall', cost: 30 }];
@@ -704,6 +707,7 @@ const Sprites = {
           P(3, 11, 3, 3, '#5a6268'); P(4, 12, 1, 1, '#c3ccd2'); for (let i = 0; i < 9; i++) P(14, 2 + i, 1, 1, 'rgba(230,230,230,.7)'); P(13, 11, 3, 2, '#e04a3a'); P(13, 13, 3, 1, '#f2f2f2'); break;
         case 'kupfererz': P(3, 6, 10, 7, '#6b6f73'); P(4, 4, 7, 3, '#7a7e82'); P(5, 6, 3, 2, '#3fa88a'); P(9, 9, 3, 2, '#c87a3a'); P(6, 10, 2, 1, '#3fa88a'); P(10, 5, 2, 1, '#c87a3a'); break;
         case 'lankabel': for (let i = 0; i < 5; i++) { P(3 + i * 2, 3 + (i % 2) * 3, 2, 8, '#3a7ad8'); } P(2, 6, 12, 2, '#3a7ad8'); P(1, 11, 3, 3, '#c9cfd2'); P(12, 2, 3, 3, '#c9cfd2'); break;
+        case 'tomate': [[2, 6], [8, 5], [5, 9]].forEach(([a, b]) => { P(a, b, 6, 6, '#d63a2a'); P(a + 1, b - 1, 4, 1, '#d63a2a'); P(a + 1, b + 1, 2, 2, '#ff8a6a'); P(a + 2, b - 2, 2, 1, '#2f5f24'); P(a + 1, b - 1, 1, 1, '#3f7a2f'); P(a + 4, b - 1, 1, 1, '#3f7a2f'); }); break;
         case 'axe':
           for (let i = 0; i < 10; i++) P(2 + i, 13 - i, 2, 2, i % 3 ? '#8a6238' : '#6e4c2a');
           P(9, 1, 3, 7, '#9aa4ab'); P(12, 2, 2, 5, '#7c868d'); P(9, 1, 3, 1, '#c3ccd2'); break;
@@ -2316,6 +2320,11 @@ class Renderer {
         R(7, -4, 1, 19, '#6b5536'); R(3, 0, 5, 3, L); R(8, 3, 5, 3, L2); R(2, 8, 5, 3, L2); R(9, 10, 4, 3, L);
         [[2, 2], [9, 6], [4, 10]].forEach(([a, b]) => { R(a, b, 4, 4, '#a82a22'); R(a + 1, b + 1, 2, 2, '#f0ece4'); R(a + 1, b + 1, 1, 1, '#121212'); });
         break;
+      case 'tomato':
+        R(7, -6, 1, 21, '#8a6a44'); R(6, -7, 3, 1, '#a8885a');
+        R(3, -3, 4, 3, L); R(8, -1, 5, 3, L2); R(2, 3, 5, 3, L2); R(9, 5, 5, 3, L); R(3, 9, 4, 3, L); R(8, 10, 5, 3, L2); R(6, -5, 3, 2, L);
+        [[3, 0], [10, 2], [4, 6], [11, 8], [5, 12], [9, -4]].forEach(([a, b], i) => { const col = i === 5 ? '#e0a03a' : '#d63a2a'; R(a, b, 3, 3, col); R(a, b, 1, 1, '#ff8a6a'); R(a + 1, b - 1, 1, 1, '#2f5f24'); });
+        break;
       case 'mate':
         R(3, 3, 10, 11, L2); R(2, 5, 12, 6, L); R(4, 1, 8, 3, L);
         [[4, 2], [8, 3], [11, 6], [3, 7], [7, 8], [10, 11]].forEach(([a, b]) => R(a, b, 2, 1, '#c9d65a'));
@@ -2960,6 +2969,7 @@ class UI {
       <tr><td>Kaffee-Kette</td><td>Kirschen → Nassaufbereitung → Rohkaffee → Röster → Röstkaffee → Siebträger + Wasser → Espresso</td></tr>
       <tr><td>Tee</td><td>ganzjährig · 3 Blätter → Grüntee (4 Std.), Oolong (8 Std.) oder Schwarztee (12 Std.)</td></tr>
       <tr><td>Guarana</td><td>Frühling–Herbst · 3 Tage</td></tr>
+      <tr><td>Tomate</td><td>Frühling/Sommer · 7 Tage, dann alle 3 Tage · 2–4 Stück, Verkauf über die Kiste</td></tr>
       <tr><td>Mate</td><td>Herbst–Frühling (nicht im Sommer) · 3 Tage</td></tr>
       <tr><td>Energydrink</td><td>Guarana + Mate + Rohrzucker + Wasser in der Abfüllanlage</td></tr></table>`;
     this.openPanel('journal', html);

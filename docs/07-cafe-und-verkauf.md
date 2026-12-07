@@ -73,6 +73,7 @@ Siebträgermaschine („zieht nur noch Milchschaum“), Tassenregal mit Firmenta
 | Robusta-Kirschen | 9 € |
 | Frische Teeblätter | 10 € |
 | Guarana-Beeren | 10 € |
+| Tomaten | 12 € |
 | Arabica-Kirschen | 14 € |
 | Rohkaffee Robusta | 20 € |
 | Rohkaffee Arabica | 32 € |

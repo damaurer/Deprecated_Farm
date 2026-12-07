@@ -12,6 +12,7 @@ Alle Pflanzen sind echte Nutzpflanzen. Die Wachstumszeiten sind fürs Spiel star
 | **Robusta-Kaffee** | *Coffea canephora* | Robusta-Setzling | 70 € | 6 Tage | 2–3 Robusta-Kirschen | alle 3 Tage neu | Frühling, Sommer, Herbst |
 | **Teestrauch** | *Camellia sinensis* | Teestrauch-Steckling | 50 € | 5 Tage | 2–3 Frische Teeblätter | alle 3 Tage neu | ganzjährig |
 | **Guarana** | *Paullinia cupana* | Guarana-Samen | 15 € | 3 Tage | 1–2 Guarana-Beeren | einmalig | Frühling, Sommer, Herbst |
+| **Tomate** | *Solanum lycopersicum* | Tomaten-Setzling „Release Candidate“ | 40 € | 7 Tage | 2–4 Tomaten | alle 3 Tage neu | Frühling, Sommer |
 | **Mate** | *Ilex paraguariensis* | Mate-Samen | 12 € | 3 Tage | 1–2 Mate-Blätter | einmalig | Herbst, Winter, Frühling |
 
 **Was die Sorten realistisch unterscheidet:**
@@ -20,8 +21,9 @@ Alle Pflanzen sind echte Nutzpflanzen. Die Wachstumszeiten sind fürs Spiel star
 - **Grüntee, Oolong und Schwarztee** stammen alle vom selben Strauch, *Camellia sinensis*. Den Unterschied macht allein die Verarbeitung, vor allem der Grad der Oxidation.
 - **Guarana-Samen** enthalten bis zu viermal so viel Koffein wie Kaffeebohnen. Die Früchte sehen aus wie Augen.
 - **Mate** enthält Koffein und Theobromin.
+- **Tomaten** brauchen Wärme und wachsen deshalb nur im Frühling und Sommer. Die Pflanze wird an einem Holzstab hochgebunden und trägt rote und noch orange Früchte. Botanisch ist die Tomate eine Beere. Sie hat kein Koffein und ist die einzige Pflanze, die nicht in die Werkstatt oder ins Café geht: Tomaten verkauft man direkt über die Verkaufskiste. Dafür sind sie günstig, tragen viel und sind ein guter Einstieg, bevor die Kaffeekette läuft.
 
-**Saisonwechsel:** Beginnt eine neue Jahreszeit, in der eine Pflanze nicht wächst, stirbt sie ab und wird braun. Man muss sie dann weghacken. Arabica überlebt deshalb den Herbst nicht, Robusta hält bis zum Winter durch. Mate gibt es im Sommer nicht, wer im Sommer Energydrinks herstellen will, legt also vorher einen Vorrat an.
+**Saisonwechsel:** Beginnt eine neue Jahreszeit, in der eine Pflanze nicht wächst, stirbt sie ab und wird braun. Man muss sie dann weghacken. Arabica und Tomaten überleben deshalb den Herbst nicht, Robusta hält bis zum Winter durch. Mate gibt es im Sommer nicht, wer im Sommer Energydrinks herstellen will, legt also vorher einen Vorrat an.
 
 ---
 

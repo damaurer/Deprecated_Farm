@@ -10,7 +10,7 @@ Die Wirtschaft ist bewusst knapp kalkuliert. Sie zwingt zum Planen:
   - Guarana, Mate und Zucker kosten zusammen 22 € Warenwert, als Energydrink bringen sie 55 €.
 - **Engpässe:** Jede Maschine schafft höchstens 5 Portionen pro Durchgang. Die Kaffeekette braucht drei Maschinen hintereinander. Energie gibt es nur durch Schlaf oder Trinken der eigenen Produkte.
 - **Laufende Kosten:** Mitarbeiter kosten 20–35 € pro Tag.
-- **Jahreszeiten-Planung:** Arabica früh im Frühling pflanzen, Mate vor dem Sommer bevorraten, Robusta als Herbst-Kaffee, Tee läuft das ganze Jahr.
+- **Jahreszeiten-Planung:** Arabica früh im Frühling pflanzen, Mate vor dem Sommer bevorraten, Robusta als Herbst-Kaffee, Tee läuft das ganze Jahr. Tomaten sind im Frühling und Sommer ein schneller Bargeld-Lieferant: 40 € Setzling, danach alle 3 Tage 2–4 Tomaten zu je 12 €, also rund 36 € pro Ernte ohne Verarbeitung.
 - **Langfristige Ziele:** Upgrades bis 1.100 €, die ganze Farm roden und mit Sprinklern und Ernte-Bots automatisieren. Altmetall ist dabei der knappe Rohstoff.
 
 ---
