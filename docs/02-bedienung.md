@@ -34,7 +34,7 @@ Kommt jemand ins Zimmer, drückt man **B**. Sofort verdeckt ein bildschirmfülle
 - **Termine, die es so nicht gibt**, bei jedem Öffnen neu gemischt, zum Beispiel „Retro der Retro“, „Kickoff zum Kickoff“, „Go/No-Go für das Go/No-Go“, „Quick Call – ‚dauert nur 5 Minuten‘“ (60 Minuten), „Workshop: Agiler Wasserfall“, „Lunch & Learn: Excel als Datenbank“ oder „Pflichtschulung: Phishing erkennen (Link im Anhang klicken)“. Insgesamt gibt es 27 Termine mit Raum oder „Videocall“.
 - Seitenleiste mit Kalendern wie „Projekt Synergie“, „Feiertage (keine)“ und „Vorstand (nur frei/gebucht)“, unten rechts eine Erinnerung („… beginnt in 5 Minuten“) und eine Statuszeile mit „1.337 ungelesene Einladungen“.
 - Der Tab-Titel des Browsers wechselt zu „Kalender – Woche 50“ (je nach Woche).
-- Das Spiel ist währenddessen **komplett angehalten**: Die Spielzeit läuft nicht weiter und der Ton ist stumm.
+- Das Spiel ist währenddessen **komplett angehalten**: Die Spielzeit läuft nicht weiter und der Ton ist **sofort und vollständig stumm**. Auch Klänge, die gerade noch ausklingen (etwa ein Gruselton), brechen sofort ab, und solange der Kalender offen ist, entsteht kein neuer Ton. Beim Zurückkehren ist der Ton wieder da, außer er war vorher im Menü abgeschaltet.
 - **Nochmal B** (oder auf dem Handy ein Doppeltipp auf den Kalender) bringt das Spiel genau so zurück, wie es war. B funktioniert überall: im Startmenü, im Spiel und auch bei offenen Dialogen und Menüs.
 - Im Pausemenü gibt es dafür zusätzlich den Knopf **Boss-Modus**.
 
