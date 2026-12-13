@@ -141,6 +141,7 @@ Jeder Spielschritt ist ausführlich beschrieben:
 | [Technik](docs/14-technik.md) | Aufbau der Datei, Rendering, Speichern, Sound |
 | [Rechenzentrum und Serverkeller](docs/15-rechenzentrum-und-serverkeller.md) | Tickets, Gewächshaus, Keller-Ebenen, Logdateien, Legacy-Sammlung |
 | [Leben in Nebelgrund](docs/16-leben-in-nebelgrund.md) | Vertrauen, Geschenke, Release-Tage, Aufträge, Kochen |
+| [Wissensdatenbank Stardew Valley](docs/stardew-wissensdatenbank/README.md) | Das Vorbild verstehen: Systeme, Orte, Figuren, Feste, Stil, Designprinzipien und Hommage-Leitlinien |
 
 ## Technik in Kürze
 
@@ -150,6 +151,6 @@ Jeder Spielschritt ist ausführlich beschrieben:
 - Tastatur, Maus und Touch werden unterstützt.
 - Alle Texte sind auf Deutsch.
 
-## Danksagung
+## Hommage
 
-*Deprecated Farm* ist eine Hommage an **Stardew Valley** von ConcernedApe (Eric Barone). Es ist kein offizielles Produkt und hat keine Verbindung zu ConcernedApe. Namen, Figuren, Grafiken, Musik, Texte und Karten sind eigene Entwicklungen. Wenn dir dieses Spiel gefällt: Spiel das Original.
+*Deprecated Farm* ist eine Hommage an *Stardew Valley* von ConcernedApe (Eric Barone). Ohne dieses wunderbare Spiel gäbe es dieses hier nicht. Wenn dir Deprecated Farm gefällt, spiel das Original. Deprecated Farm ist ein unabhängiges Fanprojekt, steht in keiner Verbindung zu ConcernedApe und verwendet keine Namen, Figuren, Grafiken, Musik oder Texte aus Stardew Valley. Wie wir das sicherstellen, steht in den [Hommage-Leitlinien](docs/stardew-wissensdatenbank/14-hommage-leitlinien.md).
