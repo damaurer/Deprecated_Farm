@@ -100,6 +100,12 @@ button:focus{outline:none}
 #boss .bremind u{color:#2f5f98;cursor:pointer}#boss .bstatus{border-top:1px solid #d8dbe0;background:#fafbfc;color:#666;font-size:11.5px;padding:4px 14px}
 @media (max-width:700px){#boss .bside{display:none}#boss .bday{min-width:90px}#boss .btool button:not(:first-child){display:none}#boss .btool b{font-size:13px}#boss .bsearch{display:none}}
 #title .sound{margin-top:12px;font-size:13px;padding:6px 14px;min-width:0}
+#title .credit{margin-top:10px;font-size:11px;color:#7f948b;max-width:600px;line-height:1.5}
+#panel .credit{font-size:12px;color:var(--dim);border-top:1px solid #22332f;padding-top:8px;margin-top:12px;line-height:1.5}
+#panel .bar{display:inline-block;width:80px;height:6px;background:#1a2024;border:1px solid #333;vertical-align:middle;margin-left:6px}
+#panel .bar i{display:block;height:100%;background:var(--eerie)}
+#panel .tick{padding:8px 0;border-bottom:1px solid #22332f;font-size:13px;line-height:1.5}
+#panel .tick.done b{color:var(--eerie)}
 #panel table{border-collapse:collapse;font-size:13px;width:100%}
 #panel td{padding:4px 6px;border-bottom:1px solid #22332f;vertical-align:top}
 #panel td:first-child{color:var(--warm);white-space:nowrap}
@@ -165,11 +171,12 @@ button:focus{outline:none}
 <div id="title">
   <h1><span class="dep">Deprecated</span> Farm</h1>
   <h2>Vom Coder zum Kaffeebauer</h2>
-  <div class="tag">v1.0.0 · @deprecated since: KI-Rollout</div>
+  <div class="tag">v1.1.0 · @deprecated since: KI-Rollout</div>
   <p class="intro panel">Du warst Softwareentwickler. Dann kam die KI – und du wurdest <em>deprecated</em>. Mit deiner Abfindung hast du ein verwildertes Grundstück tief im Nebelwald gekauft. Zwischen den Bäumen stehen die verlassenen Bürogebäude einer Firma, über die niemand spricht. Zeit für einen Neustart: Kaffee, Tee und Energydrinks statt Sprints und Stand-ups.<br><br>Nur eine Frage lässt dich nicht los: Warum brennt nachts Licht in den Büros?</p>
   <div class="buttons"><button id="btn-new">Neues Spiel</button><button id="btn-continue">Fortsetzen</button></div>
   <button id="btn-sound" class="sound">🔊 Sound: an</button>
   <div class="hint">WASD / Pfeiltasten: Laufen · E / Leertaste: Aktion · 1–0 / Mausrad: Hotbar · I: Inventar · J: Tagebuch · C: Bauen · Esc: Pause · B: Boss-Modus<br>Auf dem Handy: Steuerkreuz links, Aktionsknopf rechts. Gespeichert wird beim Schlafen.</div>
+  <div class="credit">Eine Hommage an <b>Stardew Valley</b> von ConcernedApe (Eric Barone). Kein offizielles Produkt und ohne Verbindung zu ConcernedApe. Wenn dir Deprecated Farm gefällt: Spiel das Original.</div>
 </div>
 <div id="fade"></div>
 <div id="boss" class="hidden" ondblclick="window.game && game.boss && game.toggleBoss()"></div>
@@ -242,7 +249,21 @@ const ITEMS = {
   sprinkler2:   { name: 'Sprinkler „cron Pro“', type: 'place', desc: 'Gießt jeden Morgen alle 8 umliegenden Beete.' },
   scarecrow:    { name: 'Vogelscheuche „Firewall“', type: 'place', desc: 'Hält Krähen fern: schützt Pflanzen im Umkreis von 6 Feldern.' },
   harvester:    { name: 'Ernte-Bot „Webhook“', type: 'place', desc: 'Erntet jeden Morgen alle reifen Pflanzen im 5×5-Bereich um sich herum und legt sie in dein Inventar (bei Platzmangel in die Verkaufskiste).' },
-  keycard:      { name: 'Rostige Zugangskarte', type: 'key', stack: 1, desc: 'Aufdruck: OBELISK GmbH – Archiv. Zugangsstufe 1.' }
+  keycard:      { name: 'Rostige Zugangskarte', type: 'key', stack: 1, desc: 'Aufdruck: OBELISK GmbH – Archiv. Zugangsstufe 1.' },
+  chip:         { name: 'Seltener Chip', price: 45, desc: 'Ein Prozessor aus einer Serie, die es offiziell nie gab. Auf dem Gehäuse: { ◉ }. Aus dem Serverkeller. Gebraucht für Profi-Technik und Tickets im Rechenzentrum.' },
+  turbo:        { name: 'Kompost „Turbo-Build“', type: 'fertilizer', desc: 'Auf ein gehacktes Beet streuen: Pflanzen dort wachsen in manchen Nächten einen Tag extra und werden etwas besser. Bleibt im Boden.' },
+  sprinkler3:   { name: 'Sprinkler „cron Enterprise“', type: 'place', desc: 'Gießt jeden Morgen alle 24 Beete im 5×5-Bereich um sich herum.' },
+  harvester2:   { name: 'Ernte-Bot „Webhook v2“', type: 'place', desc: 'Erntet jeden Morgen alle reifen Pflanzen im 7×7-Bereich um sich herum.' },
+  weg:          { name: 'Pflasterweg', type: 'place', floor: true, deco: true, desc: 'Ein Stück Weg aus Steinen. Darauf läufst du schneller. Mit Axt oder Spitzhacke wieder aufnehmen.' },
+  buerostuhl:   { name: 'Bürostuhl (ergonomisch, kaputt)', type: 'place', deco: true, desc: 'Deko. Dreht sich noch, rollt nicht mehr. Wie das Projekt, für das er gekauft wurde.' },
+  topfpflanze:  { name: 'Topfpflanze „Monstera Prod“', type: 'place', deco: true, desc: 'Deko. Die einzige Büropflanze, die das Großraumbüro überlebt hat.' },
+  lichterkette: { name: 'Lichterkette aus Patchkabeln', type: 'place', deco: true, light: '#f2b35a', desc: 'Deko. Leuchtet nachts warm. Die LEDs blinken im Takt eines Pings, den niemand gesendet hat.' },
+  whiteboard:   { name: 'Whiteboard „Roadmap“', type: 'place', deco: true, desc: 'Deko. Darauf steht noch: „Q4: Alles“. Jemand hat ein Gemüsebeet daneben gemalt.' },
+  pokal:        { name: 'Hackathon-Pokal', type: 'place', deco: true, desc: 'Deko. Gewonnen beim Release-Tag „Hackathon im Nebel“. Aus Plastik, aber ehrlich verdient.' },
+  steckerlfisch:{ name: 'Fisch vom Holzfeuer', price: 45, energy: 35, food: true, desc: 'Ein ganzer Fisch am Spieß, über dem Ofen gegart. Essen: +35 Energie.' },
+  tomatensuppe: { name: 'Tomatensuppe „Hot Reload“', price: 55, energy: 40, food: true, desc: 'Aus drei Tomaten und Wasser. Wärmt von innen, ohne Neustart. Essen: +40 Energie.' },
+  cascara:      { name: 'Cascara-Tee', price: 40, energy: 25, desc: 'Echter Tee aus getrockneten Kaffeekirschen-Schalen. Fruchtig, leicht koffeinhaltig. Kein Abfall, nur Wiederverwendung. Trinken: +25 Energie.' },
+  eintopf:      { name: 'Fischeintopf „Pipeline“', price: 95, energy: 70, food: true, desc: 'Fisch, Tomaten, Wasser, viel Geduld. Hält den ganzen Tag. Essen: +70 Energie.' }
 };
 
 const CROPS = {
@@ -254,6 +275,9 @@ const CROPS = {
   mate:    { name: 'Mate', seed: 'seed_mate', cost: 12, stages: [1, 1, 1], regrow: 0, yield: 'mate', min: 1, max: 2, seasons: [0, 2, 3], leaf: '#7fa84a', leaf2: '#5f8a3a', pack: '#a8b84a', draw: 'mate' }
 };
 const SHOP_ITEMS = [{ id: 'zucker', cost: 4 }, { id: 'altmetall', cost: 30 }];
+// Wirkungsbereich von Sprinklern (Radius, diagonal) und Ernte-Bots (Radius)
+const SPRINKLE = { sprinkler: [1, false], sprinkler2: [1, true], sprinkler3: [2, true] };
+const HARVEST_R = { harvester: 2, harvester2: 3 };
 
 // Hindernisse auf der Farm
 const DEBRIS = {
@@ -264,7 +288,9 @@ const DEBRIS = {
   log:     { name: 'Umgestürzter Baum', tool: 'axe', hp: 6, w: 2, drops: [['holz', 7, 10]] },
   rock:    { name: 'Stein', tool: 'pickaxe', hp: 2, drops: [['stein', 1, 2], ['altmetall', 0, 1, .15]] },
   boulder: { name: 'Felsbrocken', tool: 'pickaxe', hp: 6, drops: [['stein', 5, 7], ['altmetall', 1, 3]] },
-  weeds:   { name: 'Unkraut', tool: null, hp: 1, drops: [['fasern', 1, 2]] }
+  weeds:   { name: 'Unkraut', tool: null, hp: 1, drops: [['fasern', 1, 2]] },
+  srack:   { name: 'Ausgeschlachtetes Rack', tool: 'pickaxe', hp: 4, drops: [['altmetall', 1, 3], ['chip', 1, 1, .3]] },
+  kabel:   { name: 'Kabelsalat', tool: 'axe', hp: 2, drops: [['lankabel', 1, 1, .5], ['kupfererz', 0, 2]] }
 };
 // Bau-Rezepte
 const CRAFT = [
@@ -272,7 +298,15 @@ const CRAFT = [
   { out: 'scarecrow', n: 1, lvl: 0, in: [['holz', 15], ['fasern', 10], ['altmetall', 1]] },
   { out: 'sprinkler', n: 1, lvl: 1, in: [['altmetall', 2], ['stein', 6], ['holz', 2]] },
   { out: 'sprinkler2', n: 1, lvl: 2, in: [['altmetall', 5], ['kupfererz', 3], ['stein', 10], ['holz', 5]] },
-  { out: 'harvester', n: 1, lvl: 3, in: [['altmetall', 10], ['kupfererz', 6], ['holz', 15], ['stein', 10]] }
+  { out: 'harvester', n: 1, lvl: 3, in: [['altmetall', 10], ['kupfererz', 6], ['holz', 15], ['stein', 10]] },
+  { out: 'weg', n: 5, lvl: 0, in: [['stein', 5]] },
+  { out: 'topfpflanze', n: 1, lvl: 0, in: [['stein', 2], ['fasern', 5]] },
+  { out: 'buerostuhl', n: 1, lvl: 1, in: [['altmetall', 2], ['holz', 4], ['fasern', 4]] },
+  { out: 'lichterkette', n: 1, lvl: 1, in: [['kupfererz', 2], ['altmetall', 2]] },
+  { out: 'turbo', n: 2, lvl: 2, in: [['fasern', 4], ['holz', 2], ['kupfererz', 1]] },
+  { out: 'whiteboard', n: 1, lvl: 2, in: [['holz', 6], ['altmetall', 3]] },
+  { out: 'sprinkler3', n: 1, lvl: 4, in: [['chip', 1], ['kupfererz', 8], ['altmetall', 6], ['stein', 10]] },
+  { out: 'harvester2', n: 1, lvl: 5, in: [['chip', 2], ['kupfererz', 10], ['altmetall', 12], ['holz', 15]] }
 ];
 // ---------- Café 404 ----------
 const CAFE_OPEN = 480, CAFE_CLOSE = 1200;
@@ -322,8 +356,8 @@ const GUESTS = [
   ['Lea', 'Prompt Engineer', '#48c9b0', '#d8b45a'], ['Jonas', 'Blockchain (immer noch)', '#f4d03f', '#3a281b'], ['Uwe', 'COBOL-Entwickler', '#7d6608', '#e0e0e0'],
   ['Mira', 'Agile Coach', '#a3e4d7', '#6b2f3a'], ['Sven', 'Ex-Teamlead', '#34495e', '#c8a070']
 ];
-// Farm-Level: Erfahrungspunkte (EP) aus Roden, Ernten und Angeln schalten Bau-Rezepte frei
-const LEVELS = [0, 40, 150, 350];
+// Farm-Level: Erfahrungspunkte (EP) aus Roden, Ernten, Angeln, Café und Aufträgen schalten Bau-Rezepte frei
+const LEVELS = [0, 40, 150, 350, 650, 1000];
 // Fische (echte heimische Arten). where: r = Fluss, w = Teich/See
 const FISH = [
   { id: 'rotauge', name: 'Rotauge', price: 12, where: 'rw', seasons: [0, 1, 2, 3], w: 30, col: ['#9aa6ad', '#c9cfd2', '#c0392b'], desc: 'Häufigster Weißfisch im Süßwasser. Rote Augen, viele Gräten.' },
@@ -383,8 +417,15 @@ const TOOLS = {
     { name: 'Hacke Pro Max', cost: 1000, desc: 'Hackt 3 Beete in einer Reihe. Boden-Bonus +2.' }],
   can: [null,
     { name: 'Gießkanne 2.0', cost: 350, desc: 'Fasst 25 statt 12 Wasser.' },
-    { name: 'Gießkanne Enterprise Edition', cost: 1100, desc: 'Fasst 40 Wasser und gießt 3 Beete in einer Reihe.' }]
+    { name: 'Gießkanne Enterprise Edition', cost: 1100, desc: 'Fasst 40 Wasser und gießt 3 Beete in einer Reihe.' }],
+  axe: [null,
+    { name: 'Axt 2.0 „Multithreaded“', cost: 400, ore: 5, desc: 'Doppelte Wirkung pro Schlag. Bäume fallen in der halben Zeit.' },
+    { name: 'Axt „Parallel Computing“', cost: 1200, ore: 15, desc: 'Dreifache Wirkung pro Schlag.' }],
+  pickaxe: [null,
+    { name: 'Spitzhacke 2.0 „Bare Metal“', cost: 400, ore: 5, desc: 'Doppelte Wirkung pro Schlag. Felsen und Racks zerfallen schneller.' },
+    { name: 'Spitzhacke „Root-Zugriff“', cost: 1200, ore: 15, desc: 'Dreifache Wirkung pro Schlag.' }]
 };
+const TOOL_BASE = { hoe: 'Hacke (Basis)', can: 'Gießkanne (Basis)', axe: 'Axt (Basis)', pickaxe: 'Spitzhacke (Basis)' };
 
 const CLUES = [
   { id: 1, title: 'Das Memo im Werkstatt-Büro', text: '„INTERN – Projekt OBELISK, Phase 2: Die Freisetzung von Fachkräften verläuft planmäßig. Grundstücke im Sektor Nebelwald werden über Strohleute an Freigesetzte veräußert. Keine Fragen. – Der Vorstand.“ Statt einer Unterschrift: ein Auge aus geschweiften Klammern.' },
@@ -421,6 +462,108 @@ const CHAPTERS = [
     text: ['„Hör auf zu graben, #0451. Unter dem Archiv schläft Phase 3. – O.“',
       'O. Wie OBELISK? Oder wie jemand, der dort einmal gearbeitet hat und dich warnen will? Die Handschrift zittert.',
       'Natürlich hörst du nicht auf zu graben. Du bist Entwickler. Du hörst nie auf, bevor du weißt, warum es kaputt ist.'] }
+];
+
+// ---------- Erweiterungen (v1.1): Kochen, Vertrauen, Aufträge, Release-Tage, Rechenzentrum, Serverkeller ----------
+// Kochen am Ofen in der Hütte. '#fisch' steht für einen beliebigen Fisch.
+const COOK = [
+  { out: 'steckerlfisch', in: [['#fisch', 1], ['holz', 1]], water: 0, mins: 30 },
+  { out: 'cascara', in: [['kirsche_a', 2]], water: 1, mins: 20 },
+  { out: 'tomatensuppe', in: [['tomate', 3]], water: 1, mins: 40 },
+  { out: 'eintopf', in: [['#fisch', 1], ['tomate', 2]], water: 1, mins: 60 }
+];
+// Vertrauen statt Herzen: Gespräche und Geschenke bringen Punkte
+const TRUST = [{ name: 'Fremd', min: 0 }, { name: 'Kollege', min: 15 }, { name: 'Team', min: 40 }, { name: 'Vertraut', min: 80 }];
+const GRAU_FAV = ['aal', 'zander', 'roest_a'];
+const GRAU_DISC = [1, .95, .9, .85];
+const ROLE_EXTRA = {
+  sysadmin: { fav: ['schwarztee', 'roest_r'], love: '„Schwarztee. Stark. Wie früher in der Nachtschicht.“ Ein seltenes Lächeln.', gift: ['sprinkler2', 1],
+    story: ['Darf ich dir was erzählen? In meiner letzten Woche im Rechenzentrum habe ich drei Nächte nicht geschlafen. Ich habe einen Cluster gerettet. Am Morgen danach hat ihn ein Agent übernommen.', 'Burnout nennen sie das. Ich nenne es: zu lange für Maschinen wach geblieben. Hier draußen schlafe ich wieder. Danke.', 'Den hier habe ich aus alten Teilen gebaut. Für dich. (Du erhältst: Sprinkler „cron Pro“)'] },
+  backend: { fav: ['espresso_a', 'eintopf'], love: '„Arabica? Für mich? Ich… muss kurz raus.“', gift: ['turbo', 5],
+    story: ['Ich habe Schulden. Die Abfindung ging für den Kredit drauf, mit dem ich die Umschulung zum „KI-Integrator“ bezahlt habe. Drei Wochen später gab es den Job nicht mehr.', 'Du zahlst mir jeden Morgen pünktlich meinen Lohn. Weißt du, wie lange das niemand mehr getan hat?', 'Ich habe dir Turbo-Kompost gemischt. Mein Rezept, Version 3. (Du erhältst: 5× Kompost „Turbo-Build“)'] },
+  devops: { fav: ['energy', 'chip'], love: '„Null-Pointer-Energy. Du kennst mich zu gut.“', gift: ['chip', 2],
+    story: ['Die Pipeline, die mich ersetzt hat, habe ich selbst gebaut. Jeder Schritt automatisiert. Am Ende war ich der letzte manuelle Schritt.', 'Manchmal habe ich Angst, dass mir das hier auch passiert. Dass ich die Farm so gut automatisiere, dass du mich nicht mehr brauchst.', 'Aber du hast gesagt, Menschen sind kein manueller Schritt. Hier, zwei Chips aus dem Keller. (Du erhältst: 2× Seltener Chip)'] },
+  qa: { fav: ['gruentee', 'cascara'], love: '„Grüntee. Getestet und für gut befunden.“', gift: ['duenger', 10],
+    story: ['Ich habe beruflich alles kaputt gemacht, was andere gebaut haben. Das war meine Aufgabe. Ich war gut darin.', 'Hier draußen baue ich zum ersten Mal selbst etwas auf. Es fühlt sich falsch an. Und gleichzeitig ziemlich richtig.', 'Ich habe Dünger nach Rezept angesetzt. Zehn Säcke, alle geprüft. (Du erhältst: 10× Kompost-Dünger)'] },
+  sales: { fav: ['oolong', 'wels'], love: '„Oolong! Den verkaufe ich nicht, den trinke ich.“', gift: ['money', 300],
+    story: ['Ich habe die KI verkauft, die uns alle ersetzt hat. Verkäufer des Jahres. Dann wurde der Vertrieb automatisiert.', 'Mit dir verkaufe ich zum ersten Mal etwas, an das ich glaube. Klingt kitschig. Ist es auch.', 'Hier, Provision aus einem Deal, von dem du besser nichts weißt. Ganz legal. Größtenteils. (Du erhältst: 300 €)'] }
+};
+// Spezialisierung ab Farm-Level 3
+const SPEC_LVL = 3;
+const SPECS = {
+  barista: { name: 'Barista', desc: 'Café 404: +20 % auf alle Kreationen und 25 % geduldigere Gäste.' },
+  pipeline: { name: 'Pipeline-Architekt/in', desc: 'Werkstatt: alle Maschinen 20 % schneller. Einfache Sprinkler „cron“ gießen auch diagonal.' }
+};
+// Auftragsbrett im Café
+const REQ_REASONS = ['für ein Familienrezept', 'für meinen Balkon-Startup-Pitch', 'weil mein Therapeut sagt, ich soll etwas Echtes anfassen', 'für ein Experiment. Frag nicht.', 'als Geschenk für eine Ex-Kollegin', 'für eine Retro. Eine echte, mit Lagerfeuer.', 'weil ich eine Wette verloren habe'];
+// Postfach im Intranet
+const MAILS = [
+  ['Recruiting-Bot 7', 'Ihr Profil passt perfekt!', 'Gesucht: Senior Prompt Whisperer (m/w/d). 0 % Gehalt, 100 % Purpose. Antworten Sie nicht, unsere KI liest ohnehin mit.'],
+  ['Newsletter „Landleben heute“', 'Kaffee im Nebel?', 'Koffeinpflanzen mögen es warm und feucht. Nebel ist feucht. Warm ist er nicht. Viel Glück!'],
+  ['noreply@obelisk', 'Ihr Konto wurde deaktiviert', 'Ihr Konto wurde deaktiviert. Ihr Konto wurde deaktiviert. Ihr Konto wurde deaktiviert.'],
+  ['Mama', 'Wie geht es dir?', 'Hast du genug zu essen da draußen? Papa sagt, Bauer ist auch ein ehrlicher Beruf. Er sagt auch, du sollst die Gummistiefel anziehen.'],
+  ['IT-Support (automatisch)', 'Ticket #4711 geschlossen', 'Ihr Ticket „Ich wurde entlassen“ wurde als „Works as intended“ geschlossen. Bitte bewerten Sie unseren Service.'],
+  ['Kevin (Werkstudent)', 'Danke!', 'Der Cappuccino neulich war besser als alles, was der Automat im 3. OG je gemacht hat. Und ich habe sehr viel Automat getrunken.'],
+  ['Wetterdienst Nebelgrund', 'Warnung', 'Für das Gebiet Nebelgrund gilt dauerhaft: Nebel. Diese Warnung wird nicht aufgehoben.'],
+  ['Grau', 'Bestellungen', 'Seit wann habe ich eine Mailadresse? Egal. Wenn das Netz im Rechenzentrum wieder läuft, liefere ich auch. Per Drohne. Frag nicht, woher.']
+];
+// Rechenzentrum: Tickets statt Sammelaufgaben. Jedes Ticket verändert die Welt sichtbar.
+const TICKETS = [
+  { id: 'strom', title: 'TICKET-001 · Stromversorgung wiederherstellen', need: [['altmetall', 15], ['kupfererz', 10], ['holz', 20]],
+    reward: 'Starkstrom: Alle Maschinen in der Werkstatt arbeiten 25 % schneller, Stromausfälle gibt es nicht mehr, und die Rolltür zum Serverkeller im Steinbruch hat wieder Strom.' },
+  { id: 'netz', title: 'TICKET-002 · Netzwerk flicken', need: [['lankabel', 2], ['kupfererz', 8], ['altmetall', 8]],
+    reward: 'Dein Laptop ist online: Über das Intranet bestellst du bei Grau, Lieferung sofort per Drohne. Der Wetterbericht schaut zwei Tage voraus.' },
+  { id: 'kuehl', title: 'TICKET-003 · Kühlung reparieren', need: [['stein', 40], ['kupfererz', 12], ['rotauge', 2]],
+    reward: 'Die Abwärme der Server heizt die alte Serverhalle B: ein Gewächshaus, in dem alles zu jeder Jahreszeit wächst. (Die zwei Rotaugen prüfen das Kühlwasser. Ehrlich.)' },
+  { id: 'backup', title: 'TICKET-004 · Backup einspielen', need: [['chip', 3], ['roest_a', 3], ['schwarztee', 2]],
+    reward: '1.000 € „Bug-Bounty“ aus einem vergessenen Firmenkonto und eine wiederhergestellte Datei.' }
+];
+// Release-Tage: ein eigenes Fest pro Jahreszeit, immer am 8. Tag
+const FEST_DAY = 8;
+const FESTIVALS = [
+  { id: 'hackathon', name: 'Hackathon im Nebel', from: 540, to: 1320, host: 9, desc: 'Prototyp-Challenge: Bring dem Orga-Team bis 22 Uhr die geforderten Teile.' },
+  { id: 'retro', name: 'Retro am Lagerfeuer', from: 1080, to: 1500, host: 12, desc: 'Ab 18 Uhr Lagerfeuer in der Geisterstadt: Was lief gut, was nicht, was ändern wir?' },
+  { id: 'shutdown', name: 'Server-Abschaltung', from: 600, to: 1440, host: 8, desc: 'Restposten-Verkauf zum Abschied der letzten Server. Abends flackern alle Büros.' },
+  { id: 'freeze', name: 'Code Freeze', from: 540, to: 1200, host: 11, desc: 'Nichts wird mehr geändert, außer deinem Wissen: das Quiz im Schnee.' }
+];
+const FEST_SHOP = [['sprinkler2', 180], ['chip', 110], ['lichterkette', 60], ['turbo', 40], ['#legacy', 220]];
+const HACK_PARTS = [['holz', 12], ['stein', 12], ['fasern', 8], ['altmetall', 4], ['kupfererz', 3], ['teeblatt', 3], ['tomate', 3], ['guarana', 2], ['rotauge', 1], ['barsch', 1]];
+const QUIZ = [
+  ['Welcher Kaffee hat etwa doppelt so viel Koffein?', ['Arabica', 'Robusta', 'Mate'], 1],
+  ['Was unterscheidet Grüntee, Oolong und Schwarztee?', ['Die Pflanze', 'Die Oxidation', 'Das Wasser'], 1],
+  ['Mit wie viel Druck extrahiert ein Siebträger Espresso?', ['9 bar', '2 bar', '42 bar'], 0],
+  ['Latte Macchiato, von unten nach oben?', ['Espresso, Milch, Schaum', 'Milch, Schaum, Espresso', 'Schaum, Espresso, Milch'], 1],
+  ['Was zeigt der Kartenleser an einer gesperrten Tür?', ['200', '403', '418'], 1],
+  ['Wann wächst Mate auf Grundstück 7 nicht?', ['Im Sommer', 'Im Winter', 'Im Frühling'], 0],
+  ['Was macht man während eines Code Freeze?', ['Alles deployen', 'Nichts ändern', 'Eis essen'], 1],
+  ['Wo laicht der Europäische Aal?', ['Im Bodensee', 'In der Sargassosee', 'Im Kühlbecken'], 1],
+  ['Was ist Cascara?', ['Tee aus Kaffeekirschen-Schalen', 'Espresso mit Rum', 'Ein JavaScript-Framework'], 0],
+  ['Was bedeutet „deprecated“?', ['Veraltet, wird bald entfernt', 'Frisch veröffentlicht', 'Verschlüsselt'], 0]
+];
+// Serverkeller unter dem Steinbruch
+const CELLAR_MAX = 10;
+const CELLAR_LOGS = { 3: 1, 6: 2, 9: 3 };
+// Legacy-Sammlung (Vitrine in der Werkstatt)
+const LEGACY = [
+  { id: 'leg_lochkarte', name: 'Lochkarte', price: 30, desc: 'Ein Programm aus Pappe. Wer sich verlocht hat, fing von vorn an. Auf der Rückseite: „Reihenfolge NICHT ändern“.' },
+  { id: 'leg_diskette', name: 'Diskette „Setup 3 von 12“', price: 25, desc: 'Natürlich fehlt Diskette 4. Es fehlt immer Diskette 4.' },
+  { id: 'leg_modem', name: '56k-Modem', price: 40, desc: 'Wenn du genau hinhörst, hörst du noch das Einwahlgeräusch. Und jemanden, der fragt, ob er kurz telefonieren darf.' },
+  { id: 'leg_kugelmaus', name: 'Kugelmaus mit Fussel', price: 20, desc: 'Die Kugel ist weg. Die Fussel sind geblieben. Archäologisch wertvoll.' },
+  { id: 'leg_tastatur', name: 'Klack-Tastatur (unzerstörbar)', price: 50, desc: 'Wiegt mehr als ein Laptop. Überlebt jeden Kaffee. Weckt jeden im Großraum.' },
+  { id: 'leg_roehre', name: 'Röhrenmonitor, 15 Zoll', price: 60, desc: '14 Kilo, 60 Hertz und ein Brummen, das man in den Zähnen spürt. Im Glas spiegelt sich jemand hinter dir. Da ist niemand.' },
+  { id: 'leg_pager', name: 'Pager mit letzter Nachricht', price: 45, desc: 'Display: „PROD DOWN. RUF AN. – OBELISK OPS“. Gesendet vor elf Jahren. Ungelesen.' },
+  { id: 'leg_wechselplatte', name: 'Wechselplatte, 100 MB', price: 35, desc: 'Beschriftet mit „Backup FINAL final2 WIRKLICH FINAL“. Klickt beim Schütteln.' }
+];
+for (const l of LEGACY) ITEMS[l.id] = { name: l.name, price: l.price, legacy: true, desc: l.desc + ' Gehört in die Vitrine der Werkstatt.' };
+const LEGACY_REWARDS = [[2, 'money', 150], [4, 'sprinkler2', 1], [6, 'chip', 3], [8, 'log', 6]];
+// Logdateien: zusätzliche Fundstücke zum Mystery (ergänzen die 5 Hinweise, verraten das Ende nicht)
+const LOGS = [
+  { id: 1, title: 'auth.log (Serverkeller, Ebene -3)', text: '03:12:44 login: grau … ERFOLGREICH\n03:12:45 Rolle: Facility Management\n03:13:02 Zugriff auf /archiv/personal … VERWEIGERT\n03:13:03 Konto gesperrt.\n\nGrau hatte also einen Zugang. Und hat ihn verloren.' },
+  { id: 2, title: 'subjekte.csv (Serverkeller, Ebene -6)', text: 'id;name;status;grundstueck\n0447;Uwe;DEPRECATED;3\n0448;Mira;DEPRECATED;4\n0449;Jana;DEPRECATED;5\n0450;Kevin;DEPRECATED;6\n0451;(dein Name);DEPRECATED;7\n\nDie Gäste aus dem Café. Alle auf derselben Liste. Alle mit einem Grundstück im Nebelwald.' },
+  { id: 3, title: 'ernte.cfg (Serverkeller, Ebene -9)', text: '# Projekt OBELISK, Phase 3\nquelle    = grundstuecke[3..12]\nprodukt   = koffein\nziel      = "Modell wach halten"\nintervall = vollmond\n\nWas für ein Modell muss man mit Koffein wach halten?' },
+  { id: 4, title: 'kern.log (Serverkeller, Ebene -10)', text: 'Der Kern ist ein einziger alter Server, in Kabel eingewachsen wie in Wurzeln. Auf dem Bildschirm läuft eine Zeile, immer wieder:\n\n> warte auf ernte von 0451 … warte … warte …\n\nAuf das Gehäuse hat jemand mit Kugelschreiber geschrieben: „Nicht abschalten. Es merkt sich, wer es abschaltet. – O.“' },
+  { id: 5, title: 'restore.txt (Rechenzentrum)', text: 'Wiederhergestellt: 1 Datei.\n\n„An alle Freigesetzten: Ihr seid nicht die Ersten. Ihr seid die Zwölften. Die anderen elf haben aufgehört zu fragen. Hört nicht auf. – O.“' },
+  { id: 6, title: 'inventar.pdf (Legacy-Sammlung)', text: 'Unter dem Boden der Vitrine klemmt ein vergilbtes Blatt: „Inventarliste Altgeräte, Abteilung Facility. Verantwortlich: O. Grau.“\n\nO. Grau. Du denkst an den Zettel aus dem Nebel. Und daran, wie Grau dich jedes Mal ansieht, als wüsste er, was du gleich fragen willst.' }
 ];
 
 // ---------- Boss-Modus: erfundene Termine ----------
@@ -744,6 +887,28 @@ const Sprites = {
           P(4, 2, 8, 13, '#1a1f1a'); P(4, 2, 8, 1, '#9aa4ab'); P(4, 14, 8, 1, '#5a6268'); P(4, 6, 8, 5, '#7dff6a');
           P(5, 7, 2, 3, '#1a1f1a'); P(8, 7, 1, 3, '#1a1f1a'); P(9, 7, 2, 1, '#1a1f1a'); P(10, 8, 1, 1, '#1a1f1a'); P(9, 9, 2, 1, '#1a1f1a');
           P(5, 3, 1, 10, 'rgba(255,255,255,.18)'); break;
+        case 'chip': P(3, 3, 10, 10, '#1a1e21'); P(4, 4, 8, 8, '#2a2f33'); for (let i = 0; i < 4; i++) { P(1, 4 + i * 2, 2, 1, '#c9a54a'); P(13, 4 + i * 2, 2, 1, '#c9a54a'); P(4 + i * 2, 1, 1, 2, '#c9a54a'); P(4 + i * 2, 13, 1, 2, '#c9a54a'); } P(6, 6, 4, 4, '#6fe3b0'); P(7, 7, 2, 2, '#04140c'); break;
+        case 'turbo': P(3, 3, 10, 12, '#3f6b4a'); P(3, 3, 10, 2, '#5f9a6a'); P(5, 7, 6, 4, '#3a281b'); P(7, 6, 2, 1, '#7dff6a'); P(6, 8, 1, 1, '#7dff6a'); P(9, 9, 1, 1, '#7dff6a'); P(10, 1, 2, 3, '#f2b35a'); break;
+        case 'sprinkler3': P(2, 9, 12, 5, '#3f8a5a'); P(2, 9, 12, 1, '#7fe0a0'); P(7, 4, 2, 6, '#7fe0a0'); P(5, 3, 6, 2, '#3f8a5a'); P(1, 1, 1, 2, '#7fc6e8'); P(14, 1, 1, 2, '#7fc6e8'); P(7, 0, 2, 1, '#7fc6e8'); P(4, 0, 1, 1, '#7fc6e8'); P(11, 0, 1, 1, '#7fc6e8'); break;
+        case 'harvester2': P(2, 4, 12, 9, '#5a6268'); P(2, 4, 12, 1, '#d8b45a'); P(4, 6, 8, 4, '#14181b'); P(5, 7, 2, 2, '#5fe08a'); P(9, 7, 2, 2, '#5fe08a'); P(7, 1, 2, 3, '#d8b45a'); P(3, 13, 3, 2, '#2a2e33'); P(10, 13, 3, 2, '#2a2e33'); break;
+        case 'weg': P(1, 3, 14, 11, '#4a4f53'); [[2, 4, 5, 4], [8, 4, 6, 3], [2, 9, 4, 4], [7, 8, 7, 5]].forEach(([a, b, w, h]) => { P(a, b, w, h, '#8a8e92'); P(a, b, w, 1, '#aab0b4'); }); break;
+        case 'buerostuhl': P(4, 1, 8, 7, '#2a2f45'); P(4, 1, 8, 1, '#3f4f6b'); P(3, 8, 10, 3, '#2a2f45'); P(7, 11, 2, 3, '#3a3f43'); P(3, 14, 10, 1, '#1a1a1a'); break;
+        case 'topfpflanze': P(4, 9, 8, 6, '#a85a3a'); P(4, 9, 8, 1, '#c8744a'); P(7, 3, 2, 7, '#2f6b3a'); P(2, 2, 5, 4, '#3f8a4a'); P(9, 1, 5, 4, '#4f9a4a'); P(5, 0, 4, 3, '#3f8a4a'); break;
+        case 'lichterkette': for (let i = 0; i < 6; i++) { const yy = 4 + Math.round(Math.sin(i / 5 * Math.PI) * 3); P(1 + Math.round(i * 2.6), yy, 2, 1, '#3a7ad8'); P(1 + Math.round(i * 2.6), yy + 1, 2, 2, i % 2 ? '#ffd27a' : '#f2b35a'); } break;
+        case 'whiteboard': P(1, 1, 14, 10, '#c9cfd2'); P(2, 2, 12, 8, '#f4f6f4'); P(3, 3, 6, 1, '#3a7ad8'); P(3, 5, 8, 1, '#c0392b'); P(5, 7, 4, 2, '#3f8a4a'); P(3, 11, 2, 4, '#5a6268'); P(11, 11, 2, 4, '#5a6268'); break;
+        case 'pokal': P(5, 13, 6, 2, '#3b2a1e'); P(7, 10, 2, 3, '#c9a54a'); P(4, 2, 8, 8, '#f2c14e'); P(4, 2, 8, 1, '#fff0a0'); P(2, 3, 2, 4, '#d8b45a'); P(12, 3, 2, 4, '#d8b45a'); P(6, 4, 2, 4, '#fff0a0'); break;
+        case 'steckerlfisch': for (let i = 0; i < 14; i++) P(1 + i, 14 - i, 1, 1, '#8a6238'); P(4, 5, 8, 5, '#c8873a'); P(5, 4, 6, 7, '#b8702a'); P(12, 6, 2, 3, '#a8602a'); P(5, 6, 1, 1, '#1a1a1a'); P(7, 7, 4, 1, '#e0a050'); break;
+        case 'tomatensuppe': P(2, 7, 12, 6, '#d8d2c0'); P(3, 13, 10, 2, '#b8b0a0'); P(3, 7, 10, 3, '#c0392b'); P(4, 7, 3, 1, '#ef6a58'); P(10, 8, 1, 1, '#3f7a2f'); P(6, 3, 1, 3, 'rgba(220,220,220,.6)'); P(9, 2, 1, 4, 'rgba(220,220,220,.6)'); break;
+        case 'cascara': glass('#b8503a', '#d8704a'); break;
+        case 'eintopf': P(2, 6, 12, 8, '#3a3f43'); P(1, 6, 14, 1, '#5a6066'); P(3, 7, 10, 3, '#b8502a'); P(5, 7, 3, 2, '#e0c8a0'); P(9, 8, 2, 1, '#3f7a2f'); P(0, 8, 2, 2, '#3a3f43'); P(14, 8, 2, 2, '#3a3f43'); P(6, 2, 1, 3, 'rgba(220,220,220,.6)'); P(9, 1, 1, 4, 'rgba(220,220,220,.6)'); break;
+        case 'leg_lochkarte': P(1, 3, 14, 10, '#e8dcb0'); P(1, 3, 2, 2, '#14181b'); for (let i = 0; i < 10; i++) P(4 + i, 5 + (i * 7 % 6), 1, 2, '#14181b'); break;
+        case 'leg_diskette': P(2, 2, 12, 12, '#2a2e33'); P(4, 2, 8, 4, '#c9cfd2'); P(9, 3, 2, 2, '#2a2e33'); P(4, 8, 8, 6, '#e8e2d0'); P(5, 9, 6, 1, '#3a7ad8'); break;
+        case 'leg_modem': P(1, 6, 14, 6, '#c9c2a8'); P(1, 6, 14, 1, '#e0d8c0'); for (let i = 0; i < 5; i++) P(3 + i * 2, 9, 1, 1, i % 2 ? '#5fe08a' : '#e04a3a'); P(1, 12, 14, 1, '#7a7468'); break;
+        case 'leg_kugelmaus': P(4, 3, 8, 11, '#d8d2c0'); P(5, 2, 6, 1, '#d8d2c0'); P(4, 7, 8, 1, '#a8a090'); P(8, 3, 1, 4, '#a8a090'); P(7, 0, 2, 2, '#5a6268'); P(6, 10, 3, 2, '#8a8070'); break;
+        case 'leg_tastatur': P(0, 5, 16, 8, '#c9c2a8'); P(0, 5, 16, 1, '#e0d8c0'); for (let j = 0; j < 3; j++) for (let i = 0; i < 7; i++) P(1 + i * 2, 7 + j * 2, 1, 1, '#7a7468'); P(4, 11, 8, 1, '#7a7468'); break;
+        case 'leg_roehre': P(1, 2, 14, 11, '#c9c2a8'); P(2, 3, 12, 8, '#1a2a2a'); P(3, 4, 3, 2, '#3a5a5a'); P(4, 13, 8, 2, '#a8a090'); P(13, 11, 1, 1, '#5fe08a'); break;
+        case 'leg_pager': P(3, 3, 10, 11, '#2a2e33'); P(4, 4, 8, 4, '#9ab88a'); P(5, 5, 5, 1, '#2a3a2a'); P(5, 6, 3, 1, '#2a3a2a'); P(5, 10, 2, 2, '#5a6268'); P(9, 10, 2, 2, '#5a6268'); P(12, 2, 1, 3, '#2a2e33'); break;
+        case 'leg_wechselplatte': P(2, 3, 12, 11, '#3a5a8a'); P(3, 4, 10, 3, '#c9cfd2'); P(4, 5, 8, 1, '#3a3f43'); P(6, 9, 4, 3, '#2a3a5a'); P(12, 12, 1, 1, '#e04a3a'); break;
         case 'keycard':
           P(2, 4, 12, 9, '#8a5a32'); P(2, 4, 12, 1, '#a8744a'); P(4, 6, 3, 3, '#d8b45a'); P(4, 7, 3, 1, '#a88a3a');
           P(9, 6, 4, 1, '#5a3a22'); P(9, 8, 3, 1, '#5a3a22'); P(11, 10, 2, 2, '#4a6a5a'); P(3, 11, 2, 1, '#6a4428'); break;
@@ -1009,9 +1174,17 @@ function buildMaps() {
   t.add({ kind: 'ruin', x: 15, y: 18, w: 4, h: 3, text: 'Ein ehemaliger „Kreativraum“. Durch die Bretter siehst du ein Tischkicker-Gerippe und einen Sitzsack, der langsam zu Moos wird.' });
   t.add({ kind: 'sign', x: 3, y: 6, text: 'OBELISK-Campus Nebelgrund. Einwohner: 0. Darunter klein: „Stand: nach dem KI-Rollout.“' });
   [[16, 9], [23, 10], [28, 12], [5, 21], [21, 22]].forEach(([x, y]) => t.add({ kind: 'lantern', x, y }));
-  t.add({ kind: 'merchant', x: 6, y: 23 });
+  t.add({ kind: 'merchant', x: 6, y: 23, active: g => g.mode !== 'play' || g.grauHere() });
   t.add({ kind: 'cart', x: 7, y: 23, w: 2 });
   t.rect(32, 21, 6, 3, 'g');
+  // Rechenzentrum (Tickets) im Nordosten
+  t.add({ kind: 'datacenter', x: 27, y: 2, w: 6, h: 4 });
+  t.add({ kind: 'door', x: 29, y: 5, to: { map: 'dc', x: 5, y: 7, dir: 'up' }, prompt: 'Rechenzentrum betreten' });
+  t.rect(29, 6, 1, 2, 'p');
+  // Release-Tage auf dem Platz vor dem Café
+  t.add({ kind: 'fest', x: 17, y: 11, w: 2, active: g => g.festOpen() });
+  t.add({ kind: 'host', x: 19, y: 11, active: g => g.festOpen() });
+  t.add({ kind: 'campfire', x: 18, y: 14, active: g => g.festOpen() && g.festToday().id === 'retro' });
   t.add({ kind: 'figure', x: FIGURE.x, y: FIGURE.y, solid: false, active: g => nightEvent(g) && !g.figureGone });
   t.add({ kind: 'note', x: FIGURE.x - 2, y: FIGURE.y, solid: false, active: g => nightEvent(g), clue: 4 });
   [7, 8, 9].forEach(y => t.add({ kind: 'edge', x: 0, y, solid: false, to: { map: 'farm', x: 54, y, dir: 'left' }, prompt: 'Zur Farm' }));
@@ -1031,6 +1204,7 @@ function buildMaps() {
   q.add({ kind: 'dump', x: 32, y: 6, w: 2, h: 1, text: 'Stapelweise Laptops mit Firmenaufkleber. Jemand hat auf jeden einzelnen mit Edding „deprecated“ geschrieben.' });
   [[16, 1], [22, 1], [20, 14], [8, 24]].forEach(([x, y]) => q.add({ kind: 'lantern', x, y }));
   [18, 19, 20].forEach(x => q.add({ kind: 'edge', x, y: 0, solid: false, to: { map: 'farm', x: x + 9, y: 38, dir: 'up' }, prompt: 'Zur Farm' }));
+  q.add({ kind: 'hatch', x: 10, y: 22, to: { map: 'cellar', floor: 1, x: 2, y: 3, dir: 'down' }, prompt: 'Rolltür zum Serverkeller' });
   maps.quarry = q;
 
   // ---------- Innenräume aus Textplänen ----------
@@ -1082,6 +1256,7 @@ function buildMaps() {
   ws.add({ kind: 'cooler', x: 1, y: 6 });
   ws.add({ kind: 'printer', x: 4, y: 6 });
   ws.add({ kind: 'ficus', x: 12, y: 8 });
+  ws.add({ kind: 'vitrine', x: 11, y: 4, w: 2 });
   maps.workshop = ws;
 
   const cf = fromRows('cafe', [
@@ -1102,6 +1277,7 @@ function buildMaps() {
   cf.add({ kind: 'menu', x: 10, y: 1 });
   [[9, 7], [3, 7]].forEach(([x, y]) => cf.add({ kind: 'cafetable', x, y, w: 2 }));
   cf.add({ kind: 'ficus', x: 12, y: 8 });
+  cf.add({ kind: 'reqboard', x: 1, y: 1 });
   cf.add({ kind: 'rug', x: 5, y: 6, w: 3, h: 2, solid: false });
   [3, 5, 7].forEach((x, i) => cf.add({ kind: 'customer', x, y: 5, i, active: g => !!(g.cafe && g.cafe.slots[i]) }));
   maps.cafe = cf;
@@ -1140,6 +1316,41 @@ function buildMaps() {
   bs.add({ kind: 'monitor', x: 3, y: 2, w: 3, clue: 5 });
   bs.add({ kind: 'cables', x: 1, y: 3, w: 7, h: 2, solid: false });
   maps.basement = bs;
+
+  // ---------- Rechenzentrum und Serverhalle B (Gewächshaus) ----------
+  const dc = fromRows('dc', [
+    '############',
+    '#WWWWWWWWWW#',
+    '#ssssssssss#',
+    '#ssssssssss#',
+    '#ssssssssss#',
+    '#ssssssssss#',
+    '#ssssssssss#',
+    '#ssssssssss#',
+    '############'], { style: 'stone', name: 'Rechenzentrum Nebelgrund', darkBase: .3, darkMul: .5 });
+  dc.add({ kind: 'exit', x: 5, y: 8, to: { map: 'town', x: 29, y: 6, dir: 'down' }, prompt: 'Nach draußen' });
+  dc.add({ kind: 'ticketterm', x: 4, y: 2, w: 2 });
+  ['strom', 'netz', 'kuehl', 'backup'].forEach((id, i) => dc.add({ kind: 'dcrack', x: [1, 2, 8, 9][i], y: 2, ticket: id }));
+  dc.add({ kind: 'gdoor', x: 10, y: 1, to: { map: 'greenhouse', x: 6, y: 8, dir: 'up' }, prompt: 'Serverhalle B', locked: g => !g.ticketDone('kuehl') });
+  dc.add({ kind: 'cables', x: 1, y: 5, w: 10, h: 2, solid: false });
+  maps.dc = dc;
+
+  const gh = fromRows('greenhouse', [
+    '##############',
+    '#WWWWWWWWWWWW#',
+    '#ssssssssssss#',
+    '#sddddddddddd#',
+    '#sddddddddddd#',
+    '#ssssssssssss#',
+    '#sddddddddddd#',
+    '#sddddddddddd#',
+    '#ssssssssssss#',
+    '##############'], { style: 'stone', name: 'Serverhalle B (Gewächshaus)', darkBase: .12, darkMul: .3 });
+  gh.add({ kind: 'exit', x: 6, y: 9, to: { map: 'dc', x: 10, y: 2, dir: 'down' }, prompt: 'Zurück ins Rechenzentrum' });
+  gh.add({ kind: 'cooler', x: 12, y: 2 });
+  gh.add({ kind: 'growlight', x: 3, y: 1, w: 8, solid: false });
+  maps.greenhouse = gh;
+  maps.cellar = new GameMap('cellar', 10, 8, { indoor: true, style: 'stone', fill: 's' });
   return maps;
 }
 
@@ -1162,6 +1373,8 @@ function newState() {
     cafe: { served: 0, earned: 0, ratings: [], known: {}, dayServed: 0, dayEarned: 0 },
     machines: mkMachines(),
     bin: [], flags: {}, clues: [], totalEarned: 0, weather: 'klar', workers: [], candidate: null,
+    axeLv: 0, pickaxeLv: 0, gfield: {}, trust: {}, talked: {}, gifted: {}, request: null, fest: null,
+    tickets: {}, museum: [], logs: [], spec: null, luck: 0, forecast: ['klar', 'klar'], cellarMax: 0, cellarFloor: 0,
     map: 'house', px: 3 * TS + 8, py: 3 * TS + 12, dir: 'down', talk: 0
   };
 }
@@ -1225,6 +1438,10 @@ class Game {
       if (!Array.isArray(s.debris)) s.debris = [];
       if (!Array.isArray(s.placed)) s.placed = [];
       s.cafe = Object.assign(base.cafe, d.cafe || {});
+      for (const k of ['gfield', 'trust', 'talked', 'gifted', 'tickets']) if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
+      for (const k of ['museum', 'logs']) if (!Array.isArray(s[k])) s[k] = [];
+      if (!Array.isArray(s.forecast) || s.forecast.length < 2) s.forecast = ['klar', 'klar'];
+      if (!this.maps[s.map] || s.map === 'cellar') { s.map = 'house'; s.px = 2 * TS + 8; s.py = 3 * TS + 12; }
       return s;
     } catch (e) { return null; }
   }
@@ -1240,7 +1457,7 @@ class Game {
   continueGame() { const s = this.loadSave(); if (!s) { this.startNew(); return; } this.state = s; this.fixWorld(); if (!Inv.has(s.inv, 'rod')) Inv.add(s.inv, 'rod', 1, 0); this.enterPlay(); this.ui.toast(`Spielstand geladen: ${SEASONS[seasonOf(s.day)]}, Tag ${seasonDay(s.day)}`, 'good'); }
   enterPlay() {
     this.rebuildDyn();
-    this.pendingChapter = null; this.mode = 'play'; this.figureGone = false; this.particles = []; this.floats = []; this.fishing = null;
+    this.pendingChapter = null; this.mode = 'play'; this.figureGone = false; this.specAsked = false; this.particles = []; this.floats = []; this.fishing = null;
     this.ui.showTitle(false); this.ui.refresh();
   }
   toTitle() { this.mode = 'title'; this.ui.closePanel(); this.ui.closeDialog(true); this.ui.showTitle(true); }
@@ -1261,16 +1478,19 @@ class Game {
   }
   playerTile() { return { x: Math.floor(this.state.px / TS), y: Math.floor((this.state.py - 3) / TS) }; }
   target() { const p = this.playerTile(), d = DIRS[this.state.dir]; return { x: p.x + d[0], y: p.y + d[1] }; }
-  fieldAt(x, y) { return this.state.field[x + ',' + y] || null; }
+  // Beete gibt es auf der Farm und im Gewächshaus (Serverhalle B)
+  fieldStore(m) { const s = this.state; return m === 'farm' ? s.field : m === 'greenhouse' ? s.gfield : null; }
+  allFields() { return [...Object.values(this.state.field), ...Object.values(this.state.gfield || {})]; }
+  fieldAt(x, y, m) { const f = this.fieldStore(m || this.state.map); return f ? f[x + ',' + y] || null : null; }
   inHouseZone(x, y) { return x >= HOUSE_ZONE.x0 && x <= HOUSE_ZONE.x1 && y >= HOUSE_ZONE.y0 && y <= HOUSE_ZONE.y1; }
   // freies Grasfeld auf der Farm (kein Objekt, kein Hindernis)
-  freeGrass(x, y) { const m = this.maps.farm; return m.get(x, y) === 'g' && !m.objAt(x, y, this); }
+  freeGrass(x, y, mapId) { const id = mapId || this.state.map, m = this.maps[id]; return !!this.fieldStore(id) && m.get(x, y) === (id === 'greenhouse' ? 'd' : 'g') && !m.objAt(x, y, this); }
   // ---------- dynamische Objekte (Hindernisse, platzierte Gegenstände) ----------
   rebuildDyn() {
     const s = this.state; this.dyn = new Map(); this.dynList = [];
     if (!s) return;
     for (const d of s.debris || []) { const w = DEBRIS[d.type].w || 1, mp = d.m || 'farm'; const o = { kind: 'debris', type: d.type, m: mp, x: d.x, y: d.y, w, h: 1, solid: true, ref: d }; this.dynList.push(o); for (let i = 0; i < w; i++) this.dyn.set(mp + ':' + (d.x + i) + ',' + d.y, o); }
-    for (const p of s.placed || []) { const o = { kind: 'placed', type: p.type, m: 'farm', x: p.x, y: p.y, w: 1, h: 1, solid: true, ref: p }; this.dynList.push(o); this.dyn.set('farm:' + p.x + ',' + p.y, o); }
+    for (const p of s.placed || []) { const mp = p.m || 'farm', fl = !!ITEMS[p.type].floor; const o = { kind: 'placed', type: p.type, m: mp, x: p.x, y: p.y, w: 1, h: 1, solid: !fl, floor: fl, ref: p }; this.dynList.push(o); this.dyn.set(mp + ':' + p.x + ',' + p.y, o); }
   }
   dynAt(mapId, x, y) { return this.dyn ? this.dyn.get(mapId + ':' + x + ',' + y) || null : null; }
   // Spielstand an die aktuelle Karte anpassen und fehlende Hindernisse erzeugen
@@ -1279,9 +1499,11 @@ class Game {
     if (!Array.isArray(s.debris)) s.debris = [];
     for (const d of s.debris) d.m = d.m || 'farm';
     const okF = (x, y) => F.get(x, y) === 'g' && !F.objAt(x, y, this);
-    s.debris = s.debris.filter(d => DEBRIS[d.type] && (d.m !== 'farm' || Array.from({ length: DEBRIS[d.type].w || 1 }, (_, i) => i).every(i => okF(d.x + i, d.y))));
+    const Q = this.maps.quarry, G = this.maps.greenhouse;
+    s.debris = s.debris.filter(d => DEBRIS[d.type] && d.m !== 'cellar' && (d.m !== 'farm' || Array.from({ length: DEBRIS[d.type].w || 1 }, (_, i) => i).every(i => okF(d.x + i, d.y))) && (d.m !== 'quarry' || !Q.objAt(d.x, d.y)));
     for (const k of Object.keys(s.field)) { const [x, y] = k.split(',').map(Number); if (!okF(x, y)) delete s.field[k]; }
-    s.placed = s.placed.filter(p => okF(p.x, p.y));
+    for (const k of Object.keys(s.gfield)) { const [x, y] = k.split(',').map(Number); if (G.get(x, y) !== 'd') delete s.gfield[k]; }
+    s.placed = s.placed.filter(p => (p.m || 'farm') === 'greenhouse' ? G.get(p.x, p.y) === 'd' : okF(p.x, p.y));
     this.rebuildDyn();
     if (!s.debris.some(d => d.m === 'farm')) { s.debris.push(...this.genDebris('farm')); this.rebuildDyn(); }
     else if (s.mapVer !== 2) { s.debris.push(...this.genDebris('farm').filter(d => d.x >= 34 || d.y >= 26)); this.rebuildDyn(); }
@@ -1308,7 +1530,7 @@ class Game {
     const s = this.state; s.xp += n;
     while (s.lvl < LEVELS.length - 1 && s.xp >= LEVELS[s.lvl + 1]) {
       s.lvl++;
-      const neu = CRAFT.filter(r => r.lvl === s.lvl).map(r => ITEMS[r.out].name).join(', ');
+      const neu = CRAFT.filter(r => r.lvl === s.lvl).map(r => ITEMS[r.out].name).join(', ') || 'nichts Neues';
       this.sfx.play('levelup'); this.toast(`Farm-Level ${s.lvl}! Neu im Bau-Menü (C): ${neu}`, 'good');
       s.levelMsg = (s.levelMsg || []).concat(`Farm-Level ${s.lvl} erreicht – freigeschaltet: ${neu}.`);
     }
@@ -1366,6 +1588,7 @@ class Game {
     }
     if (this.ui.blocking()) { this.ui.handleInput(inp); return; }
     if (this.pendingChapter != null) { const c = this.pendingChapter; this.pendingChapter = null; this.ui.openChapter(c); return; }
+    if (s.lvl >= SPEC_LVL && !s.spec && !this.specAsked) { this.offerSpec(); return; }
 
     if (inp.hit('escape', 'p')) { this.ui.openPause(); return; }
     if (inp.hit('i', 'tab')) { this.ui.openInventory(); return; }
@@ -1424,7 +1647,8 @@ class Game {
     if (Math.abs(dx) > .3 && Math.abs(dy) > .3) { dx *= .7071; dy *= .7071; }
     if (Math.abs(dx) > Math.abs(dy) + .05) s.dir = dx > 0 ? 'right' : 'left';
     else if (Math.abs(dy) > .05) s.dir = dy > 0 ? 'down' : 'up';
-    const sp = 72 * dt;
+    const here = this.map.get(Math.floor(s.px / TS), Math.floor((s.py - 3) / TS)), pv = this.dynAt(s.map, Math.floor(s.px / TS), Math.floor((s.py - 3) / TS));
+    const sp = 72 * dt * (here === 'p' || (pv && pv.floor) ? 1.2 : 1);
     const nx = s.px + dx * sp; if (!this.blocked(nx, s.py)) s.px = nx;
     const ny = s.py + dy * sp; let blockedY = false; if (!this.blocked(s.px, ny)) s.py = ny; else blockedY = true;
     this.walkAnim += dt * 8;
@@ -1446,12 +1670,18 @@ class Game {
     return false;
   }
   warp(to) { if (this.trans) return; this.sfx.play('door'); this.trans = { phase: 'out', t: 0, to }; }
-  doWarp(to) { this.fishing = null; if (to.map === 'cafe') this.enterCafe(); else this.cafe = null; const s = this.state; s.map = to.map; s.px = to.x * TS + 8; s.py = to.y * TS + 12; s.dir = to.dir || 'down'; this.particles = []; this.floats = []; }
+  doWarp(to) {
+    this.fishing = null; if (to.map === 'cafe') this.enterCafe(); else this.cafe = null; const s = this.state;
+    if (to.map === 'cellar') this.enterCellar(to.floor || 1);
+    else if (s.map === 'cellar') { s.debris = s.debris.filter(d => d.m !== 'cellar'); this.rebuildDyn(); } s.map = to.map; s.px = to.x * TS + 8; s.py = to.y * TS + 12; s.dir = to.dir || 'down'; this.particles = []; this.floats = [];
+  }
 
   // ---------- Zeit & Maschinen ----------
   hasRole(r) { return !!(this.state && this.state.workers && this.state.workers.some(w => w.role === r)); }
   tickMachines(mins) {
-    if (this.hasRole('devops')) mins *= 1.3;
+    if (this.hasRole('devops')) mins *= this.roleBoost('devops') ? 1.4 : 1.3;
+    if (this.ticketDone('strom')) mins *= 1.25;
+    if (this.state.spec === 'pipeline') mins *= 1.2;
     for (const k in this.state.machines) {
       const m = this.state.machines[k];
       if (m.busy) { m.left -= mins; if (m.left <= 0) { m.busy = false; m.ready = true; m.left = 0; if (this.mode === 'play' && this.state.map === 'workshop' && mins < 60) this.sfx.play('beep'); } }
@@ -1462,11 +1692,13 @@ class Game {
   act() {
     if (this.fishing) return this.reel();
     const s = this.state, t = this.target(), map = this.map;
-    if (s.map === 'farm') {
+    if (this.fieldStore(s.map)) {
       const ft = this.fieldAt(t.x, t.y);
       if (ft && ft.crop && !ft.crop.dead && cropInfo(ft.crop).mature) return this.harvest(ft, t);
     }
-    const o = map.objAt(t.x, t.y, this);
+    let o = map.objAt(t.x, t.y, this);
+    const hd = this.held();
+    if (o && o.kind === 'placed' && o.floor && !(hd && (hd.id === 'axe' || hd.id === 'pickaxe'))) o = null;
     if (o && o.kind !== 'house' && o.kind !== 'officeA' && o.kind !== 'officeB' && o.kind !== 'rug' && o.kind !== 'sigil' && o.kind !== 'cables') return this.interact(o);
     const it = this.held();
     if (!it) return;
@@ -1538,7 +1770,7 @@ class Game {
       let best = -1; s.inv.forEach((x, j) => { if (x && x.id === it && (best < 0 || x.q > s.inv[best].q)) best = j; });
       const q = Inv.take(s.inv, it, 1, best); base += priceOf(it, q); if (k === 'esp_r') robusta = true;
     }
-    const price = Math.round(base * 1.4 + extras * 5);
+    const price = Math.round((base * 1.4 + extras * 5) * (s.spec === 'barista' ? 1.2 : 1));
     let stars = frac > .6 ? 5 : frac > .3 ? 4 : 3; if (peeked) stars = Math.min(stars, 4); if (g.arabica && robusta) stars = Math.max(2, stars - 2);
     const tip = Math.round(price * .3 * frac * (this.cafeRating() / 4) * (g.arabica && robusta ? 0 : 1));
     s.money += price + tip; s.totalEarned += price + tip; s.cafe.served++; s.cafe.earned += price + tip; s.cafe.dayServed++; s.cafe.dayEarned += price + tip;
@@ -1573,8 +1805,9 @@ class Game {
     if (Math.random() < .08) id = Math.random() < .5 ? 'lankabel' : 'altmetall';
     else {
       const pool = FISH.filter(x => x.where.includes(f.loc) && (x.seasons || [0, 1, 2, 3]).includes(season) && (!x.night || night));
-      let r = Math.random() * pool.reduce((a, x) => a + x.w * (s.weather === 'Regen' && x.w < 10 ? 2 : 1), 0);
-      for (const x of pool) { r -= x.w * (s.weather === 'Regen' && x.w < 10 ? 2 : 1); if (r <= 0) { id = x.id; break; } }
+      const wt = x => x.w * (s.weather === 'Regen' && x.w < 10 ? 2 : 1) * (x.w < 10 ? 1 + (s.luck || 0) * .5 : 1);
+      let r = Math.random() * pool.reduce((a, x) => a + wt(x), 0);
+      for (const x of pool) { r -= wt(x); if (r <= 0) { id = x.id; break; } }
       id = id || pool[0].id;
     }
     if (!Inv.canAdd(s.inv, id, 1, 0)) { this.sfx.play('error'); return this.toast('Inventar voll – du lässt den Fang wieder frei.', 'bad'); }
@@ -1588,25 +1821,29 @@ class Game {
     const s = this.state, d = o.ref, def = DEBRIS[d.type], h = this.held();
     if (def.tool && (!h || h.id !== def.tool)) { this.sfx.play('error'); return this.toast(`${def.name}: Dafür brauchst du die ${def.tool === 'axe' ? 'Axt' : 'Spitzhacke'}.`, 'bad'); }
     if (!this.useEnergy(def.tool ? 2 : 1)) return;
-    d.hp--; d.shake = this.t;
+    d.hp -= def.tool ? 1 + (s[def.tool + 'Lv'] || 0) : 1; d.shake = this.t;
     const cx = o.x * TS + (o.w * TS) / 2, cy = o.y * TS + 8;
     this.sfx.play(def.tool === 'pickaxe' ? 'mine' : def.tool === 'axe' ? 'chop' : 'plant');
     this.burst(cx, cy, def.tool === 'pickaxe' ? '#8a8e92' : def.tool === 'axe' ? '#9a7048' : '#5f8a3a', 6);
     if (d.hp > 0) return;
     const got = [];
-    for (const [id, a, b, chance] of def.drops) { if (chance && Math.random() > chance) continue; const n = rnd(a, b); if (!n) continue; const left = Inv.add(s.inv, id, n, 0); got.push(`+${n - left} ${ITEMS[id].name}`); if (left) this.toast(`Inventar voll – ${left}× ${ITEMS[id].name} verloren.`, 'bad'); }
+    for (const [id, a, b, chance] of def.drops) { if (chance && Math.random() > chance + (id === 'chip' ? s.luck * .1 : 0)) continue; const n = rnd(a, b); if (!n) continue; const left = Inv.add(s.inv, id, n, 0); got.push(`+${n - left} ${ITEMS[id].name}`); if (left) this.toast(`Inventar voll – ${left}× ${ITEMS[id].name} verloren.`, 'bad'); }
+    // Altgeräte für die Legacy-Sammlung
+    const legChance = d.m === 'cellar' && (d.type === 'srack' || d.type === 'scrap') ? .16 : d.type === 'scrap' ? .04 : 0;
+    if (legChance && Math.random() < legChance + s.luck * .04) { const lid = this.rollLegacy(); if (!Inv.add(s.inv, lid, 1, 0)) { got.push(`+1 ${ITEMS[lid].name}`); this.toast(`Fundstück: ${ITEMS[lid].name}. Das gehört in eine Vitrine.`, 'eerie'); } }
     this.gainXP(d.type === 'weeds' ? 1 : d.type === 'rock' || d.type === 'stump' ? 2 : 4);
     if (def.into) { d.type = def.into; d.hp = DEBRIS[def.into].hp; this.sfx.play('fall'); }
     else s.debris.splice(s.debris.indexOf(d), 1);
+    if (d.ladder && !def.into) this.revealLadder(d.x, d.y);
     this.rebuildDyn();
     if (got.length) this.float(cx, o.y * TS - 6, got.join(' '), '#f2e6c0');
     this.ui.refresh();
   }
   place(t, it) {
     const s = this.state;
-    if (s.map !== 'farm') return this.toast('Das kannst du nur auf deiner Farm aufstellen.', 'bad');
-    if (!this.freeGrass(t.x, t.y) || this.fieldAt(t.x, t.y)) { this.sfx.play('error'); return this.toast('Hier ist kein Platz. Stell es auf freies Gras (nicht auf ein Beet).', 'bad'); }
-    s.placed.push({ type: it.id, x: t.x, y: t.y }); Inv.take(s.inv, it.id, 1, s.sel);
+    if (!this.fieldStore(s.map)) return this.toast('Das kannst du nur auf deiner Farm oder im Gewächshaus aufstellen.', 'bad');
+    if (!this.freeGrass(t.x, t.y) || this.fieldAt(t.x, t.y)) { this.sfx.play('error'); return this.toast(s.map === 'farm' ? 'Hier ist kein Platz. Stell es auf freies Gras (nicht auf ein Beet).' : 'Hier ist kein Platz. Stell es auf ein freies, ungehacktes Beet.', 'bad'); }
+    s.placed.push({ type: it.id, x: t.x, y: t.y, m: s.map }); Inv.take(s.inv, it.id, 1, s.sel);
     this.rebuildDyn(); this.sfx.play('hoe'); this.toast(`${ITEMS[it.id].name} aufgestellt.`, 'good'); this.ui.refresh();
   }
   usePlaced(o) {
@@ -1619,16 +1856,16 @@ class Game {
     this.ui.dialog({ name: def.name, text: def.desc, choices: [{ label: 'OK' }, { label: 'Abbauen', fn: remove }] });
   }
   fertilize(t, it) {
-    const ft = this.state.map === 'farm' ? this.fieldAt(t.x, t.y) : null;
+    const ft = this.fieldAt(t.x, t.y);
     if (!ft) { this.sfx.play('error'); return this.toast('Dünger gehört auf ein gehacktes Beet.', 'bad'); }
     if (ft.fert) { this.sfx.play('error'); return this.toast('Hier ist schon gedüngt.', 'bad'); }
-    ft.fert = 1; Inv.take(this.state.inv, it.id, 1, this.state.sel);
+    ft.fert = it.id === 'turbo' ? 2 : 1; Inv.take(this.state.inv, it.id, 1, this.state.sel);
     this.sfx.play('plant'); this.burst(t.x * TS + 8, t.y * TS + 10, '#3a281b', 8); this.ui.refresh();
   }
   toolTiles(t, n) { const d = DIRS[this.state.dir], out = []; for (let i = 0; i < n; i++) out.push({ x: t.x + d[0] * i, y: t.y + d[1] * i }); return out; }
   useHoe(t) {
     const s = this.state;
-    if (s.map !== 'farm') return this.toast(this.map.indoor ? 'Hier drinnen gibt es nichts zu hacken.' : 'Anbauen kannst du nur auf deiner Farm.', 'bad');
+    if (!this.fieldStore(s.map)) return this.toast(this.map.indoor ? 'Hier drinnen gibt es nichts zu hacken.' : 'Anbauen kannst du nur auf deiner Farm.', 'bad');
     const cost = s.hoeLv >= 1 ? 1 : 2, tiles = this.toolTiles(t, s.hoeLv >= 2 ? 3 : 1);
     let done = 0, reason = '';
     for (const p of tiles) {
@@ -1638,7 +1875,7 @@ class Game {
       if (!ft && !this.freeGrass(p.x, p.y)) { const o = this.map.objAt(p.x, p.y, this); reason = reason || (o && o.kind === 'debris' ? `Da liegt ${DEBRIS[o.type].name === 'Unkraut' ? 'Unkraut' : 'ein Hindernis'} im Weg. Erst wegräumen.` : 'Hier kann man nicht hacken.'); continue; }
       if (!this.useEnergy(cost)) return;
       if (ft && ft.crop && ft.crop.dead) { ft.crop = null; this.float(p.x * TS + 8, p.y * TS, 'entfernt'); }
-      else s.field[p.x + ',' + p.y] = { w: s.weather === 'Regen', soil: s.hoeLv, crop: null };
+      else this.fieldStore(s.map)[p.x + ',' + p.y] = { w: s.weather === 'Regen' && s.map === 'farm', soil: s.hoeLv, crop: null };
       this.burst(p.x * TS + 8, p.y * TS + 10, '#5e4833', 7);
       done++;
     }
@@ -1648,7 +1885,7 @@ class Game {
   useCan(t) {
     const s = this.state, map = this.map;
     if (this.isWater(map.get(t.x, t.y))) return this.refill(map.get(t.x, t.y) === 'r' ? 'Fluss' : 'Teich');
-    if (s.map !== 'farm') return this.toast('Hier gibt es nichts zu gießen.', 'bad');
+    if (!this.fieldStore(s.map)) return this.toast('Hier gibt es nichts zu gießen.', 'bad');
     if (s.water <= 0) { this.sfx.play('error'); return this.toast('Die Gießkanne ist leer. Fülle sie am Brunnen oder Teich.', 'bad'); }
     const tiles = this.toolTiles(t, s.canLv >= 2 ? 3 : 1);
     const todo = tiles.map(p => ({ p, ft: this.fieldAt(p.x, p.y) })).filter(o => o.ft && !o.ft.w);
@@ -1673,20 +1910,21 @@ class Game {
   }
   plant(t, it) {
     const s = this.state, crop = ITEMS[it.id].crop, d = CROPS[crop];
-    const ft = s.map === 'farm' ? this.fieldAt(t.x, t.y) : null;
+    const ft = this.fieldAt(t.x, t.y);
     const fail = m => { this.sfx.play('error'); this.toast(m, 'bad'); };
-    if (!ft) return fail(s.map === 'farm' ? 'Erst den Boden hacken.' : 'Hier kann man nichts säen.');
+    if (!ft) return fail(this.fieldStore(s.map) ? 'Erst den Boden hacken.' : 'Hier kann man nichts säen.');
     if (ft.crop) return fail(ft.crop.dead ? 'Erst die vertrocknete Pflanze weghacken.' : 'Da wächst schon etwas.');
     const se = seasonOf(s.day);
-    if (!d.seasons.includes(se)) return fail(`${d.name} wächst nicht im ${SEASONS[se]}. (${d.seasons.map(x => SEASONS[x]).join(', ')})`);
+    if (s.map !== 'greenhouse' && !d.seasons.includes(se)) return fail(`${d.name} wächst nicht im ${SEASONS[se]}. (${d.seasons.map(x => SEASONS[x]).join(', ')})`);
     ft.crop = { type: crop, age: 0, dead: false };
     Inv.take(s.inv, it.id, 1, s.sel);
     this.sfx.play('plant'); this.burst(t.x * TS + 8, t.y * TS + 10, '#6b8a4a', 4, 20); this.ui.refresh();
   }
   // berechnet eine Ernte und setzt die Pflanze zurück (Nachwachsen) bzw. entfernt sie
   rollHarvest(ft) {
-    const d = CROPS[ft.crop.type], n = rnd(d.min, d.max), soil = (ft.soil || 0) + (ft.fert ? 1 : 0) + (this.hasRole('qa') ? 1.5 : 0), r = Math.random();
-    const gold = .05 + .1 * soil, silver = .2 + .1 * soil;
+    const s = this.state, d = CROPS[ft.crop.type], n = rnd(d.min, d.max), r = Math.random();
+    const soil = (ft.soil || 0) + (ft.fert === 2 ? .5 : ft.fert ? 1 : 0) + (this.hasRole('qa') ? (this.roleBoost('qa') ? 2.5 : 1.5) : 0);
+    const gold = .05 + .1 * soil + (s.luck || 0) * .05, silver = .2 + .1 * soil;
     return { id: d.yield, n, q: r < gold ? 2 : r < gold + silver ? 1 : 0 };
   }
   afterHarvest(ft) { this.state.harvested = (this.state.harvested || 0) + 1; this.checkChapter(); const d = CROPS[ft.crop.type]; if (d.regrow) ft.crop.age = cropTotal(ft.crop.type) - d.regrow; else ft.crop = null; }
@@ -1703,7 +1941,7 @@ class Game {
     if (s.energy >= s.maxEnergy) return this.toast('Du bist schon voll geladen.');
     Inv.take(s.inv, it.id, 1, s.sel);
     const gain = Math.min(def.energy, s.maxEnergy - s.energy); s.energy += gain;
-    this.sfx.play('drink'); this.float(s.px, s.py - 24, `+${gain} Energie`, '#9be36f'); this.ui.refresh();
+    this.sfx.play(def.food ? 'plant' : 'drink'); this.float(s.px, s.py - 24, `+${gain} Energie`, '#9be36f'); this.ui.refresh();
   }
 
   interact(o) {
@@ -1727,12 +1965,13 @@ class Game {
       case 'worker': return this.talkWorker(o.i);
       case 'well': return this.refill('Brunnen');
       case 'cooler': return Inv.has(s.inv, 'can') && s.water < CAN_CAP[s.canLv] ? this.refill('Wasserspender') : this.ui.dialog({ text: 'Der Wasserspender. Hier wurden früher die wirklich wichtigen Entscheidungen getroffen. Er läuft noch – und füllt deine Gießkanne.' });
-      case 'merchant': case 'cart': return this.talkMerchant();
+      case 'merchant': return this.talkMerchant();
+      case 'cart': return this.grauHere() ? this.talkMerchant() : this.ui.dialog({ text: 'Der Karren ist mit einer Plane abgedeckt. Daran steckt ein Zettel: „Zurück um 7. Nicht anfassen. Ich sehe das. – G.“' });
       case 'lantern': return this.ui.dialog({ text: s.time > 1080 ? 'Die Laterne brennt. Niemand hat sie angezündet.' : 'Eine alte Gaslaterne. Abends geht sie von selbst an. Du hast nie herausgefunden, wer die Gasrechnung bezahlt.' });
-      case 'table': return this.ui.dialog({ text: [`Dein alter Laptop. ${300 + s.day * 17} ungelesene Mails. Alle von Recruitern, alle für „Prompt Whisperer (m/w/d)“.`, 'Du klappst ihn wieder zu. Draußen wartet echte Arbeit.'] });
+      case 'table': return this.useLaptop();
       case 'shelf': return this.ui.dialog({ text: 'Ein Regal mit alten Fachbüchern. Auf jedem Cover ein Tier, das du nie wieder sehen wirst.' });
       case 'window': return this.ui.dialog({ text: s.time > 1140 ? 'Draußen Nebel. Und drüben, im Bürogebäude, brennt grünes Licht.' : 'Draußen der Wald. Grün, grau, nass. Kein Open-Plan-Office weit und breit.' });
-      case 'fireplace': return this.ui.dialog({ text: 'Ein kleiner Ofen. Das Feuer knistert wie ein Lüfter unter Volllast. Gemütlich.' });
+      case 'fireplace': return this.ui.dialog({ text: 'Ein kleiner Ofen. Das Feuer knistert wie ein Lüfter unter Volllast. Darauf ließe sich kochen.', choices: [{ label: 'Kochen', fn: () => this.ui.openCook() }, { label: 'Nur wärmen' }] });
       case 'cactus': return this.ui.dialog({ text: 'Ein Kaktus. Er braucht kein Wasser und keine Aufmerksamkeit. Dein einziges stabiles Deployment.' });
       case 'ficus': return this.ui.dialog({ text: 'Ein vertrockneter Büro-Ficus. Er hat das letzte Sprint-Review nicht überlebt.' });
       case 'printer': return this.ui.dialog({ text: 'Ein Drucker. Display: „PC LOAD LETTER“. Manche Dinge ändern sich nie.' });
@@ -1753,6 +1992,20 @@ class Game {
         if (this.hasClue(5)) return this.ui.dialog({ text: 'Der Monitor zeigt nur noch Rauschen. Aber die Lüfter laufen. Irgendwo rechnet etwas.' });
         return this.cliffhanger();
       case 'shroom': return this.ui.dialog({ text: 'Ein Pilz, der im Dunkeln leuchtet. Du beschließt, ihn nicht zu essen. Code-Review bestanden.' });
+      case 'gdoor': return this.tryDoor(o);
+      case 'hatch': return this.useHatch(o);
+      case 'ladder': return this.useEnergy(2) && this.warp({ map: 'cellar', floor: s.cellarFloor + 1, x: 2, y: 3, dir: 'down' });
+      case 'ladderup': return this.warp(o.to);
+      case 'logdisk': return this.findLog(o.log, 'Eine Festplatte, sauber auf einem Kabelstrang abgelegt, als hätte jemand gewollt, dass du sie findest. Du schließt sie an dein Handy an.');
+      case 'core': return this.findLog(4, 'Ganz unten. Kein Rack mehr, keine Kabelkanäle. Nur noch ein Raum, der summt.');
+      case 'vitrine': return this.useVitrine();
+      case 'reqboard': return this.useReqBoard();
+      case 'datacenter': return this.ui.dialog({ text: this.ticketDone('strom') ? 'Das Rechenzentrum brummt wieder. Hinter den Lüftungsgittern blinkt es grün.' : 'Ein flacher Betonbau ohne Fenster. Über der Tür: „RZ Nebelgrund – Zutritt nur mit Ticket“.' });
+      case 'ticketterm': return this.ui.openTickets();
+      case 'dcrack': { const T = TICKETS.find(x => x.id === o.ticket); return this.ui.dialog({ text: this.ticketDone(o.ticket) ? `Ein Server-Rack mit grünen LEDs. Aufkleber: „${T.title} – erledigt“.` : `Ein dunkles Rack. Auf dem Aufkleber: „${T.title}“. Am Terminal in der Mitte kannst du das Ticket bearbeiten.` }); }
+      case 'growlight': return this.ui.dialog({ text: 'Pflanzenlampen an einer Kabeltrasse. Die Abwärme der Server reicht für ein Klima wie in den Bergen Äthiopiens. Fast.' });
+      case 'fest': case 'host': return this.talkHost();
+      case 'campfire': return this.talkHost();
     }
   }
   tryDoor(o) {
@@ -1766,6 +2019,7 @@ class Game {
         this.sfx.play('deny');
         return this.ui.dialog({ text: 'Die Tür hat einen Kartenleser. Das Display blinkt: „403 – ZUGRIFF VERWEIGERT“. Vielleicht weiß der Händler mehr.' });
       }
+      if (o.kind === 'gdoor') { this.sfx.play('deny'); return this.ui.dialog({ text: 'Eine schwere Glastür: „Serverhalle B“. Dahinter ist es dunkel und kalt. Ein Display: „Kühlung offline – siehe TICKET-003“.' }); }
       if (o.kind === 'steeldoor') {
         return this.ui.dialog({ text: this.hasClue(3) ? 'Eine Stahltür mit Tastenfeld. Vier Ziffern. Eine Nummer geht dir nicht aus dem Kopf…' : 'Eine Stahltür mit Tastenfeld. Vier Ziffern. Du kennst den Code nicht – vielleicht steht er irgendwo in den Akten.',
           choices: [{ label: 'Code eingeben', fn: () => this.ui.openKeypad() }, { label: 'Lassen' }] });
@@ -1867,10 +2121,20 @@ class Game {
     this.sfx.play('collect'); this.toast(`${c.name} gehört jetzt zum Team. Willkommen im Onboarding: Hier ist die Hacke.`, 'good');
   }
   talkWorker(i) {
-    const s = this.state, w = s.workers[i], R = ROLES[w.role];
+    const s = this.state, w = s.workers[i], R = ROLES[w.role], X = ROLE_EXTRA[w.role], key = 'w:' + w.name, nm = `${w.name} – ${R.role}`;
+    const up = this.talkBonus(key);
+    if (this.trustLv(key) >= 3 && !w.story) {
+      const [gid, gn] = X.gift;
+      if (gid !== 'money' && !Inv.canAdd(s.inv, gid, gn, 0)) return this.ui.dialog({ name: nm, text: 'Ich hab was für dich. Aber deine Taschen sind voll. Mach erst Platz im Inventar.' });
+      w.story = true;
+      if (gid === 'money') s.money += gn; else Inv.add(s.inv, gid, gn, 0);
+      this.sfx.play('clue'); this.ui.refresh();
+      return this.ui.dialog({ name: nm, text: X.story });
+    }
     const lines = { sysadmin: 'Die Beete laufen stabil. Uptime 99,9 %. Das letzte 0,1 % war Regen.', backend: 'Ernte ist durch. Keine Merge-Konflikte, nur Erde unter den Fingernägeln.', devops: 'Ich habe die Röstkurve als Code hinterlegt. Infrastructure as Coffee.', qa: 'Drei Pflanzen habe ich als „won’t fix“ markiert. Der Rest ist release-fähig.', sales: 'Ich habe dem Großhändler erzählt, unser Tee sei „KI-frei zertifiziert“. Er hat sofort mehr gezahlt.' };
-    this.ui.dialog({ name: `${w.name} – ${R.role}`, text: [`${lines[w.role]}\n\n(${R.skill} Lohn: ${R.wage} €/Tag)`],
-      choices: [{ label: 'Weiter so' }, { label: 'Entlassen', fn: () => this.ui.dialog({ text: `${w.name} sieht dich lange an. „Du… machst mich deprecated? Ausgerechnet du?“`,
+    const gift = this.giftChoice(key, X.fav, nm, X.love);
+    this.ui.dialog({ name: nm, text: [`${lines[w.role]}\n\n(${R.skill} Lohn: ${R.wage} €/Tag)\nVertrauen: ${this.trustLabel(key)}${up ? ' (+3 fürs Gespräch)' : ''}${this.trustLv(key) >= 2 ? '\nAb „Team“ arbeitet ' + w.name.split(' ')[0] + ' besser als vorher.' : ''}`],
+      choices: [{ label: 'Weiter so' }, ...(gift ? [gift] : []), { label: 'Entlassen', fn: () => this.ui.dialog({ text: `${w.name} sieht dich lange an. „Du… machst mich deprecated? Ausgerechnet du?“`,
         choices: [{ label: 'Ja, leider', fn: () => { s.workers.splice(i, 1); this.toast(`${w.name} packt still die Sachen.`); } }, { label: 'Nein, bleib' }] }) }] });
   }
   morningFarm(msgs) {
@@ -1879,7 +2143,7 @@ class Game {
     // Krähen
     const crops = Object.entries(s.field).filter(([, ft]) => ft.crop && !ft.crop.dead);
     if (s.day >= 5 && crops.length >= 8 && Math.random() < .45) {
-      const scare = s.placed.filter(p => p.type === 'scarecrow');
+      const scare = s.placed.filter(p => p.type === 'scarecrow' && (p.m || 'farm') === 'farm');
       const open = crops.filter(([k]) => { const [x, y] = k.split(',').map(Number); return !scare.some(p => (p.x - x) ** 2 + (p.y - y) ** 2 <= 36); });
       if (open.length) { const [, ft] = open[rnd(0, open.length - 1)]; msgs.push(`Eine Krähe hat in der Nacht eine ${CROPS[ft.crop.type].name}-Pflanze gefressen. Eine Vogelscheuche hätte geholfen.`); ft.crop = null; }
       else msgs.push('Die Vogelscheuchen haben die Krähen ferngehalten.');
@@ -1887,19 +2151,20 @@ class Game {
     // Sprinkler
     let wet = 0;
     for (const p of s.placed) {
-      if (p.type !== 'sprinkler' && p.type !== 'sprinkler2') continue;
-      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-        if (!dx && !dy) continue; if (p.type === 'sprinkler' && dx && dy) continue;
-        const ft = this.fieldAt(p.x + dx, p.y + dy); if (ft && !ft.w) { ft.w = true; wet++; }
+      const sp = SPRINKLE[p.type]; if (!sp) continue;
+      const [r, diag] = sp, all = diag || s.spec === 'pipeline';
+      for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        if (!dx && !dy) continue; if (!all && dx && dy) continue;
+        const ft = this.fieldAt(p.x + dx, p.y + dy, p.m || 'farm'); if (ft && !ft.w) { ft.w = true; wet++; }
       }
     }
     if (wet) msgs.push(`Sprinkler: ${wet} Beete gegossen.`);
     // Ernte-Bots
     let n = 0, toBin = 0;
     for (const p of s.placed) {
-      if (p.type !== 'harvester') continue;
-      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
-        const ft = this.fieldAt(p.x + dx, p.y + dy);
+      const hr = HARVEST_R[p.type]; if (!hr) continue;
+      for (let dy = -hr; dy <= hr; dy++) for (let dx = -hr; dx <= hr; dx++) {
+        const ft = this.fieldAt(p.x + dx, p.y + dy, p.m || 'farm');
         if (!ft || !ft.crop || ft.crop.dead || !cropInfo(ft.crop).mature) continue;
         const y = this.rollHarvest(ft); this.afterHarvest(ft); n += y.n;
         if (Inv.canAdd(s.inv, y.id, y.n, y.q)) Inv.add(s.inv, y.id, y.n, y.q); else { s.bin.push(y); toBin += y.n; }
@@ -1926,16 +2191,17 @@ class Game {
     if (wages) msgs.push(`Löhne gezahlt: ${wages} €.`);
     if (this.hasRole('backend')) {
       let n = 0, toBin = 0;
-      for (const ft of Object.values(s.field)) if (ft.crop && !ft.crop.dead && cropInfo(ft.crop).mature) {
-        const y = this.rollHarvest(ft); this.afterHarvest(ft); n += y.n;
+      const sort = this.roleBoost('backend');
+      for (const ft of this.allFields()) if (ft.crop && !ft.crop.dead && cropInfo(ft.crop).mature) {
+        const y = this.rollHarvest(ft); this.afterHarvest(ft); n += y.n; if (sort && y.q < 2 && Math.random() < .2) y.q++;
         if (Inv.canAdd(s.inv, y.id, y.n, y.q)) Inv.add(s.inv, y.id, y.n, y.q); else { s.bin.push(y); toBin += y.n; }
       }
       if (n) msgs.push(`Dein Team hat ${n} Stück geerntet${toBin ? ` (${toBin} davon in die Verkaufskiste, Inventar voll)` : ''}.`);
     }
-    if (this.hasRole('sysadmin') && s.weather !== 'Regen') {
+    if (this.hasRole('sysadmin')) {
       let n = 0;
-      const order = Object.values(s.field).filter(ft => !ft.w).sort((a, b) => (b.crop ? 1 : 0) - (a.crop ? 1 : 0));
-      for (const ft of order) { if (n >= 16) break; ft.w = true; n++; }
+      const order = this.allFields().filter(ft => !ft.w).sort((a, b) => (b.crop ? 1 : 0) - (a.crop ? 1 : 0)), cap = this.roleBoost('sysadmin') ? 24 : 16;
+      for (const ft of order) { if (n >= cap) break; ft.w = true; n++; }
       if (n) msgs.push(`cron: ${n} Beete gegossen.`);
     }
     // Neue Bewerbung?
@@ -1964,11 +2230,15 @@ class Game {
     this.merchantMenu();
   }
   merchantMenu() {
-    const t = this.state.time;
+    const t = this.state.time, name = 'Grau, der Händler';
+    const up = this.talkBonus('grau');
     const greet = t >= 1260 ? 'Spät unterwegs. Der Nebel hat Ohren, weißt du.' : t < 540 ? 'Früher Vogel. Der Wurm ist im Angebot.' : 'Was darf’s sein?';
-    this.ui.dialog({ name: 'Grau, der Händler', text: greet, choices: [
+    const lv = this.trustLv('grau'), disc = Math.round((1 - GRAU_DISC[lv]) * 100);
+    const gift = this.giftChoice('grau', GRAU_FAV, name, '„Hm.“ Grau dreht das Geschenk lange in den Händen. „Das… erinnert mich an früher. Danke.“ Er sieht weg.');
+    this.ui.dialog({ name, text: `${greet}\n\nVertrauen: ${this.trustLabel('grau')}${up ? ' (+3)' : ''}${disc ? ` · Stammkunden-Rabatt ${disc} %` : ''}`, choices: [
       { label: 'Kaufen', fn: () => this.ui.openShop() },
       { label: 'Reden', fn: () => this.merchantLore() },
+      ...(gift ? [gift] : []),
       { label: 'Tschüss' }] });
   }
   merchantLore() {
@@ -1985,29 +2255,32 @@ class Game {
     else if (!this.hasClue(3)) txt = 'Das Archiv. Im Südosten der Siedlung. Nimm die Karte. Und sag niemandem, woher du sie hast.';
     else if (!this.hasClue(4)) txt = 'Nachts, wenn der Nebel tief liegt, gehen Gestalten zwischen den Bäumen umher. Bleib nach 21 Uhr draußen, wenn du mutig bist. Östlich vom Archiv.';
     else if (!this.hasClue(5)) txt = '0451… Diese Zahl. Ich habe sie schon einmal gehört. Nein. Vergiss es. Kauf was.';
+    else if (this.trustLv('grau') >= 3 && !f.grauTold) { f.grauTold = true; txt = 'Du willst wissen, wer ich bin. Gut. Ich war Hausmeister bei OBELISK. „Facility“. Ich hatte zu jedem Raum einen Schlüssel, außer zu einem. Als ich ihn trotzdem aufgemacht habe, war ich am nächsten Tag deprecated. Wie du. Nur früher.'; }
     else txt = 'Du warst unten. Ich sehe es an deinen Augen. Pflanz weiter. Tu so, als wäre nichts. Sie beobachten. Ich… auch.';
     const tips = ['Tipp: Verarbeitete Waren bringen ein Vielfaches. Rohware ist was für Anfänger.', 'Tipp: Mate wächst nicht im Sommer. Wer Energydrinks will, legt vorher einen Vorrat an.', 'Tipp: Arabica stirbt im Herbst, Robusta hält bis zum Winter durch. Pflanz Arabica früh im Frühling.', 'Tipp: Eine bessere Hacke macht besseren Boden – und bessere Qualität bringt mehr Geld.', 'Tipp: Schwarztee braucht am längsten, bringt aber am meisten. Grüntee ist schnell fertig.', 'Tipp: Robusta-Espresso ist billiger, hat aber mehr Koffein. Gut zum Selbertrinken.'];
     this.ui.dialog({ name, text: [txt, tips[s.talk++ % tips.length]] });
   }
   buySeed(crop, n) {
-    const s = this.state, d = CROPS[crop], cost = d.cost * n;
-    if (!d.seasons.includes(seasonOf(s.day))) return this.shopMsg('Nicht in dieser Saison.');
+    const s = this.state, d = CROPS[crop], cost = this.grauPrice(d.cost) * n;
+    if (!d.seasons.includes(seasonOf(s.day)) && !this.ticketDone('kuehl')) return this.shopMsg('Nicht in dieser Saison.');
     if (s.money < cost) return this.shopMsg('Nicht genug Geld.');
     if (!Inv.canAdd(s.inv, d.seed, n, 0)) return this.shopMsg('Kein Platz im Inventar.');
-    s.money -= cost; Inv.add(s.inv, d.seed, n, 0); this.sfx.play('buy'); this.ui.refresh(); this.ui.openShop();
+    s.money -= cost; Inv.add(s.inv, d.seed, n, 0); this.sfx.play('buy'); this.ui.refresh(); this.ui.openShop(this.ui.shopRemote);
   }
   buyItem(id, n) {
-    const s = this.state, it = SHOP_ITEMS.find(x => x.id === id), cost = it.cost * n;
+    const s = this.state, it = SHOP_ITEMS.find(x => x.id === id), cost = this.grauPrice(it.cost) * n;
     if (s.money < cost) return this.shopMsg('Nicht genug Geld.');
     if (!Inv.canAdd(s.inv, id, n, 0)) return this.shopMsg('Kein Platz im Inventar.');
-    s.money -= cost; Inv.add(s.inv, id, n, 0); this.sfx.play('buy'); this.ui.refresh(); this.ui.openShop();
+    s.money -= cost; Inv.add(s.inv, id, n, 0); this.sfx.play('buy'); this.ui.refresh(); this.ui.openShop(this.ui.shopRemote);
   }
   buyTool(tool) {
     const s = this.state, key = tool + 'Lv', next = TOOLS[tool][s[key] + 1];
     if (!next) return;
-    if (s.money < next.cost) return this.shopMsg('Nicht genug Geld.');
-    s.money -= next.cost; s[key]++; if (tool === 'can') s.water = CAN_CAP[s.canLv];
-    this.sfx.play('coin'); this.toast(`Upgrade: ${next.name}`, 'good'); this.ui.refresh(); this.ui.openShop();
+    const cost = this.grauPrice(next.cost);
+    if (s.money < cost) return this.shopMsg('Nicht genug Geld.');
+    if (next.ore && Inv.count(s.inv, 'kupfererz') < next.ore) return this.shopMsg(`Dafür brauchst du ${next.ore}× Kupfererz.`);
+    s.money -= cost; s[key]++; if (next.ore) Inv.take(s.inv, 'kupfererz', next.ore); if (tool === 'can') s.water = CAN_CAP[s.canLv];
+    this.sfx.play('coin'); this.toast(`Upgrade: ${next.name}`, 'good'); this.ui.refresh(); this.ui.openShop(this.ui.shopRemote);
   }
   craft(i) {
     const s = this.state, r = CRAFT[i];
@@ -2019,17 +2292,315 @@ class Game {
   }
   shopMsg(m) { this.sfx.play('error'); this.toast(m, 'bad'); }
 
+  // ---------- Wetter, Tagesform, Intranet ----------
+  rollWeather(day) {
+    const r = Math.random();
+    if (day <= 2) return 'klar';
+    return seasonOf(day) === 3 ? (r < .35 ? 'Schnee' : r < .6 ? 'Nebel' : 'klar') : (r < .2 ? 'Regen' : r < .4 ? 'Nebel' : 'klar');
+  }
+  fixWeather(w, day) { if (day <= 2) return 'klar'; const winter = seasonOf(day) === 3; return winter && w === 'Regen' ? 'Schnee' : !winter && w === 'Schnee' ? 'Regen' : w; }
+  luckText() {
+    const l = this.state.luck || 0;
+    return l > .5 ? '🟢 Build grün. Heute klappt fast alles.' : l > 0 ? '🟡 Build gelb. Ein paar Warnungen, aber stabil.' : l > -.5 ? '🟠 Flaky Tests. Mal so, mal so.' : '🔴 Build rot. Heute lieber nichts Wichtiges deployen.';
+  }
+  useLaptop() {
+    const s = this.state, online = this.ticketDone('netz'), wx = { klar: 'klar', Regen: 'Regen', Nebel: 'dichter Nebel', Schnee: 'Schnee' };
+    const nf = this.nextFestival();
+    const forecast = () => this.ui.dialog({ name: 'Intranet · Wetter', text: [`Morgen: ${wx[s.forecast[0]] || s.forecast[0]}.${online ? `\nÜbermorgen: ${wx[s.forecast[1]] || s.forecast[1]}.` : '\n(Zwei Tage im Voraus erst, wenn das Netzwerk im Rechenzentrum wieder läuft.)'}`,
+      nf ? `Nächster Release-Tag: „${nf.f.name}“ ${nf.in ? `in ${nf.in} Tag${nf.in > 1 ? 'en' : ''}` : 'heute'} (${fmtClock(nf.f.from)}–${fmtClock(nf.f.to)} Uhr, Geisterstadt).` : ''].filter(Boolean) });
+    const luck = () => this.ui.dialog({ name: 'Intranet · Tagesform', text: [`Dein Build heute: ${this.luckText()}`, 'Die Tagesform beeinflusst seltene Fänge, die Ernte-Qualität und Funde im Serverkeller. Woher das Intranet das weiß, steht nirgends.'] });
+    const mail = () => {
+      const pool = MAILS.slice(); if (this.hasClue(3)) pool.push(['Unbekannt', '{ ◉ }', 'Wir sehen deinen Fortschritt. Sehr gut. Bitte arbeite normal weiter.']);
+      const [from, sub, txt] = pool[(s.day * 7) % pool.length], req = s.request;
+      this.ui.dialog({ name: 'Intranet · Postfach', text: [`Von: ${from}\nBetreff: ${sub}\n\n${txt}`, req ? `Weitergeleitet vom Auftragsbrett im Café 404:\n${req.who} sucht ${req.n}× ${ITEMS[req.id].name}, Belohnung ${req.reward} €, bis Tag ${seasonDay(req.until)}.` : 'Keine offenen Aufträge am Brett im Café 404.'] });
+    };
+    const choices = [{ label: 'Wetter', fn: forecast }, { label: 'Tagesform', fn: luck }, { label: 'Postfach', fn: mail }];
+    if (online) choices.push({ label: 'Bei Grau bestellen', fn: () => this.ui.openShop(true) });
+    choices.push({ label: 'Zuklappen' });
+    this.ui.dialog({ name: 'Laptop · Intranet (Gastzugang)', text: `${300 + s.day * 17} ungelesene Mails. Die meisten von Recruitern, alle für „Prompt Whisperer (m/w/d)“. Daneben ein paar Dienste, die erstaunlicherweise noch laufen.${online ? '\nStatus: online.' : '\nStatus: Netzwerk eingeschränkt.'}`, choices });
+  }
+  nightEvents(msgs) {
+    const s = this.state; if (s.day < 4 || Math.random() > .25) return;
+    const ev = [];
+    ev.push(() => {
+      const id = Math.random() < .3 ? 'chip' : Math.random() < .5 ? 'kupfererz' : 'altmetall', n = id === 'chip' ? 1 : rnd(2, 4);
+      if (Inv.add(s.inv, id, n, 0) < n) msgs.push(`Über Nacht: Eine Lieferdrohne ohne Kennzeichen ist neben deiner Hütte notgelandet. Du hast sie ausgeschlachtet (${ITEMS[id].name}).`);
+    });
+    const young = Object.values(s.field).filter(ft => ft.crop && !ft.crop.dead && !cropInfo(ft.crop).mature);
+    if (young.length) ev.push(() => { const ft = young[rnd(0, young.length - 1)]; ft.crop.age++; msgs.push('Über Nacht: In ein Beet ist ein Zeichen geritzt: { ◉ }. Die Pflanze darin ist einen Tag weiter, als sie sein dürfte.'); });
+    if (!this.ticketDone('strom') && Object.values(s.machines).some(m => m.busy)) ev.push(() => { for (const m of Object.values(s.machines)) if (m.busy) m.left += 120; msgs.push('Über Nacht: Stromausfall in der Geisterstadt. Die Maschinen in der Werkstatt standen zwei Stunden still. (Im Rechenzentrum gibt es ein Ticket dafür.)'); });
+    if (s.workers.length) ev.push(() => { const w = s.workers[rnd(0, s.workers.length - 1)]; msgs.push(`Über Nacht: ${w.name} hat um drei Uhr Lichter über dem Steinbruch gesehen. „Keine Taschenlampen. Eher Statusleuchten.“`); });
+    ev.push(() => { const id = this.rollLegacy(); if (!Inv.add(s.inv, id, 1, 0)) msgs.push(`Über Nacht: Vor deiner Tür steht ein Karton. Darin: ${ITEMS[id].name}. Kein Absender, nur ein Klammer-Auge auf dem Klebeband.`); });
+    ev[rnd(0, ev.length - 1)]();
+  }
+  morningExtras(msgs) {
+    const s = this.state;
+    if (s.request && s.day > s.request.until) { msgs.push(`Der Auftrag von ${s.request.who} am Brett im Café ist abgelaufen.`); s.request = null; }
+    if (!s.request && s.day >= 3 && Math.random() < .6) { this.newRequest(); msgs.push(`Neuer Auftrag am Brett im Café 404: ${s.request.who} sucht ${s.request.n}× ${ITEMS[s.request.id].name} (${s.request.reward} €).`); }
+    const f = this.festToday();
+    if (f) msgs.push(`Heute ist Release-Tag: „${f.name}“ in der Geisterstadt, ${fmtClock(f.from)}–${fmtClock(f.to)} Uhr. ${f.desc}`);
+    else if (seasonDay(s.day) === FEST_DAY - 1) msgs.push(`Morgen ist Release-Tag: „${FESTIVALS[seasonOf(s.day)].name}“ in der Geisterstadt.`);
+    if (s.lvl >= SPEC_LVL && !s.spec) msgs.push(`Farm-Level ${SPEC_LVL}: Du kannst dich jetzt spezialisieren.`);
+  }
+
+  // ---------- Kochen ----------
+  ingCount(id) { const inv = this.state.inv; return id === '#fisch' ? FISH.reduce((a, f) => a + Inv.count(inv, f.id), 0) : Inv.count(inv, id); }
+  ingTake(id, n) {
+    const inv = this.state.inv;
+    if (id !== '#fisch') return Inv.take(inv, id, n);
+    for (const f of FISH.slice().sort((a, b) => a.price - b.price)) { const k = Math.min(n, Inv.count(inv, f.id)); if (k) { Inv.take(inv, f.id, k); n -= k; } if (!n) break; }
+  }
+  ingName(id) { return id === '#fisch' ? 'Fisch (beliebig)' : ITEMS[id].name; }
+  cook(i) {
+    const s = this.state, r = COOK[i];
+    if (!r.in.every(([id, n]) => this.ingCount(id) >= n)) return this.shopMsg('Dir fehlen Zutaten.');
+    if (r.water && (!Inv.has(s.inv, 'can') || s.water < r.water)) return this.shopMsg('Du brauchst Wasser in der Gießkanne.');
+    if (!Inv.canAdd(s.inv, r.out, 1, 0)) return this.shopMsg('Kein Platz im Inventar.');
+    for (const [id, n] of r.in) this.ingTake(id, n);
+    s.water -= r.water; s.time += r.mins; Inv.add(s.inv, r.out, 1, 0);
+    this.sfx.play('collect'); this.toast(`Gekocht: ${ITEMS[r.out].name} (${fmtDur(r.mins)})`, 'good'); this.ui.refresh(); this.ui.openCook();
+  }
+
+  // ---------- Vertrauen ----------
+  trustOf(key) { return (this.state.trust || {})[key] || 0; }
+  trustLv(key) { const p = this.trustOf(key); let l = 0; TRUST.forEach((t, i) => { if (p >= t.min) l = i; }); return l; }
+  trustLabel(key) { const p = this.trustOf(key), l = this.trustLv(key), nx = TRUST[l + 1]; return `${TRUST[l].name}${nx ? ` (${p}/${nx.min})` : ' (max.)'}`; }
+  addTrust(key, n, who) {
+    const s = this.state, before = this.trustLv(key);
+    s.trust[key] = Math.min(100, this.trustOf(key) + n);
+    if (this.trustLv(key) > before) { this.sfx.play('levelup'); this.toast(`Vertrauen: ${who || (key === 'grau' ? 'Grau' : key.slice(2))} ist jetzt „${TRUST[this.trustLv(key)].name}“.`, 'good'); }
+  }
+  talkBonus(key) { const s = this.state; if (s.talked[key] === s.day) return false; s.talked[key] = s.day; this.addTrust(key, 3); return true; }
+  giftChoice(key, fav, name, love) {
+    const s = this.state, h = this.held();
+    if (!h || s.gifted[key] === s.day) return null;
+    const d = ITEMS[h.id]; if (d.type === 'tool' || d.type === 'key' || !(d.price || d.energy)) return null;
+    return { label: `Schenken: ${d.name}`, fn: () => {
+      const it = this.held(); if (!it || it.id !== h.id) return;
+      Inv.take(s.inv, it.id, 1, s.sel); s.gifted[key] = s.day;
+      const loved = fav.includes(it.id); this.addTrust(key, loved ? 10 : 4);
+      this.sfx.play(loved ? 'collect' : 'select'); this.ui.refresh();
+      this.ui.dialog({ name, text: loved ? love : '„Oh. Danke. Wirklich nett von dir.“' });
+    } };
+  }
+  roleBoost(r) { const s = this.state; return !!(s && s.workers.some(w => w.role === r && this.trustLv('w:' + w.name) >= 2)); }
+  grauHere() { const t = this.state ? this.state.time : 600; return t >= 420 && t < 1380; }
+  grauPrice(c) { return Math.round(c * GRAU_DISC[this.trustLv('grau')]); }
+
+  // ---------- Spezialisierung ----------
+  offerSpec() {
+    const s = this.state;
+    this.ui.dialog({ name: `Farm-Level ${SPEC_LVL}: Spezialisierung`, text: ['Du hast genug Erfahrung, um dich festzulegen. Wie früher bei der Frage „Frontend oder Backend?“, nur mit Erde unter den Fingernägeln. Die Wahl gilt für immer.',
+      Object.values(SPECS).map(x => `${x.name}: ${x.desc}`).join('\n\n')],
+      choices: [...Object.entries(SPECS).map(([k, x]) => ({ label: x.name, fn: () => { s.spec = k; this.sfx.play('levelup'); this.toast(`Spezialisierung: ${x.name}`, 'good'); } })), { label: 'Später (im Tagebuch)' }] });
+    this.specAsked = true;
+  }
+
+  // ---------- Auftragsbrett ----------
+  newRequest() {
+    const s = this.state, se = seasonOf(s.day), pool = [];
+    for (const k in CROPS) if (CROPS[k].seasons.includes(se)) pool.push([CROPS[k].yield, rnd(3, 6)]);
+    FISH.filter(f => f.seasons.includes(se) && !f.night && f.w >= 14).forEach(f => pool.push([f.id, rnd(1, 2)]));
+    pool.push(['holz', rnd(15, 30)], ['stein', rnd(15, 30)], ['kupfererz', rnd(4, 8)], ['fasern', rnd(10, 20)]);
+    if (s.harvested) pool.push(['roh_r', rnd(2, 4)], ['teeblatt', rnd(4, 8)]);
+    const [id, n] = pool[rnd(0, pool.length - 1)], gu = GUESTS[rnd(0, GUESTS.length - 1)];
+    const reward = Math.max(40, Math.round((ITEMS[id].price || 2) * n * 2.2 / 5) * 5);
+    s.request = { who: gu[0], job: gu[1], id, n, reward, until: s.day + 3, why: REQ_REASONS[rnd(0, REQ_REASONS.length - 1)] };
+  }
+  useReqBoard() {
+    const s = this.state, r = s.request, name = 'Auftragsbrett · Café 404';
+    if (!r) return this.ui.dialog({ name, text: 'Ein Korkbrett voller Reißzwecken und alter Zettel („Suche Mitfahrgelegenheit zur Zivilisation“). Gerade hängt kein offener Auftrag. Neue kommen morgens.' });
+    const have = Inv.count(s.inv, r.id), left = r.until - s.day;
+    const text = `${r.who} (${r.job}) sucht ${r.n}× ${ITEMS[r.id].name}, ${r.why}\nBelohnung: ${r.reward} € · noch ${left ? left + ' Tag' + (left > 1 ? 'e' : '') : 'bis heute Abend'} · Du hast: ${have}`;
+    if (have < r.n) return this.ui.dialog({ name, text });
+    this.ui.dialog({ name, text, choices: [{ label: 'Abgeben', fn: () => {
+      Inv.take(s.inv, r.id, r.n); s.money += r.reward; s.totalEarned += r.reward; s.request = null; s.reqDone = (s.reqDone || 0) + 1;
+      this.sfx.play('coin'); this.gainXP(6); this.ui.refresh();
+      this.ui.dialog({ name: r.who, text: `„Perfekt, danke! Das hätte mir keine KI besorgt.“\n+${r.reward} €` });
+    } }, { label: 'Später' }] });
+  }
+
+  // ---------- Release-Tage ----------
+  festToday() { const s = this.state; return s && this.mode === 'play' && seasonDay(s.day) === FEST_DAY ? FESTIVALS[seasonOf(s.day)] : null; }
+  festOpen() { const f = this.festToday(); return !!(f && this.state.time >= f.from && this.state.time < f.to); }
+  nextFestival() { const s = this.state; for (let i = 0; i <= SEASON_DAYS; i++) if (seasonDay(s.day + i) === FEST_DAY) return { f: FESTIVALS[seasonOf(s.day + i)], in: i }; return null; }
+  festState() { const s = this.state; if (!s.fest || s.fest.day !== s.day) s.fest = { day: s.day }; return s.fest; }
+  festHost() { const f = this.festToday(), gu = GUESTS[f.host]; return `${gu[0]} – ${gu[1]}`; }
+  talkHost() {
+    const f = this.festToday(); if (!f || !this.festOpen()) return;
+    if (f.id === 'hackathon') return this.festHackathon();
+    if (f.id === 'retro') return this.festRetro();
+    if (f.id === 'shutdown') return this.festShutdown();
+    return this.festQuiz();
+  }
+  festHackathon() {
+    const s = this.state, st = this.festState(), name = this.festHost();
+    if (st.done) return this.ui.dialog({ name, text: 'Euer Prototyp läuft immer noch. Keiner weiß, warum. Perfekt für einen Hackathon.' });
+    if (!st.need) {
+      const pool = HACK_PARTS.slice(); st.need = [];
+      for (let i = 0; i < 3; i++) st.need.push(pool.splice(rnd(0, pool.length - 1), 1)[0]);
+      return this.ui.dialog({ name, text: ['Willkommen beim Hackathon im Nebel! Kein Laptop, kein WLAN, nur echte Teile.', `Die Challenge: Bau bis 22 Uhr einen Prototyp aus\n${st.need.map(([id, n]) => `· ${n}× ${ITEMS[id].name}`).join('\n')}\n\nBring mir die Teile, dann bewertet die Jury.`] });
+    }
+    const miss = st.need.filter(([id, n]) => Inv.count(s.inv, id) < n);
+    if (miss.length) return this.ui.dialog({ name, text: `Noch fehlt: ${miss.map(([id, n]) => `${n - Inv.count(s.inv, id)}× ${ITEMS[id].name}`).join(', ')}. Die Uhr läuft!` });
+    for (const [id, n] of st.need) Inv.take(s.inv, id, n);
+    st.done = true; s.money += 300; s.totalEarned += 300; this.gainXP(12);
+    const first = !s.flags.pokal; if (first && Inv.add(s.inv, 'pokal', 1, 0) === 0) s.flags.pokal = true;
+    this.sfx.play('levelup'); this.ui.refresh();
+    this.ui.dialog({ name, text: ['Die Jury tuschelt. Jemand dreht an einem Rädchen, aus deinem Prototyp kommt Dampf, alle klatschen.', `Platz 1! 300 € Preisgeld${s.flags.pokal && first ? ' und der Hackathon-Pokal' : ''}. Das Ding stellst du dir am besten auf die Farm.`] });
+  }
+  festRetro() {
+    const s = this.state, st = this.festState(), name = this.festHost();
+    if (st.done) return this.ui.dialog({ name, text: 'Das Feuer knistert. Die Retro ist durch. Die Action Items vergisst morgen eh jeder. Genau deshalb ist es schön.' });
+    const step = (q, opts, next) => this.ui.dialog({ name, text: q, choices: opts.map(([l, a]) => ({ label: l, fn: () => this.ui.dialog({ name, text: a, onClose: next }) })) });
+    step('Willkommen am Lagerfeuer. Drei Fragen, wie immer. Erstens: Was lief gut in dieser Saison?', [['Die Ernte', '„Die Ernte. Schön. Ich schreibe es auf einen Zettel und werfe ihn ins Feuer. So machen wir das hier.“'], ['Das Café', '„Das Café! Ohne dein Café wäre ich längst zurück in die Stadt gezogen.“'], ['Ich habe geschlafen', '„Ehrlich und wichtig. Schlaf ist ein Feature.“']],
+      () => step('Zweitens: Was lief nicht so gut?', [['Die Krähen', '„Krähen sind das Legacy-System der Natur. Man wird sie nie los.“'], ['Der Nebel', '„Der Nebel ist kein Bug. Er ist Teil der Architektur.“'], ['Die Löhne', '„Wenigstens zahlst du welche. Ich kenne Firmen, da zahlt eine KI die KI.“']],
+        () => step('Drittens: Was ändern wir?', [['Mehr Sprinkler', '„Automatisierung, aber mit Herz. Notiert.“'], ['Mehr Kaffee', '„Das ist kein Action Item, das ist ein Naturgesetz.“'], ['Nichts', '„Never touch a running system. Weise.“']],
+          () => {
+            st.done = true; s.energy = s.maxEnergy; this.gainXP(10);
+            for (const w of s.workers) this.addTrust('w:' + w.name, 5, w.name); this.addTrust('grau', 5, 'Grau');
+            this.sfx.play('sleep'); this.ui.refresh();
+            this.ui.dialog({ name, text: 'Ihr sitzt noch lange am Feuer. Irgendwer erzählt von einem Deployment am Freitagnachmittag, alle lachen und schweigen dann. Du fühlst dich erholt. (Energie voll, +5 Vertrauen bei Team und Grau)' });
+          })));
+  }
+  festShutdown() {
+    const name = this.festHost();
+    this.ui.dialog({ name, text: ['Willkommen zur Server-Abschaltung. Heute Nacht gehen die letzten Racks der alten Firma vom Netz. Offiziell.', 'Ich verkaufe die Restposten. Controlling sagt: Alles muss raus, auch das, was es nie gab.'], choices: [{ label: 'Restposten ansehen', fn: () => this.ui.openFestShop() }, { label: 'Später' }] });
+  }
+  festBuy(i) {
+    const s = this.state, [id, cost] = FEST_SHOP[i], st = this.festState();
+    if (s.money < cost) return this.shopMsg('Nicht genug Geld.');
+    const real = id === '#legacy' ? this.rollLegacy() : id;
+    if (id === '#legacy' && st.legacy) return this.shopMsg('Das Altgerät ist schon verkauft.');
+    if (!Inv.canAdd(s.inv, real, 1, 0)) return this.shopMsg('Kein Platz im Inventar.');
+    s.money -= cost; Inv.add(s.inv, real, 1, 0); if (id === '#legacy') st.legacy = true;
+    this.sfx.play('buy'); this.toast(`Gekauft: ${ITEMS[real].name}`, 'good'); this.ui.refresh(); this.ui.openFestShop();
+  }
+  festQuiz() {
+    const s = this.state, st = this.festState(), name = this.festHost();
+    if (st.done) return this.ui.dialog({ name, text: 'Code Freeze. Ab jetzt wird nichts mehr geändert. Auch nicht dein Ergebnis.' });
+    const pool = QUIZ.slice(), qs = []; for (let i = 0; i < 3; i++) qs.push(pool.splice(rnd(0, pool.length - 1), 1)[0]);
+    let score = 0;
+    const ask = k => {
+      if (k >= qs.length) {
+        st.done = true; const prize = [20, 80, 160, 300][score]; s.money += prize; s.totalEarned += prize; this.gainXP(4 + score * 3);
+        if (score === 3) Inv.add(s.inv, 'chip', 1, 0);
+        this.sfx.play(score >= 2 ? 'levelup' : 'coin'); this.ui.refresh();
+        return this.ui.dialog({ name, text: `${score} von 3 richtig. ${['„Na ja. Dabei sein ist alles.“', '„Solide. Wie COBOL.“', '„Stark! Fast fehlerfrei.“', '„Alles richtig! Das habe ich seit 1987 nicht mehr erlebt.“'][score]}\nPreis: ${prize} €${score === 3 ? ' und ein Seltener Chip' : ''}.` });
+      }
+      const [q, opts, right] = qs[k];
+      this.ui.dialog({ name, text: `Frage ${k + 1}: ${q}`, choices: opts.map((o, j) => ({ label: o, fn: () => { if (j === right) { score++; this.sfx.play('collect'); } else this.sfx.play('error'); this.ui.dialog({ name, text: j === right ? '„Richtig.“' : `„Leider nein. Richtig wäre: ${opts[right]}.“`, onClose: () => ask(k + 1) }); } })) });
+    };
+    this.ui.dialog({ name, text: ['Willkommen zum Code Freeze! Heute wird nichts deployt. Stattdessen: drei Fragen. Wer alles weiß, bekommt etwas Seltenes.'], onClose: () => ask(0) });
+  }
+
+  // ---------- Rechenzentrum ----------
+  ticketDone(id) { const s = this.state; return !!(s && s.tickets && s.tickets[id] && s.tickets[id].done); }
+  ticketHave(id, item) { const t = this.state.tickets[id]; return t && t.have ? t.have[item] || 0 : 0; }
+  deliverTicket(id) {
+    const s = this.state, T = TICKETS.find(x => x.id === id);
+    if (this.ticketDone(id)) return;
+    const t = s.tickets[id] = s.tickets[id] || { have: {}, done: false };
+    let moved = 0;
+    for (const [it, n] of T.need) { const k = Math.min(n - (t.have[it] || 0), Inv.count(s.inv, it)); if (k > 0) { Inv.take(s.inv, it, k); t.have[it] = (t.have[it] || 0) + k; moved += k; } }
+    if (!moved) { this.shopMsg('Du hast nichts davon dabei.'); return this.ui.openTickets(); }
+    this.sfx.play('collect'); this.ui.refresh();
+    if (T.need.every(([it, n]) => (t.have[it] || 0) >= n)) {
+      t.done = true; this.gainXP(25); this.sfx.play('levelup');
+      if (id === 'backup') { s.money += 1000; s.totalEarned += 1000; }
+      this.ui.closePanel();
+      return this.ui.dialog({ name: `${T.title} – erledigt`, text: ['Status: RESOLVED. Irgendwo im Gebäude springt ein Relais um. Ein Rack nach dem anderen wird grün.', T.reward], onClose: () => { if (id === 'backup') this.findLog(5, 'Auf dem Terminal öffnet sich eine Datei, die gerade erst wiederhergestellt wurde.'); } });
+    }
+    this.toast(`${T.title}: ${moved} Teil(e) geliefert.`, 'good'); this.ui.openTickets();
+  }
+
+  // ---------- Serverkeller ----------
+  useHatch(o) {
+    const s = this.state;
+    if (!this.ticketDone('strom')) { this.sfx.play('deny'); return this.ui.dialog({ text: 'Eine verrostete Rolltür im Fels, darüber: „Serverkeller – Ebenen -1 bis -10“. Der Taster ist tot. Am Rahmen klebt ein Zettel: „Kein Strom? Siehe Rechenzentrum, TICKET-001.“' }); }
+    this.ui.dialog({ text: `Die Rolltür rattert nach oben. Kalte Luft und das Summen von Lüftern. Tiefste erreichte Ebene: ${s.cellarMax ? '-' + s.cellarMax : 'noch keine'}.\nUnten ist es dunkel. Irgendwo unter einem der Brocken liegt immer die Luke zur nächsten Ebene.`,
+      choices: [{ label: 'Hinabsteigen', fn: () => this.warp(o.to) }, { label: 'Lieber nicht' }] });
+  }
+  enterCellar(floor) {
+    const s = this.state, W = 22, H = 15;
+    const m = new GameMap('cellar', W, H, { indoor: true, style: 'stone', fill: 's', name: `Serverkeller · Ebene -${floor}`, darkBase: .72, darkMul: 0 });
+    m.rect(0, 0, W, 1, '#'); m.rect(0, H - 1, W, 1, '#'); m.rect(0, 0, 1, H, '#'); m.rect(W - 1, 0, 1, H, '#'); m.rect(1, 1, W - 2, 1, 'W');
+    for (let k = 0; k < 6 + floor; k++) m.rect(rnd(3, W - 5), rnd(3, H - 4), rnd(1, 3), rnd(1, 2), '#');
+    m.rect(1, 2, 4, 3, 's');
+    // nicht erreichbare Flächen zumauern
+    const seen = new Set(['2,3']), q = [[2, 3]];
+    while (q.length) { const [x, y] = q.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (!seen.has(k) && m.get(nx, ny) === 's') { seen.add(k); q.push([nx, ny]); } } }
+    for (let y = 2; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (m.get(x, y) === 's' && !seen.has(x + ',' + y)) m.set(x, y, '#');
+    m.add({ kind: 'ladderup', x: 2, y: 2, solid: false, to: { map: 'quarry', x: 10, y: 23, dir: 'down' }, prompt: 'Nach oben (Steinbruch)' });
+    const free = [...seen].map(k => k.split(',').map(Number)).filter(([x, y]) => (x > 4 || y > 4) && !m.objAt(x, y));
+    const out = [], used = new Set();
+    const pick = () => { for (let i = 0; i < 40; i++) { const p = free[rnd(0, free.length - 1)]; if (!used.has(p + '')) { used.add(p + ''); return p; } } return null; };
+    if (floor >= CELLAR_MAX) { const c = pick(); if (c) m.add({ kind: 'core', x: c[0], y: c[1] }); }
+    if (CELLAR_LOGS[floor]) { const c = pick(); if (c) m.add({ kind: 'logdisk', x: c[0], y: c[1], log: CELLAR_LOGS[floor] }); }
+    const dens = .2 + floor * .012;
+    for (const [x, y] of free) {
+      if (used.has([x, y] + '') || Math.random() > dens) continue;
+      const r = Math.random(), type = r < .36 ? 'rock' : r < .5 ? 'boulder' : r < .64 ? 'scrap' : r < .78 + floor * .006 ? 'srack' : r < .9 ? 'kabel' : 'copper';
+      used.add([x, y] + ''); out.push({ m: 'cellar', type, x, y, hp: DEBRIS[type].hp });
+    }
+    if (floor < CELLAR_MAX) {
+      const far = out.filter(d => ['rock', 'boulder', 'scrap', 'srack'].includes(d.type) && Math.abs(d.x - 2) + Math.abs(d.y - 3) > 8);
+      const host = far.length ? far[rnd(0, far.length - 1)] : out[rnd(0, out.length - 1)];
+      if (host) host.ladder = true; else { const c = pick(); if (c) m.add({ kind: 'ladder', x: c[0], y: c[1], solid: false }); }
+    }
+    this.maps.cellar = m;
+    s.debris = s.debris.filter(d => d.m !== 'cellar').concat(out);
+    s.cellarFloor = floor; if (floor > (s.cellarMax || 0)) { s.cellarMax = floor; if (floor > 1) this.gainXP(5); }
+    this.rebuildDyn();
+    setTimeout(() => this.toast(`Serverkeller, Ebene -${floor}${floor >= CELLAR_MAX ? ' (ganz unten)' : ''}`, 'eerie'), 250);
+  }
+  revealLadder(x, y) {
+    this.maps.cellar.add({ kind: 'ladder', x, y, solid: false });
+    this.sfx.play('unlock'); this.toast('Unter dem Brocken: eine Luke nach unten!', 'eerie');
+  }
+  findLog(id, intro) {
+    const s = this.state, L = LOGS.find(l => l.id === id);
+    if (s.logs.includes(id)) return this.ui.dialog({ text: `${intro}\n\n(Schon gelesen: „${L.title}“)` });
+    s.logs.push(id); this.sfx.play('clue');
+    this.ui.dialog({ name: 'Logdatei gefunden', text: [intro, L.text], onClose: () => this.toast(`Tagebuch: Logdatei „${L.title}“ (${s.logs.length}/${LOGS.length})`, 'eerie') });
+  }
+
+  // ---------- Legacy-Sammlung ----------
+  rollLegacy() {
+    const s = this.state, have = new Set([...s.museum, ...s.inv.filter(Boolean).map(x => x.id)]);
+    const pool = LEGACY.filter(l => !have.has(l.id)), src = pool.length && Math.random() < .8 ? pool : LEGACY;
+    return src[rnd(0, src.length - 1)].id;
+  }
+  useVitrine() {
+    const s = this.state, h = this.held(), vg = s.flags.vitGift;
+    if (vg && Inv.canAdd(s.inv, vg[0], vg[1], 0)) { Inv.add(s.inv, vg[0], vg[1], 0); s.flags.vitGift = null; this.ui.refresh(); this.toast(`Aus dem Fach der Vitrine: ${vg[1]}× ${ITEMS[vg[0]].name}`, 'good'); }
+    if (!(h && ITEMS[h.id].legacy && !s.museum.includes(h.id))) return this.ui.openMuseum();
+    Inv.take(s.inv, h.id, 1, s.sel); s.museum.push(h.id); this.sfx.play('clue'); this.gainXP(5); this.ui.refresh();
+    const msgs = [`${ITEMS[h.id].name} steht jetzt in der Vitrine. Legacy-Sammlung: ${s.museum.length}/${LEGACY.length}.`];
+    let log = false;
+    for (const [n, kind, v] of LEGACY_REWARDS) if (s.museum.length === n) {
+      if (kind === 'money') { s.money += v; msgs.push(`Ein Sammler aus dem Café hat zugesehen und schiebt dir ${v} € zu: „Für die Pflege des Kulturerbes.“`); }
+      else if (kind === 'log') log = true;
+      else { const left = Inv.add(s.inv, kind, v, 0); msgs.push(`Im Fach unter der Vitrine liegt etwas für dich: ${v}× ${ITEMS[kind].name}.${left ? ' (Inventar voll: Hol es später an der Vitrine ab.)' : ''}`); if (left) s.flags.vitGift = [kind, left]; }
+    }
+    this.ui.dialog({ name: 'Legacy-Sammlung', text: msgs, onClose: () => { if (log) this.findLog(6, 'Die Sammlung ist komplett. Als du die letzte Scheibe der Vitrine schließt, löst sich der Boden ein Stück.'); } });
+  }
+
   // ---------- Tageswechsel ----------
   sleep(passedOut) {
     const s = this.state; this.fishing = null;
     const late = s.time >= 1440;
+    s.debris = s.debris.filter(d => d.m !== 'cellar');
     this.tickMachines(1800 - s.time);
     let earned = 0; const sold = [];
     for (const b of s.bin) { const v = priceOf(b.id, b.q) * b.n; earned += v; sold.push({ ...b, v }); }
-    if (this.hasRole('sales') && earned) { const bonus = Math.round(earned * .15); sold.push({ id: null, n: 1, q: 0, v: bonus, label: 'Vertriebs-Bonus (+15 %)' }); earned += bonus; }
+    if (this.hasRole('sales') && earned) { const pct = this.roleBoost('sales') ? .2 : .15, bonus = Math.round(earned * pct); sold.push({ id: null, n: 1, q: 0, v: bonus, label: `Vertriebs-Bonus (+${Math.round(pct * 100)} %)` }); earned += bonus; }
     s.bin = []; s.money += earned; s.totalEarned += earned;
     let grown = 0;
-    for (const ft of Object.values(s.field)) if (ft.crop && !ft.crop.dead && ft.w) { const tot = cropTotal(ft.crop.type); if (ft.crop.age < tot) { ft.crop.age++; grown++; } }
+    for (const ft of this.allFields()) if (ft.crop && !ft.crop.dead && ft.w) {
+      const tot = cropTotal(ft.crop.type);
+      if (ft.crop.age < tot) { ft.crop.age++; grown++; if (ft.fert === 2 && ft.crop.age < tot && Math.random() < .35) ft.crop.age++; }
+    }
     let lost = 0; if (passedOut) { lost = Math.min(150, Math.floor(s.money * .1)); s.money -= lost; }
     const msgs = [];
     const old = seasonOf(s.day); s.day++; const ns = seasonOf(s.day);
@@ -2039,12 +2610,18 @@ class Game {
       msgs.push(`Ein neuer Abschnitt beginnt: ${SEASONS[ns]}.`);
       if (killed) msgs.push(`${killed} Pflanze(n) haben den Saisonwechsel nicht überlebt. Weghacken und neu planen.`);
     }
-    const rr = Math.random();
-    s.weather = s.day <= 2 ? 'klar' : ns === 3 ? (rr < .35 ? 'Schnee' : rr < .6 ? 'Nebel' : 'klar') : (rr < .2 ? 'Regen' : rr < .4 ? 'Nebel' : 'klar');
+    // Wetter: der Bericht von gestern gilt heute (Intranet-Laptop)
+    const fc = Array.isArray(s.forecast) ? s.forecast : [];
+    s.weather = fc[0] ? this.fixWeather(fc[0], s.day) : this.rollWeather(s.day);
+    s.forecast = [this.fixWeather(fc[1] || this.rollWeather(s.day + 1), s.day + 1), this.rollWeather(s.day + 2)];
+    s.luck = Math.round((Math.random() * 2 - 1) * 100) / 100;
     for (const ft of Object.values(s.field)) ft.w = s.weather === 'Regen';
+    for (const ft of Object.values(s.gfield)) ft.w = false;
     this.morningFarm(msgs);
-    if (s.weather === 'Regen') msgs.push('Es regnet. Die Beete sind heute schon gegossen.');
+    if (s.weather === 'Regen') msgs.push('Es regnet. Die Beete auf der Farm sind heute schon gegossen.');
     this.morningWorkers(msgs);
+    this.nightEvents(msgs);
+    this.morningExtras(msgs);
     if (s.day === 3 && this.hasClue(1)) msgs.push('Heute Nacht liegt der Nebel besonders tief…');
     s.energy = passedOut ? Math.round(s.maxEnergy * .5) : late ? Math.round(s.maxEnergy * .75) : s.maxEnergy;
     s.time = DAY_START; s.map = 'house'; s.px = 2 * TS + 8; s.py = 3 * TS + 12; s.dir = 'down';
@@ -2085,7 +2662,7 @@ class Renderer {
       const ch = map.get(x, y), sx = x * TS - camX, sy = y * TS - camY;
       let img;
       const v = (hash2(x, y, 3) * 3) | 0, vv = hash2(x, y, 5) < .07 ? 3 : v;
-      const ft = map.id === 'farm' && g.mode === 'play' ? s.field[x + ',' + y] : null;
+      const fs = g.mode === 'play' ? g.fieldStore(map.id) : null, ft = fs ? fs[x + ',' + y] : null;
       if (ft) {
         img = Sprites.ground(ft.w ? 'wet' : 'tilled', 0, v);
       } else switch (ch) {
@@ -2098,6 +2675,7 @@ class Renderer {
         case '.': img = Sprites.ground('wood', 0, (y % 2)); break;
         case ',': img = Sprites.ground('carpet', 0, hash2(x, y, 9) < .12 ? 1 : 0); break;
         case 's': img = Sprites.ground('stone', 0, v); break;
+        case 'd': img = Sprites.ground('tilled', 0, v); break;
         case '#': img = Sprites.ground(st === 'wood' ? 'woodTop' : st === 'stone' ? 'stoneTop' : 'wallTop', 0, 0); break;
         case 'W': img = Sprites.ground(st === 'wood' ? 'woodFront' : st === 'stone' ? 'stoneFront' : 'wallFront', 0, x % 3 === 1 ? 1 : 0); break;
         default: img = Sprites.ground('grass', season, vv);
@@ -2106,27 +2684,30 @@ class Renderer {
       if ((ch === 'w' || ch === 'r') && !this.g.isWater(map.get(x, y - 1)) && map.get(x, y - 1) !== 'b') { ctx.fillStyle = '#122530'; ctx.fillRect(sx, sy, TS, 2); }
       if (ch === 'r' && hash2(x, y, Math.floor(g.t * 3)) < .12) { ctx.fillStyle = 'rgba(200,230,240,.35)'; ctx.fillRect(sx + (hash2(x, y, 8) * 12 | 0), sy + (hash2(x, y, 9) * 14 | 0), 3, 1); }
       if (ch === 'b') { const up = map.get(x, y - 1) !== 'b', dn = map.get(x, y + 1) !== 'b'; ctx.fillStyle = '#3a261b'; if (up) ctx.fillRect(sx, sy, TS, 2); if (dn) ctx.fillRect(sx, sy + 13, TS, 3); ctx.fillStyle = '#8a6238'; if (up) ctx.fillRect(sx, sy, TS, 1); if (dn) ctx.fillRect(sx, sy + 13, TS, 1); }
-      if (ft && ft.fert) { ctx.fillStyle = 'rgba(30,20,10,.55)'; ctx.fillRect(sx + 3, sy + 5, 2, 1); ctx.fillRect(sx + 10, sy + 9, 2, 1); ctx.fillRect(sx + 6, sy + 13, 2, 1); }
+      if (ch === 'd' && !ft) { ctx.fillStyle = 'rgba(10,8,6,.25)'; ctx.fillRect(sx, sy, TS, TS); ctx.fillStyle = '#3a3f43'; ctx.fillRect(sx, sy + 15, TS, 1); }
+      if (ft && ft.fert) { ctx.fillStyle = ft.fert === 2 ? 'rgba(90,200,120,.6)' : 'rgba(30,20,10,.55)'; ctx.fillRect(sx + 3, sy + 5, 2, 1); ctx.fillRect(sx + 10, sy + 9, 2, 1); ctx.fillRect(sx + 6, sy + 13, 2, 1); }
     }
     // flache Objekte
     for (const o of map.objects) if ((o.kind === 'rug' || o.kind === 'sigil' || o.kind === 'cables') && (!o.active || o.active(g))) this.drawObj(ctx, o, o.x * TS - camX, o.y * TS - camY, s);
+    if (g.mode === 'play') for (const o of g.dynList || []) if (o.floor && o.m === map.id) this.drawPlaced(ctx, o, o.x * TS - camX, o.y * TS - camY);
 
     // Y-sortierte Objekte
     const list = [];
     for (let y = y0; y <= Math.min(map.h - 1, y1 + 2); y++) for (let x = x0 - 1; x <= x1 + 1; x++) {
       if (map.get(x, y) === 'T') list.push({ y: (y + 1) * TS, k: 0, x, ty: y });
     }
-    if (map.id === 'farm' && g.mode === 'play') {
-      for (let y = y0; y <= Math.min(map.h - 1, y1 + 2); y++) for (let x = x0; x <= x1; x++) { const ft = s.field[x + ',' + y]; if (ft && ft.crop) list.push({ y: (y + 1) * TS - 2, k: 1, ft, x, ty: y }); }
+    const fstore = g.mode === 'play' ? g.fieldStore(map.id) : null;
+    if (fstore) {
+      for (let y = y0; y <= Math.min(map.h - 1, y1 + 2); y++) for (let x = x0; x <= x1; x++) { const ft = fstore[x + ',' + y]; if (ft && ft.crop) list.push({ y: (y + 1) * TS - 2, k: 1, ft, x, ty: y }); }
     }
     if (g.mode === 'play') {
-      for (const o of g.dynList || []) if (o.m === map.id && o.x * TS > camX - 48 && o.x * TS < camX + W + 16 && o.y * TS > camY - 16 && o.y * TS < camY + H + 40) list.push({ y: (o.y + 1) * TS - 1, k: 2, o });
+      for (const o of g.dynList || []) if (o.m === map.id && !o.floor && o.x * TS > camX - 48 && o.x * TS < camX + W + 16 && o.y * TS > camY - 16 && o.y * TS < camY + H + 40) list.push({ y: (o.y + 1) * TS - 1, k: 2, o });
     }
     for (const o of map.objects) {
       if (o.kind === 'rug' || o.kind === 'sigil' || o.kind === 'cables' || o.kind === 'door' || o.kind === 'edge') continue;
       if (o.active && !o.active(g)) continue;
       if ((o.x + o.w + 2) * TS < camX || (o.x - 2) * TS > camX + W || (o.y + o.h + 2) * TS < camY || (o.y - 3) * TS > camY + H) continue;
-      list.push({ y: (o.y + o.h) * TS - (o.kind === 'window' || o.kind === 'shelf' || o.kind === 'board' || o.kind === 'fireplace' || o.kind === 'steeldoor' ? 8 : 0), k: 2, o });
+      list.push({ y: (o.y + o.h) * TS - (o.kind === 'window' || o.kind === 'shelf' || o.kind === 'board' || o.kind === 'fireplace' || o.kind === 'steeldoor' || o.kind === 'gdoor' || o.kind === 'growlight' || o.kind === 'reqboard' ? 8 : 0), k: 2, o });
     }
     if (g.mode === 'play') list.push({ y: s.py, k: 3 });
     list.sort((a, b) => a.y - b.y);
@@ -2209,16 +2790,35 @@ class Renderer {
         case 'terminal': add(cx + 16, cy - 2, 44, '#5fe08a', .8); break;
         case 'sigil': if (this.night || map.id === 'archive') add(cx + 24, cy + 24, 40, '#3fbf8a', .5 + Math.sin(t * 2) * .2); break;
         case 'steeldoor': add(cx + 13, cy + 6, 14, s.flags.basementOpen ? '#5fe08a' : '#e04a3a', .6); break;
+        case 'gdoor': add(cx + 13, cy + 6, 14, o.locked(g) ? '#e04a3a' : '#5fe08a', .6); break;
+        case 'growlight': for (let i = 0; i < o.w; i += 2) add(cx + i * TS + 16, cy + 40, 52, '#c88aff', .55); break;
+        case 'ladder': case 'ladderup': add(cx + 8, cy + 8, 26, o.kind === 'ladder' ? '#6fe3b0' : '#c8d8e0', .7); break;
+        case 'logdisk': add(cx + 8, cy + 10, 20, '#6fe3b0', .7); break;
+        case 'core': add(cx + 8, cy, 80, '#6fe3b0', .9); break;
+        case 'hatch': add(cx + 8, cy + 4, 18, g.ticketDone('strom') ? '#5fe08a' : '#e04a3a', .55); break;
+        case 'ticketterm': add(cx + 16, cy - 2, 40, '#5fe08a', .75); break;
+        case 'dcrack': add(cx + 8, cy, 26, g.ticketDone(o.ticket) ? '#5fe08a' : '#e04a3a', .55); break;
+        case 'datacenter': if (night && g.ticketDone('strom')) add(cx + 48, cy + 40, 50, '#5fe08a', .6); break;
+        case 'campfire': add(cx + 8, cy + 8, 90 + Math.sin(t * 11) * 6, '#ff9a4a', .95); break;
+        case 'fest': if (night) add(cx + 16, cy - 8, 60, '#f2b35a', .8); break;
+        case 'vitrine': add(cx + 16, cy - 4, 26, '#c8d8e0', .45); break;
         case 'monitor': add(cx + 24, cy - 10, 90, '#6fe3b0', .95); break;
         case 'exit': if (map.indoor && map.id !== 'basement') add(cx + 8, cy + 6, 30, '#c8d8e0', .5); break;
       }
     }
     if (map.indoor && map.id === 'workshop') { add(4 * TS, 4 * TS, 70, '#c8d0c0', .5); add(10 * TS, 4 * TS, 70, '#c8d0c0', .5); }
     if (map.indoor && map.id === 'house') add(5 * TS, 4 * TS, 90, '#ffcf6b', .55);
-    if (g.mode === 'play') add(s.px, s.py - 8, map.id === 'basement' ? 40 : 38, '#ffe0a0', .55);
+    if (g.mode === 'play' && map.id === 'farm') for (const o of g.dynList || []) if (o.m === 'farm' && o.kind === 'placed' && ITEMS[o.type].light && night) add(o.x * TS + 8, o.y * TS + 2, 34, ITEMS[o.type].light, .7);
+    if (g.mode === 'play' && map.id === 'cellar') for (const o of g.dynList || []) if (o.m === 'cellar' && o.type === 'srack') add(o.x * TS + 8, o.y * TS + 4, 14, '#5fe08a', .45);
+    if (g.mode === 'play') add(s.px, s.py - 8, map.id === 'basement' ? 40 : map.id === 'cellar' ? 64 : 38, '#ffe0a0', map.id === 'cellar' ? .85 : .55);
     return L;
   }
-  litWindow(kind, i) { const t = this.g.t; const base = kind === 'officeA' ? [0, 3, 4, 8, 10] : [1, 5, 6, 9]; return base.includes(i) && !(Math.sin(t * 17 + i * 3) > .96); }
+  litWindow(kind, i) {
+    const g = this.g, t = g.t, base = kind === 'officeA' ? [0, 3, 4, 8, 10] : [1, 5, 6, 9];
+    const f = g.mode === 'play' && g.festToday();
+    if (f && f.id === 'shutdown') return Math.sin(t * (9 + i) + i * 5) > -.2;
+    return base.includes(i) && !(Math.sin(t * 17 + i * 3) > .96);
+  }
 
   lighting(ctx, s, map, dark, W, H) {
     if (dark < .01) return;
@@ -2398,6 +2998,103 @@ class Renderer {
       }
       case 'figure': this.drawHooded(ctx, x + 8, y + 15, '#ff4d4d', true); break;
       case 'note': { const b = Math.sin(t * 3) * .5; R(4, 9 + b, 8, 6, '#d8d2c0'); R(5, 11 + b, 6, 1, '#7a7468'); R(5, 13 + b, 4, 1, '#7a7468'); break; }
+      case 'datacenter': {
+        const on = g.mode === 'play' && g.ticketDone('strom');
+        R(-2, -8, 100, 7, '#2a2f33'); R(-2, -8, 100, 1, '#3f454a');
+        R(0, -1, 96, 65, '#4f565c'); R(0, -1, 96, 2, '#646c72'); for (let j = 8; j < 64; j += 9) R(0, j, 96, 1, '#454b50');
+        for (let i = 0; i < 6; i++) { R(4 + i * 15, 6, 11, 9, '#262b2f'); for (let k = 0; k < 4; k++) R(5 + i * 15, 7 + k * 2, 9, 1, '#3a4045'); }
+        R(4, 24, 88, 4, '#1a1e21');
+        for (let i = 0; i < 22; i++) R(6 + i * 4, 25, 2, 2, on ? (Math.sin(t * 6 + i * 1.7) > -.3 ? '#5fe08a' : '#1f4a2a') : (i % 7 === 0 && Math.sin(t * 2) > .9 ? '#e04a3a' : '#2a2020'));
+        R(31, 40, 18, 24, '#1d2226'); R(33, 42, 14, 22, on ? '#2f3a36' : '#262b2f'); R(44, 52, 2, 2, on ? '#5fe08a' : '#e04a3a');
+        R(30, 34, 20, 5, '#1a1e21'); ctx.fillStyle = on ? '#5fe08a' : '#7a8288'; ctx.font = '5px monospace'; ctx.textAlign = 'center'; ctx.fillText('RZ', x + 40, y + 38); ctx.textAlign = 'left';
+        R(60, 36, 28, 16, '#3a4045'); R(62, 38, 24, 12, '#262b2f'); for (let k = 0; k < 3; k++) R(64, 40 + k * 3, 20, 1, '#4a5258');
+        R(-2, 62, 100, 2, 'rgba(0,0,0,.35)');
+        break;
+      }
+      case 'ticketterm': {
+        R(0, 2, 32, 8, '#3f454a'); R(0, 2, 32, 1, '#525a60'); R(2, 10, 2, 6, '#2a2f33'); R(28, 10, 2, 6, '#2a2f33');
+        R(6, -12, 20, 14, '#2a2f2a'); R(8, -10, 16, 10, '#1a1406');
+        for (let i = 0; i < 4; i++) { const done = g.mode === 'play' && g.ticketDone(TICKETS[i].id); R(9, -9 + i * 2, 2, 1, done ? '#5fe08a' : '#e04a3a'); R(12, -9 + i * 2, 8 + (i % 2) * 3, 1, '#f2b35a'); }
+        if (Math.sin(t * 6) > 0) R(21, -3, 2, 1, '#f2b35a');
+        R(9, 4, 14, 2, '#1a1e1a');
+        break;
+      }
+      case 'dcrack': {
+        const done = g.mode === 'play' && g.ticketDone(o.ticket);
+        R(1, -12, 14, 28, '#14181b'); R(1, -12, 14, 1, '#2a3035'); R(0, 14, 16, 2, '#0b0e10');
+        for (let i = 0; i < 6; i++) { R(2, -10 + i * 4, 12, 3, '#1d2226'); R(3, -9 + i * 4, 1, 1, done ? (Math.sin(t * (3 + i) + i * 7) > 0 ? '#5fe08a' : '#1f4a2a') : (i === 0 ? '#e04a3a' : '#2a1a1a')); }
+        R(5, 12, 6, 2, done ? '#5fe08a' : '#e8e2d0');
+        break;
+      }
+      case 'gdoor': {
+        const lock = o.locked(g);
+        R(1, -7, 14, 23, '#3b4248'); R(2, -6, 12, 22, lock ? '#1a2a30' : '#2a4a3a'); R(2, -6, 12, 1, '#6a7378'); R(7, -6, 2, 22, '#3b4248');
+        if (!lock) { R(3, 2, 3, 2, '#7fe0a0'); R(10, 0, 3, 3, '#6fc080'); }
+        R(14, 2, 2, 5, '#1a1e21'); R(14, 3, 2, 1, lock ? '#e04a3a' : '#5fe08a');
+        break;
+      }
+      case 'growlight':
+        R(0, 6, o.w * 16, 2, '#2a2f33');
+        for (let i = 0; i < o.w; i += 2) { R(i * 16 + 8, 8, 16, 3, '#3a3f43'); R(i * 16 + 9, 11, 14, 1, '#e0b8ff'); }
+        break;
+      case 'hatch': {
+        const on = g.mode === 'play' && g.ticketDone('strom');
+        R(-2, -10, 20, 26, '#4a4f53'); R(-2, -10, 20, 2, '#5d6266'); R(0, -6, 16, 22, '#2a2e33');
+        for (let i = 0; i < 6; i++) R(1, -5 + i * 3, 14, 2, on ? '#6a7076' : '#55595e');
+        R(1, -5, 14, 1, '#8a8f93'); R(14, -9, 3, 3, on ? '#5fe08a' : '#e04a3a');
+        for (let i = 0; i < 4; i++) R(i * 4, 14, 2, 2, i % 2 ? '#c9a54a' : '#1a1a1a');
+        break;
+      }
+      case 'ladder':
+        R(1, 1, 14, 14, '#2a2e33'); R(2, 2, 12, 12, '#06080a'); R(1, 1, 14, 1, '#6a7076');
+        for (let i = 0; i < 3; i++) R(4, 4 + i * 4, 8, 1, '#8a8f93');
+        R(3, 2, 1, 12, '#5a6066'); R(12, 2, 1, 12, '#5a6066');
+        break;
+      case 'ladderup':
+        R(3, -10, 2, 26, '#8a8f93'); R(11, -10, 2, 26, '#8a8f93');
+        for (let i = 0; i < 7; i++) R(5, -8 + i * 4, 6, 1, '#6a7076');
+        R(2, -14, 12, 4, 'rgba(200,216,224,.25)');
+        break;
+      case 'logdisk': { const b = Math.round(Math.sin(t * 3) * .8);
+        R(3, 8 + b, 10, 7, '#9aa4ab'); R(3, 8 + b, 10, 1, '#c3ccd2'); R(5, 10 + b, 5, 3, '#5a6268'); R(11, 13 + b, 1, 1, Math.sin(t * 8) > 0 ? '#5fe08a' : '#1f4a2a');
+        R(2, 15, 12, 1, 'rgba(0,0,0,.35)'); break; }
+      case 'core': {
+        R(-2, 10, 20, 6, '#1a1f1a'); for (let i = 0; i < 6; i++) R(-6 + i * 5, 12 + (i % 2), 4, 1, ['#2a3a2a', '#1f2a22', '#3a2a1a'][i % 3]);
+        R(0, -18, 16, 30, '#101416'); R(0, -18, 16, 1, '#2a3035'); R(2, -14, 12, 8, '#04140c');
+        const c = this.hexA('#6fe3b0', .5 + Math.sin(t * 2) * .3); R(4, -12, 2, 4, c); R(10, -12, 2, 4, c); R(6, -11, 4, 2, c); R(7, -11, 2, 1, '#04140c');
+        for (let i = 0; i < 4; i++) R(3, -4 + i * 3, 10, 2, '#1d2226');
+        break; }
+      case 'vitrine': {
+        const n = g.mode === 'play' ? s.museum.length : 0;
+        R(0, -12, 32, 28, '#3b2a1e'); R(0, -12, 32, 2, '#5a3e2b'); R(2, -9, 28, 14, '#16242a'); R(2, -9, 28, 14, 'rgba(200,230,240,.12)');
+        const cols = ['#d8d2c0', '#2a2e33', '#5a6a72', '#c9cfd2', '#3a3f46', '#7a8288', '#1a1e1a', '#4f5a8a'];
+        LEGACY.forEach((l, i) => R(4 + (i % 4) * 7, -7 + Math.floor(i / 4) * 7, 5, 5, n && s.museum.includes(l.id) ? cols[i] : '#0f181c'));
+        R(3, -8, 1, 12, 'rgba(255,255,255,.25)'); R(2, 6, 28, 8, '#4a3223'); R(13, 9, 6, 2, '#c9a54a');
+        break; }
+      case 'reqboard': {
+        R(1, 1, 14, 12, '#5a3e2b'); R(2, 2, 12, 10, '#b8905e');
+        R(3, 3, 4, 4, '#efe6d6'); R(8, 4, 5, 3, '#cfe0d8'); R(4, 8, 6, 3, '#e8d8a0');
+        if (g.mode === 'play' && s.request) { R(8, 7, 5, 4, '#fff6d0'); R(10, 7, 1, 1, '#c0392b'); }
+        break; }
+      case 'fest': {
+        const col = ['#6fe3b0', '#f2b35a', '#c0603a', '#a8d8f0'][seasonOf(s.day)];
+        R(1, -18, 2, 22, '#3b2a1e'); R(29, -18, 2, 22, '#3b2a1e'); R(1, -18, 30, 1, '#2a1d14');
+        for (let i = 0; i < 7; i++) { R(3 + i * 4, -17, 3, 2, i % 2 ? col : '#e8e2d0'); R(4 + i * 4, -15, 1, 1, i % 2 ? col : '#e8e2d0'); }
+        R(0, 4, 32, 10, '#5a3e2b'); R(0, 2, 32, 3, '#8a6240'); R(0, 2, 32, 1, '#a8845a'); R(0, 13, 32, 2, 'rgba(0,0,0,.3)');
+        R(4, -6, 24, 7, '#1a1e21'); ctx.fillStyle = col; ctx.font = '5px monospace'; ctx.textAlign = 'center'; ctx.fillText('RELEASE', x + 16, y - 1); ctx.textAlign = 'left';
+        R(4, -1, 4, 3, '#efe6d6'); R(22, -1, 5, 3, '#7dff6a');
+        break; }
+      case 'host': {
+        const f = g.festToday(); if (!f) break; const gu = GUESTS[f.host];
+        this.drawPlayer(ctx, x + 8, y + 15, 'down', 0, false, { top: gu[2], hair: gu[3], npc: true });
+        const b = Math.round(Math.sin(t * 4) * 1.5); R(6, -18 + b, 4, 6, '#6fe3b0'); R(7, -17 + b, 2, 3, '#1a1a1a'); R(7, -13 + b, 2, 1, '#1a1a1a');
+        break; }
+      case 'campfire': {
+        R(1, 11, 14, 3, '#4a3223'); R(3, 9, 10, 3, '#5a3e2b'); R(0, 13, 16, 2, '#3a3f43');
+        const fl = Math.floor(t * 10) % 3;
+        R(5, 4 - fl, 6, 7 + fl, '#f28a3a'); R(6, 6, 4, 5, '#ffd27a'); R(7, 2 - fl, 2, 3, '#f2b35a');
+        if (Math.random() < .1 && g.mode === 'play') g.particles.push({ x: o.x * TS + 8, y: o.y * TS + 2, vx: (Math.random() - .5) * 8, vy: -18, g: -2, life: .8, col: '#ffb75a', s: 1 });
+        break; }
       case 'door': break;
       case 'exit': R(2, 0, 12, 16, '#0b0d0f'); R(2, 0, 12, 2, '#1b2024'); R(3, 13, 10, 3, o.to.map === 'farm' ? '#5a3a28' : '#2a2f33'); break;
       case 'bed':
@@ -2584,6 +3281,12 @@ class Renderer {
       case 'copper':
         R(1, 4, 14, 11, '#5d6266'); R(2, 2, 11, 3, '#6b6f73'); R(3, 2, 7, 1, '#8a8f93');
         R(3, 6, 3, 2, '#3fa88a'); R(9, 8, 3, 2, '#c87a3a'); R(5, 10, 2, 2, '#c87a3a'); R(11, 5, 2, 1, '#3fa88a'); R(7, 12, 3, 1, '#3fa88a'); R(1, 15, 14, 1, 'rgba(0,0,0,.3)'); break;
+      case 'srack':
+        R(2, -2, 12, 17, '#14181b'); R(2, -2, 12, 1, '#2a3035'); for (let i = 0; i < 4; i++) { R(3, i * 4, 10, 3, '#1d2226'); R(4, 1 + i * 4, 1, 1, h > .5 && i === 1 ? '#5fe08a' : '#2a1a1a'); }
+        R(10, 4, 5, 3, '#3a3f46'); R(12, 9, 3, 5, '#c87a3a'); R(1, 15, 14, 1, 'rgba(0,0,0,.35)'); break;
+      case 'kabel':
+        for (let i = 0; i < 5; i++) { ctx.fillStyle = ['#3a7ad8', '#e0b030', '#c0392b', '#3f8a5a', '#d8d2c0'][i]; for (let k = 0; k < 14; k++) ctx.fillRect(x + 1 + k, Math.round(y + 7 + i * 1.5 + Math.sin(k * .8 + i * 2) * 3), 1, 1); }
+        R(2, 14, 12, 1, 'rgba(0,0,0,.3)'); break;
       case 'weeds': { const c1 = seasonOf(s.day) === 3 ? '#7f8c86' : '#4d6b34', c2 = seasonOf(s.day) === 3 ? '#93a19b' : '#5f8a3a';
         R(4, 7, 1, 8, c1); R(5, 9, 1, 6, c2); R(7, 6, 1, 9, c2); R(8, 8, 1, 7, c1); R(10, 7, 1, 8, c1); R(11, 10, 1, 5, c2); R(3, 6, 2, 1, c2); R(9, 5, 2, 1, c2); break; }
     }
@@ -2599,6 +3302,31 @@ class Renderer {
         R(7, -4, 2, 20, '#5a3e2b'); R(1, 0, 14, 2, '#5a3e2b'); R(4, -1, 8, 9, '#6b2f3a'); R(4, 6, 8, 1, '#4a2028'); R(6, 1, 4, 2, '#f2b35a');
         R(5, -9, 6, 6, '#d8c9a3'); R(3, -10, 10, 2, '#3a281b'); R(5, -12, 6, 2, '#3a281b'); R(6, -7, 1, 1, '#1a1a1a'); R(9, -7, 1, 1, '#1a1a1a'); R(6, -5, 4, 1, '#8a6a44');
         R(0, 1, 2, 3, '#c8b88a'); R(14, 1, 2, 3, '#c8b88a'); break;
+      case 'sprinkler3':
+        R(2, 9, 12, 6, '#3f8a5a'); R(2, 9, 12, 1, '#7fe0a0'); R(7, 3, 2, 7, '#7fe0a0'); R(4, 2, 8, 2, '#3f8a5a'); R(5, 2, 6, 1, '#7fe0a0'); R(7, 11, 2, 2, '#5fe08a');
+        if (this.g.state.time < 420) { const f = Math.floor(t * 8) % 3; R(-1 - f, 1 + f, 1, 1, '#7fc6e8'); R(16 + f, 1 + f, 1, 1, '#7fc6e8'); R(7, -2 - f, 2, 1, '#7fc6e8'); } break;
+      case 'harvester2':
+        R(1, 3, 14, 10, '#5a6268'); R(1, 3, 14, 1, '#d8b45a'); R(3, 5, 10, 5, '#14181b'); R(4, 6, 3, 2, '#5fe08a'); R(9, 6, 3, 2, '#5fe08a');
+        R(7, -2, 2, 5, '#d8b45a'); R(6, -3, 4, 1, Math.sin(t * 5) > 0 ? '#6fe3b0' : '#2a5a4a'); R(1, 13, 5, 3, '#2a2e33'); R(10, 13, 5, 3, '#2a2e33'); R(-1, 6, 2, 5, '#5a6268'); R(15, 6, 2, 5, '#5a6268'); break;
+      case 'weg':
+        R(0, 0, 16, 16, '#4a4f53');
+        [[1, 1, 6, 5], [8, 1, 7, 4], [1, 7, 4, 4], [6, 6, 5, 5], [12, 6, 3, 5], [1, 12, 7, 3], [9, 12, 6, 3]].forEach(([a, b, w, h]) => { R(a, b, w, h, '#7a7e82'); R(a, b, w, 1, '#9aa0a4'); });
+        break;
+      case 'buerostuhl':
+        R(3, 14, 10, 1, '#1a1a1a'); R(7, 9, 2, 5, '#3a3f43'); R(3, 7, 10, 3, '#2a2f45'); R(4, -2, 8, 9, '#2a2f45'); R(4, -2, 8, 1, '#3f4f6b'); R(2, 5, 2, 3, '#1a1a1a'); R(12, 5, 2, 3, '#1a1a1a');
+        R(2, 14, 2, 2, '#1a1a1a'); R(12, 14, 2, 2, '#1a1a1a'); break;
+      case 'topfpflanze':
+        R(4, 9, 8, 7, '#a85a3a'); R(4, 9, 8, 1, '#c8744a'); R(7, 2, 2, 8, '#2f6b3a');
+        R(1, 1, 6, 4, '#3f8a4a'); R(9, -1, 6, 5, '#3f8a4a'); R(3, -4, 5, 4, '#4f9a4a'); R(2, 2, 1, 1, '#1d3a22'); R(11, 1, 1, 2, '#1d3a22'); break;
+      case 'lichterkette': {
+        R(1, -6, 2, 22, '#3b2a1e'); R(13, -6, 2, 22, '#3b2a1e');
+        for (let i = 0; i < 6; i++) { const yy = -4 + Math.round(Math.sin(i / 5 * Math.PI) * 3); R(2 + i * 2, yy, 2, 1, '#3a7ad8'); R(2 + i * 2, yy + 1, 1, 2, this.night ? (Math.sin(t * 3 + i) > -.5 ? '#ffd27a' : '#a8743a') : '#c9cfd2'); }
+        break; }
+      case 'whiteboard':
+        R(1, -10, 14, 12, '#c9cfd2'); R(2, -9, 12, 10, '#f4f6f4'); R(3, -8, 6, 1, '#3a7ad8'); R(3, -6, 8, 1, '#c0392b'); R(5, -4, 5, 3, '#3f8a4a'); R(3, -3, 1, 1, '#3a7ad8');
+        R(3, 2, 2, 14, '#5a6268'); R(11, 2, 2, 14, '#5a6268'); R(1, 15, 14, 1, '#3a3f43'); break;
+      case 'pokal':
+        R(4, 13, 8, 3, '#3b2a1e'); R(6, 10, 4, 3, '#c9a54a'); R(7, 8, 2, 2, '#d8b45a'); R(3, 0, 10, 8, '#f2c14e'); R(3, 0, 10, 1, '#fff0a0'); R(1, 1, 2, 4, '#d8b45a'); R(13, 1, 2, 4, '#d8b45a'); R(6, 2, 2, 4, '#fff0a0'); break;
       case 'harvester':
         R(2, 4, 12, 9, '#7a8288'); R(2, 4, 12, 1, '#9aa2a8'); R(4, 6, 8, 4, '#14181b'); R(5, 7, 2, 2, Math.sin(t * 3) > -.8 ? '#5fe08a' : '#14181b'); R(9, 7, 2, 2, Math.sin(t * 3) > -.8 ? '#5fe08a' : '#14181b');
         R(7, 0, 2, 4, '#5a6268'); R(7, -1, 2, 1, Math.sin(t * 5) > 0 ? '#e04a3a' : '#5a2a2a'); R(2, 13, 4, 3, '#2a2e33'); R(10, 13, 4, 3, '#2a2e33'); R(0, 7, 2, 4, '#5a6268'); R(14, 7, 2, 4, '#5a6268'); break;
@@ -2741,13 +3469,15 @@ class UI {
     const g = this.g, s = g.state, t = g.target(), map = g.map;
     const key = this.isTouch ? 'E' : 'E';
     if (g.fishing) return g.fishing.phase === 'bite' ? '❗ Biss! Jetzt E drücken!' : 'Angeln … warte auf einen Biss (E: einholen)';
-    if (s.map === 'farm') {
+    if (g.fieldStore(s.map)) {
       const ft = g.fieldAt(t.x, t.y);
       if (ft && ft.crop && !ft.crop.dead && cropInfo(ft.crop).mature) return `${key}: Ernten`;
     }
     const o = map.objAt(t.x, t.y, g);
     if (o) {
-      const P = { bin: 'Verkaufskiste', well: 'Gießkanne füllen', merchant: 'Mit Grau reden', cart: 'Mit Grau reden', bed: 'Schlafen', lantern: 'Laterne', dump: 'Schrotthaufen ansehen', menu: 'Karte lesen', cafemachine: 'Siebträger', cafeshelf: 'Tassenregal', cafetable: 'Tisch', counter: 'Bestellung annehmen', table: 'Laptop', shelf: 'Regal', window: 'Fenster', fireplace: 'Ofen', cactus: 'Kaktus', board: 'Rezepte lesen', rack: 'Server-Schrank', desk: 'Schreibtisch', cooler: 'Wasserspender', printer: 'Drucker', ficus: 'Ficus', cabinet: 'Aktenschrank', terminal: 'Terminal', note: 'Zettel aufheben', figure: '…', monitor: 'Monitor', shroom: 'Pilz', sign: 'Schild lesen', ruin: 'Ruine ansehen' };
+      const P = { bin: 'Verkaufskiste', well: 'Gießkanne füllen', merchant: 'Mit Grau reden', cart: 'Mit Grau reden', bed: 'Schlafen', lantern: 'Laterne', dump: 'Schrotthaufen ansehen', menu: 'Karte lesen', cafemachine: 'Siebträger', cafeshelf: 'Tassenregal', cafetable: 'Tisch', counter: 'Bestellung annehmen', table: 'Laptop', shelf: 'Regal', window: 'Fenster', fireplace: 'Ofen', cactus: 'Kaktus', board: 'Rezepte lesen', rack: 'Server-Schrank', desk: 'Schreibtisch', cooler: 'Wasserspender', printer: 'Drucker', ficus: 'Ficus', cabinet: 'Aktenschrank', terminal: 'Terminal', note: 'Zettel aufheben', figure: '…', monitor: 'Monitor', shroom: 'Pilz', sign: 'Schild lesen', ruin: 'Ruine ansehen',
+        datacenter: 'Rechenzentrum', ticketterm: 'Ticket-System öffnen', dcrack: 'Rack ansehen', growlight: 'Pflanzenlampen', hatch: 'Rolltür zum Serverkeller', ladder: 'Hinab zur nächsten Ebene', ladderup: 'Nach oben (Steinbruch)',
+        logdisk: 'Festplatte untersuchen', core: 'Der Kern', vitrine: 'Legacy-Sammlung', reqboard: 'Auftragsbrett', fest: 'Release-Tag', campfire: 'Lagerfeuer' };
       if (MACHINES[o.kind]) { const m = s.machines[o.kind]; return `${key}: ${MACHINES[o.kind].name}${m.ready ? ' – abholen' : m.busy ? ' – arbeitet (' + fmtDur(m.left) + ')' : ''}`; }
       if (o.kind === 'edge') return `→ ${o.prompt}`;
       if (o.kind === 'debris') { const D = DEBRIS[o.type], h = g.held(); return D.tool && (!h || h.id !== D.tool) ? `${D.name} – braucht ${D.tool === 'axe' ? 'Axt' : 'Spitzhacke'}` : `${key}: ${D.name} ${D.tool === 'axe' ? 'hacken' : D.tool ? 'zerschlagen' : 'ausreißen'}`; }
@@ -2755,13 +3485,18 @@ class UI {
       if (o.kind === 'candidate') return `${key}: Mit ${s.candidate.name} reden (Bewerbung)`;
       if (o.kind === 'customer') { const gu = g.cafe && g.cafe.slots[o.i]; return gu ? `${key}: Bestellung von ${gu.name} (${gu.job})` : ''; }
       if (o.kind === 'worker') return `${key}: ${s.workers[o.i].name}`;
-      if (o.kind === 'door' || o.kind === 'exit' || o.kind === 'steeldoor') return `${key}: ${o.prompt}${o.locked && o.locked(g) ? ' (verschlossen)' : ''}`;
+      if (o.kind === 'host') { const f = g.festToday(); return f ? `${key}: ${GUESTS[f.host][0]} (${f.name})` : ''; }
+      if (o.kind === 'merchant' || o.kind === 'cart') { if (!g.grauHere()) return `${key}: Abgedeckter Karren (Grau ist ab 7 Uhr da)`; }
+      if (o.kind === 'table') return `${key}: Laptop (Intranet)`;
+      if (o.kind === 'fireplace') return `${key}: Ofen (Kochen)`;
+      if (o.kind === 'placed' && o.floor) { const h = g.held(); if (!(h && (h.id === 'axe' || h.id === 'pickaxe'))) return ''; }
+      if (o.kind === 'door' || o.kind === 'exit' || o.kind === 'steeldoor' || o.kind === 'gdoor') return `${key}: ${o.prompt}${o.locked && o.locked(g) ? ' (verschlossen)' : ''}`;
       if (P[o.kind]) return `${key}: ${P[o.kind]}`;
     }
     const it = g.held(); if (!it) return '';
     if (it.id === 'can' && g.isWater(map.get(t.x, t.y))) return `${key}: Gießkanne füllen`;
     if (it.id === 'rod' && !map.indoor && g.isWater(map.get(t.x, t.y))) return `${key}: Angeln (${map.get(t.x, t.y) === 'r' ? 'Fluss' : 'Teich'})`;
-    if (s.map === 'farm') {
+    if (g.fieldStore(s.map)) {
       const ft = g.fieldAt(t.x, t.y);
       if (it.id === 'hoe' && !ft && g.freeGrass(t.x, t.y)) return `${key}: Hacken`;
       if (ITEMS[it.id].type === 'place' && !ft && g.freeGrass(t.x, t.y)) return `${key}: ${ITEMS[it.id].name} aufstellen`;
@@ -2773,7 +3508,7 @@ class UI {
         if (ft && ft.crop && !ft.crop.dead) { const inf = cropInfo(ft.crop); return `${CROPS[ft.crop.type].name}: noch ${inf.total - ft.crop.age} Tag(e)${ft.w ? '' : ' – durstig!'}`; }
       }
     }
-    if (ITEMS[it.id].energy) return `${key}: Trinken (+${ITEMS[it.id].energy} Energie)`;
+    if (ITEMS[it.id].energy) return `${key}: ${ITEMS[it.id].food ? 'Essen' : 'Trinken'} (+${ITEMS[it.id].energy} Energie)`;
     return '';
   }
   showItemName(n) { this.el.itemname.textContent = n; this.el.itemname.style.opacity = n ? 1 : 0; this.nameTimer = 1.6; }
@@ -2879,6 +3614,10 @@ class UI {
       case 'tool': g.buyTool(v); break;
       case 'item': { const [id, n] = v.split(':'); g.buyItem(id, +n); break; }
       case 'craft': g.craft(+v); break;
+      case 'cook': g.cook(+v); break;
+      case 'ticket': g.deliverTicket(v); break;
+      case 'fbuy': g.festBuy(+v); break;
+      case 'spec': this.closePanel(); g.offerSpec(); break;
       case 'sound': g.sfx.setOn(!g.sfx.on); this.updateSoundBtn(); this.openPause(); break;
       case 'menu': this.closePanel(); g.toTitle(); break;
       case 'journal': this.openJournal(); break;
@@ -2900,7 +3639,7 @@ class UI {
     const f = focus != null ? s.inv[focus] : s.inv[s.sel];
     let det = '<span style="color:var(--dim)">Nichts ausgewählt.</span>';
     if (f) { const d = ITEMS[f.id]; det = `<b>${esc(d.name)}</b>${f.q ? ` <span style="color:${QUALITY[f.q].col}">★ ${QUALITY[f.q].name}</span>` : ''} ×${f.n}<br>${esc(d.desc)}${d.price ? `<br><span class="money">Wert: ${priceOf(f.id, f.q)} € pro Stück</span>` : ''}${f.id === 'can' ? `<br>Wasser: ${s.water}/${CAN_CAP[s.canLv]}` : ''}`; }
-    html += `</div><div class="details">${det}</div><p style="font-size:12px;color:var(--dim)">Werkzeuge: ${TOOLS.hoe[s.hoeLv] ? TOOLS.hoe[s.hoeLv].name : 'Hacke (Basis)'} · ${TOOLS.can[s.canLv] ? TOOLS.can[s.canLv].name : 'Gießkanne (Basis)'} · ${Object.keys(s.field).length} Beete</p>`;
+    html += `</div><div class="details">${det}</div><p style="font-size:12px;color:var(--dim)">Werkzeuge: ${['hoe', 'can', 'axe', 'pickaxe'].map(k => TOOLS[k][s[k + 'Lv']] ? TOOLS[k][s[k + 'Lv']].name : TOOL_BASE[k]).join(' · ')} · ${Object.keys(s.field).length + Object.keys(s.gfield).length} Beete</p>`;
     this.openPanel('inv', html);
     [...this.el.panel.querySelectorAll('.grid .slot')].forEach((el, i) => { this.fillSlot(el, s.inv[i], i, false); if (i < HOTBAR) el.style.borderColor = '#45605a'; if (this.invPick === i) el.classList.add('pick'); });
   }
@@ -2908,8 +3647,8 @@ class UI {
     const s = this.g.state;
     const nxt = LEVELS[s.lvl + 1];
     let html = `<h2>🔨 Bauen</h2><button class="close" data-a="close">✕</button><p style="font-size:13px">Aus Rohstoffen baust du Gegenstände, die dir Arbeit abnehmen. Holz gibt es mit der Axt, Stein und Altmetall mit der Spitzhacke, Fasern aus Unkraut, Kupfererz und viel E-Schrott im Steinbruch südlich der Farm.</p>`;
-    html += `<p style="font-size:13px"><b>Farm-Level ${s.lvl}</b> · ${s.xp} EP${nxt ? ` · nächstes Level bei ${nxt} EP` : ' · alles freigeschaltet'}<br><small style="color:var(--dim)">EP gibt es fürs Roden, Ernten und Angeln.</small></p>`;
-    html += `<p style="font-size:12px;color:var(--dim)">Vorrat: ${['holz', 'stein', 'fasern', 'altmetall', 'kupfererz'].map(id => `${ITEMS[id].name} ${Inv.count(s.inv, id)}`).join(' · ')}</p>`;
+    html += `<p style="font-size:13px"><b>Farm-Level ${s.lvl}</b> · ${s.xp} EP${nxt ? ` · nächstes Level bei ${nxt} EP` : ' · alles freigeschaltet'}<br><small style="color:var(--dim)">EP gibt es fürs Roden, Ernten, Angeln, das Café, Aufträge und Tickets.${s.spec ? ` Spezialisierung: ${SPECS[s.spec].name}.` : ''}</small></p>`;
+    html += `<p style="font-size:12px;color:var(--dim)">Vorrat: ${['holz', 'stein', 'fasern', 'altmetall', 'kupfererz', 'chip'].map(id => `${ITEMS[id].name} ${Inv.count(s.inv, id)}`).join(' · ')}</p>`;
     CRAFT.forEach((r, i) => {
       const ok = r.in.every(([id, n]) => Inv.count(s.inv, id) >= n);
       if (r.lvl > s.lvl) { html += `<div class="row" style="opacity:.45"><div class="ic" style="background-image:url(${Sprites.iconURL(r.out)});filter:brightness(.2)"></div><div class="info"><b>🔒 ${esc(ITEMS[r.out].name)}</b><br><small>Wird mit Farm-Level ${r.lvl} freigeschaltet (${LEVELS[r.lvl]} EP).</small></div><button disabled>Gesperrt</button></div>`; return; }
@@ -2977,6 +3716,21 @@ class UI {
     html += `<h3>Notiz an mich selbst</h3><p>${esc(hint)}</p>`;
     html += `<h3>Dein Team (${s.workers.length}/${MAX_WORKERS})</h3>`;
     html += s.workers.length ? `<table>${s.workers.map(w => `<tr><td>${esc(w.name)}</td><td>${esc(ROLES[w.role].role)} · ${ROLES[w.role].wage} €/Tag<br><small>${esc(ROLES[w.role].skill)}</small></td></tr>`).join('')}</table>` : `<p style="color:var(--dim)">Noch niemand. Ab und zu tauchen ehemalige IT-Leute auf und suchen Arbeit.</p>`;
+    // Menschen und Vertrauen
+    const bar = k => { const p = this.g.trustOf(k); return `<span class="bar"><i style="width:${p}%"></i></span>`; };
+    html += `<h3>Vertrauen</h3><table><tr><td>Grau</td><td>${esc(this.g.trustLabel('grau'))}${bar('grau')}<br><small>Mag: ${GRAU_FAV.map(id => esc(ITEMS[id].name)).join(', ')}. Ab „Kollege“ gibt es Rabatt.</small></td></tr>`;
+    for (const w of s.workers) { const k = 'w:' + w.name; html += `<tr><td>${esc(w.name)}</td><td>${esc(this.g.trustLabel(k))}${bar(k)}<br><small>Mag: ${ROLE_EXTRA[w.role].fav.map(id => esc(ITEMS[id].name)).join(', ')}. Ab „Team“ arbeitet die Person besser.</small></td></tr>`; }
+    html += `</table><p style="font-size:12px;color:var(--dim)">Einmal am Tag reden (+3) und einmal am Tag etwas schenken (+4, Lieblingssachen +10): Halte das Geschenk in der Hand, wenn du jemanden ansprichst.</p>`;
+    // Spezialisierung
+    if (s.lvl >= SPEC_LVL) html += `<h3>Spezialisierung</h3>${s.spec ? `<p><b>${esc(SPECS[s.spec].name)}</b>: ${esc(SPECS[s.spec].desc)}</p>` : `<p>Noch nicht gewählt. <button data-a="spec">Jetzt wählen</button></p>`}`;
+    // Rechenzentrum, Sammlung, Release-Tage
+    html += `<h3>Rechenzentrum</h3><p>${TICKETS.map(T => `${this.g.ticketDone(T.id) ? '✔' : '○'} ${esc(T.title.split(' · ')[1])}`).join('<br>')}</p>`;
+    html += `<h3>Fortschritt</h3><table><tr><td>Legacy-Sammlung</td><td>${s.museum.length}/${LEGACY.length} Altgeräte in der Vitrine (Werkstatt)</td></tr><tr><td>Serverkeller</td><td>${s.cellarMax ? `tiefste Ebene: -${s.cellarMax} von -${CELLAR_MAX}` : 'noch nicht betreten (Rolltür im Steinbruch)'}</td></tr><tr><td>Aufträge</td><td>${s.reqDone || 0} erledigt${s.request ? ` · offen: ${s.request.n}× ${esc(ITEMS[s.request.id].name)} für ${esc(s.request.who)}` : ''}</td></tr>`;
+    const nf = this.g.nextFestival();
+    if (nf) html += `<tr><td>Release-Tag</td><td>„${esc(nf.f.name)}“ ${nf.in ? `in ${nf.in} Tag${nf.in > 1 ? 'en' : ''}` : 'heute'} · ${esc(nf.f.desc)}</td></tr>`;
+    html += `</table>`;
+    html += `<h3>Logdateien (${s.logs.length}/${LOGS.length})</h3>`;
+    for (const l of LOGS) html += s.logs.includes(l.id) ? `<details class="clue"><summary><b>${esc(l.title)}</b></summary><p style="white-space:pre-line">${esc(l.text)}</p></details>` : `<div class="clue unknown">??? – noch nicht gefunden</div>`;
     html += `<h3>Spickzettel</h3><table>
       <tr><td>Arabica</td><td>Frühling/Sommer · 8 Tage, dann alle 3 Tage · wertvoller</td></tr>
       <tr><td>Robusta</td><td>Frühling–Herbst · 6 Tage, dann alle 3 Tage · mehr Koffein</td></tr>
@@ -2985,7 +3739,10 @@ class UI {
       <tr><td>Guarana</td><td>Frühling–Herbst · 3 Tage</td></tr>
       <tr><td>Tomate</td><td>Frühling/Sommer · 7 Tage, dann alle 3 Tage · 2–4 Stück, Verkauf über die Kiste</td></tr>
       <tr><td>Mate</td><td>Herbst–Frühling (nicht im Sommer) · 3 Tage</td></tr>
-      <tr><td>Energydrink</td><td>Guarana + Mate + Rohrzucker + Wasser in der Abfüllanlage</td></tr></table>`;
+      <tr><td>Energydrink</td><td>Guarana + Mate + Rohrzucker + Wasser in der Abfüllanlage</td></tr>
+      <tr><td>Kochen</td><td>Ofen in der Hütte: Fisch vom Holzfeuer, Cascara-Tee, Tomatensuppe, Fischeintopf</td></tr>
+      <tr><td>Release-Tage</td><td>Tag ${FEST_DAY} jeder Jahreszeit in der Geisterstadt: ${FESTIVALS.map(f => f.name).join(', ')}</td></tr>
+      <tr><td>Gewächshaus</td><td>Nach TICKET-003 im Rechenzentrum: Serverhalle B, alles wächst immer, gießen nicht vergessen</td></tr></table>`;
     this.openPanel('journal', html);
   }
   openPause() {
@@ -3002,29 +3759,71 @@ class UI {
       <tr><td>Esc / P</td><td>Pause</td></tr></table>
       <h3>Kurz erklärt</h3>
       <p>Hindernisse mit Axt und Spitzhacke wegräumen, dann hacken → säen → gießen. Pflanzen wachsen nur an Tagen, an denen sie gegossen wurden. Ernte in die Verkaufskiste (Auszahlung über Nacht) oder in der Werkstatt veredeln. Jede Aktion kostet Energie. Spätestens um 2:00 Uhr endet der Tag. Gespeichert wird beim Schlafen.</p>
+      <p>Mehr zu tun: Wetter und Tagesform auf dem Laptop in der Hütte, Kochen am Ofen, Aufträge am Brett im Café, Tickets im Rechenzentrum der Geisterstadt, der Serverkeller unter dem Steinbruch und an Tag ${FEST_DAY} jeder Jahreszeit ein Release-Tag.</p>
       <div class="btns"><button data-a="close">Weiterspielen</button><button data-a="journal">Tagebuch</button><button data-a="boss">Boss-Modus</button><button data-a="sound">Sound: ${g.sfx.on ? 'an' : 'aus'}</button><button data-a="menu">Hauptmenü</button></div>
-      <p style="font-size:12px;color:var(--dim)">Hinweis: Fortschritt seit dem letzten Schlafen geht beim Verlassen verloren.</p>`;
+      <p style="font-size:12px;color:var(--dim)">Hinweis: Fortschritt seit dem letzten Schlafen geht beim Verlassen verloren.</p>
+      <p class="credit"><b>Danksagung:</b> Deprecated Farm ist eine Hommage an <b>Stardew Valley</b> von ConcernedApe (Eric Barone). Ohne dieses wunderbare Spiel gäbe es dieses hier nicht. Wenn dir Deprecated Farm gefällt, spiel das Original. Deprecated Farm ist ein unabhängiges Fanprojekt und steht in keiner Verbindung zu ConcernedApe. Alle Namen, Figuren, Grafiken und Texte hier sind eigene.</p>`;
     this.openPanel('pause', html);
   }
-  openShop() {
-    const s = this.g.state, se = seasonOf(s.day);
-    let html = `<h2>Grau – Waren aus dem Nebel</h2><button class="close" data-a="close">✕</button><p>Dein Geld: <span class="money">${s.money} €</span> · Saison: ${SEASONS[se]}</p><h3>Samen</h3>`;
+  openShop(remote) {
+    const g = this.g, s = g.state, se = seasonOf(s.day), P = c => g.grauPrice(c), gh = g.ticketDone('kuehl');
+    this.shopRemote = !!remote;
+    const disc = Math.round((1 - GRAU_DISC[g.trustLv('grau')]) * 100);
+    let html = `<h2>${remote ? 'Intranet · Bestellung bei Grau' : 'Grau – Waren aus dem Nebel'}</h2><button class="close" data-a="close">✕</button><p>Dein Geld: <span class="money">${s.money} €</span> · Saison: ${SEASONS[se]}${disc ? ` · Stammkunden-Rabatt ${disc} %` : ''}${remote ? '<br><small style="color:var(--dim)">Lieferung sofort per Drohne. Grau fragt nicht, du fragst nicht.</small>' : ''}</p><h3>Samen</h3>`;
     for (const k in CROPS) {
-      const d = CROPS[k], ok = d.seasons.includes(se);
-      html += `<div class="row"><div class="ic" style="background-image:url(${Sprites.iconURL(d.seed)})"></div><div class="info"><b>${esc(ITEMS[d.seed].name)}</b> – ${d.cost} €<br><small>${esc(ITEMS[d.seed].desc)}</small></div>`;
-      html += ok ? `<button data-a="seed" data-v="${k}:1" ${s.money < d.cost ? 'disabled' : ''}>1×</button><button data-a="seed" data-v="${k}:5" ${s.money < d.cost * 5 ? 'disabled' : ''}>5×</button>` : `<small style="color:var(--bad)">nicht in dieser Saison</small>`;
+      const d = CROPS[k], ok = d.seasons.includes(se) || gh, c = P(d.cost);
+      html += `<div class="row"><div class="ic" style="background-image:url(${Sprites.iconURL(d.seed)})"></div><div class="info"><b>${esc(ITEMS[d.seed].name)}</b> – ${c} €<br><small>${esc(ITEMS[d.seed].desc)}${!d.seasons.includes(se) && gh ? ' <span style="color:var(--eerie)">Jetzt nur fürs Gewächshaus.</span>' : ''}</small></div>`;
+      html += ok ? `<button data-a="seed" data-v="${k}:1" ${s.money < c ? 'disabled' : ''}>1×</button><button data-a="seed" data-v="${k}:5" ${s.money < c * 5 ? 'disabled' : ''}>5×</button>` : `<small style="color:var(--bad)">nicht in dieser Saison</small>`;
       html += `</div>`;
     }
     html += `<h3>Zutaten</h3>`;
-    for (const it of SHOP_ITEMS) html += `<div class="row"><div class="ic" style="background-image:url(${Sprites.iconURL(it.id)})"></div><div class="info"><b>${esc(ITEMS[it.id].name)}</b> – ${it.cost} €<br><small>${esc(ITEMS[it.id].desc)} Du hast: ${Inv.count(s.inv, it.id)}.</small></div><button data-a="item" data-v="${it.id}:1" ${s.money < it.cost ? 'disabled' : ''}>1×</button><button data-a="item" data-v="${it.id}:5" ${s.money < it.cost * 5 ? 'disabled' : ''}>5×</button></div>`;
+    for (const it of SHOP_ITEMS) { const c = P(it.cost); html += `<div class="row"><div class="ic" style="background-image:url(${Sprites.iconURL(it.id)})"></div><div class="info"><b>${esc(ITEMS[it.id].name)}</b> – ${c} €<br><small>${esc(ITEMS[it.id].desc)} Du hast: ${Inv.count(s.inv, it.id)}.</small></div><button data-a="item" data-v="${it.id}:1" ${s.money < c ? 'disabled' : ''}>1×</button><button data-a="item" data-v="${it.id}:5" ${s.money < c * 5 ? 'disabled' : ''}>5×</button></div>`; }
     html += `<h3>Werkzeug-Upgrades</h3>`;
-    for (const tool of ['hoe', 'can']) {
-      const lv = s[tool + 'Lv'], next = TOOLS[tool][lv + 1];
+    for (const tool of ['hoe', 'can', 'axe', 'pickaxe']) {
+      const lv = s[tool + 'Lv'], next = TOOLS[tool][lv + 1], c = next ? P(next.cost) : 0, oreOk = !next || !next.ore || Inv.count(s.inv, 'kupfererz') >= next.ore;
       html += `<div class="row"><div class="ic" style="background-image:url(${Sprites.iconURL(tool)})"></div><div class="info">`;
-      html += next ? `<b>${esc(next.name)}</b> – ${next.cost} €<br><small>${esc(next.desc)}</small></div><button data-a="tool" data-v="${tool}" ${s.money < next.cost ? 'disabled' : ''}>Kaufen</button>` : `<b>${esc(TOOLS[tool][lv].name)}</b><br><small>Maximale Stufe erreicht.</small></div>`;
+      html += next ? `<b>${esc(next.name)}</b> – ${c} €${next.ore ? ` + ${next.ore}× Kupfererz` : ''}<br><small>${esc(next.desc)}</small></div><button data-a="tool" data-v="${tool}" ${s.money < c || !oreOk ? 'disabled' : ''}>Kaufen</button>` : `<b>${esc(TOOLS[tool][lv].name)}</b><br><small>Maximale Stufe erreicht.</small></div>`;
       html += `</div>`;
     }
     this.openPanel('shop', html);
+  }
+  openCook() {
+    const g = this.g, s = g.state;
+    let html = `<h2>🍳 Kochen am Ofen</h2><button class="close" data-a="close">✕</button><p style="font-size:13px">Einfache Gerichte aus deiner Ernte und deinem Fang. Essen gibt mehr Energie als Kaffee und lässt sich auch über die Verkaufskiste verkaufen. Kochen kostet etwas Zeit, Wasser kommt aus der Gießkanne (${s.water}/${CAN_CAP[s.canLv]}).</p>`;
+    COOK.forEach((r, i) => {
+      const ok = r.in.every(([id, n]) => g.ingCount(id) >= n) && (!r.water || s.water >= r.water), d = ITEMS[r.out];
+      html += `<div class="row"><div class="ic" style="background-image:url(${Sprites.iconURL(r.out)})"></div><div class="info"><b>${esc(d.name)}</b> <small>+${d.energy} Energie · ${d.price} € · ${fmtDur(r.mins)}</small><br><small>${r.in.map(([id, n]) => `<span style="color:${g.ingCount(id) >= n ? 'var(--eerie)' : 'var(--bad)'}">${n}× ${esc(g.ingName(id))}</span>`).join(' + ')}${r.water ? ` + <span style="color:${s.water >= r.water ? 'var(--eerie)' : 'var(--bad)'}">${r.water} Wasser</span>` : ''}</small></div><button data-a="cook" data-v="${i}" ${ok ? '' : 'disabled'}>Kochen</button></div>`;
+    });
+    this.openPanel('cook', html);
+  }
+  openTickets() {
+    const g = this.g, s = g.state;
+    let html = `<h2>🎫 Ticket-System · RZ Nebelgrund</h2><button class="close" data-a="close">✕</button><p style="font-size:13px">Vier offene Tickets, ältestes vom „Tag der Freisetzung“. Bring die Teile, das System bucht sie direkt ein. Du kannst auch Teillieferungen machen.</p>`;
+    for (const T of TICKETS) {
+      const done = g.ticketDone(T.id);
+      html += `<div class="tick ${done ? 'done' : ''}"><b>${done ? '✔ ' : ''}${esc(T.title)}</b>${done ? ' <small style="color:var(--eerie)">RESOLVED</small>' : ''}<br>`;
+      html += T.need.map(([id, n]) => { const h = g.ticketHave(T.id, id), inv = Inv.count(s.inv, id); return `<span style="color:${done || h >= n ? 'var(--eerie)' : 'var(--text)'}">${esc(ITEMS[id].name)} ${done ? n : h}/${n}</span>${!done && h < n ? ` <small style="color:var(--dim)">(dabei: ${inv})</small>` : ''}`; }).join(' · ');
+      html += `<br><small style="color:var(--dim)">Lösung: ${esc(T.reward)}</small>`;
+      if (!done) html += `<br><button data-a="ticket" data-v="${T.id}" style="margin-top:6px">Teile einbuchen</button>`;
+      html += `</div>`;
+    }
+    this.openPanel('tickets', html);
+  }
+  openMuseum() {
+    const s = this.g.state;
+    let html = `<h2>🗄 Legacy-Sammlung</h2><button class="close" data-a="close">✕</button><p style="font-size:13px">Eine alte Vitrine aus dem Empfang. Halte ein Altgerät in der Hand und benutze die Vitrine, um es auszustellen. Altgeräte findest du im E-Schrott, besonders im Serverkeller. Für jede zweite Spende gibt es etwas.</p><p>${s.museum.length}/${LEGACY.length} ausgestellt.</p>`;
+    for (const l of LEGACY) { const has = s.museum.includes(l.id); html += `<div class="row" style="${has ? '' : 'opacity:.5'}"><div class="ic" style="background-image:url(${Sprites.iconURL(l.id)});${has ? '' : 'filter:brightness(0)'}"></div><div class="info"><b>${has ? esc(l.name) : '???'}</b><br><small>${has ? esc(l.desc) : 'Noch nicht gefunden.'}</small></div></div>`; }
+    html += `<p style="font-size:12px;color:var(--dim)">Belohnungen: ${LEGACY_REWARDS.map(([n, k, v]) => `${n} Stück: ${k === 'money' ? v + ' €' : k === 'log' ? 'eine Logdatei' : v + '× ' + ITEMS[k].name}`).join(' · ')}</p>`;
+    this.openPanel('museum', html);
+  }
+  openFestShop() {
+    const g = this.g, s = g.state, st = g.festState();
+    let html = `<h2>📦 Restposten · Server-Abschaltung</h2><button class="close" data-a="close">✕</button><p>Dein Geld: <span class="money">${s.money} €</span><br><small style="color:var(--dim)">Herr Becker aus dem Controlling: „Alles muss raus. Auch das, was offiziell nie existiert hat.“</small></p>`;
+    FEST_SHOP.forEach(([id, cost], i) => {
+      const leg = id === '#legacy', sold = leg && st.legacy, nm = leg ? 'Überraschungs-Altgerät' : ITEMS[id].name, ds = leg ? 'Ein Karton aus dem Lager, zugeklebt. Irgendein Stück für die Legacy-Sammlung.' : ITEMS[id].desc;
+      html += `<div class="row"><div class="ic" style="background-image:url(${Sprites.iconURL(leg ? 'leg_roehre' : id)})${leg ? ';filter:brightness(.3)' : ''}"></div><div class="info"><b>${esc(nm)}</b> – ${cost} €<br><small>${esc(ds)}</small></div><button data-a="fbuy" data-v="${i}" ${s.money < cost || sold ? 'disabled' : ''}>${sold ? 'Weg' : 'Kaufen'}</button></div>`;
+    });
+    this.openPanel('festshop', html);
   }
   openSummary(r) {
     const s = this.g.state;

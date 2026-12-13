@@ -48,9 +48,13 @@ Die ersten **zwei Male** liegt bei jeder Kreation ein **Rezeptzettel** dabei. Da
 - **Sterne pro Gast:** 5 bei schnellem Servieren (mehr als 60 % Geduld übrig), 4 bei mittlerem Tempo, sonst 3. Höchstens 4 nach dem Spicken. Falsches Getränk: 1 Stern, kein Geld. Geduld abgelaufen: 1 Stern. Zu lange in der Schlange gewartet: 2 Sterne.
 - **Bewertung des Cafés:** Durchschnitt der letzten 10 Gäste (startet bei 3 Sternen). Eine gute Bewertung bringt mehr Gäste und mehr Trinkgeld.
 - Jeder bediente Gast bringt 2 EP. Die Tageszusammenfassung meldet Gäste, Einnahmen und Bewertung des Vortags.
+- Mit der Spezialisierung **Barista** (ab Farm-Level 3) bringt jede Kreation 20 % mehr.
 
 ### Die Gäste
 Ehemalige Kolleginnen und Kollegen aus der IT, darunter Jana (Scrum Master), Kevin (Werkstudent), Dr. Ahrens (CTO a. D.), Mehmet (Data Scientist), Lea (Prompt Engineer), Jonas (Blockchain, immer noch) und Uwe (COBOL-Entwickler). Jede Kreation hat ihren eigenen Bestellsatz, zum Beispiel: „Einen Flat White. Doppelter Espresso, wenig Milch. Ich war mal in Melbourne. Remote.“
+
+### Auftragsbrett
+Links an der Wand hängt ein Korkbrett mit Aufträgen der Stammgäste: eine bestimmte Menge Ernte, Fisch oder Rohstoff innerhalb von drei Tagen, gegen gutes Geld und 6 EP. Details in [Leben in Nebelgrund](16-leben-in-nebelgrund.md#das-auftragsbrett-im-café-404).
 
 ### Einrichtung
 Siebträgermaschine („zieht nur noch Milchschaum“), Tassenregal mit Firmentassen („I survived the migration“ … und eine trägt deinen Namen), Kreidetafel mit der Karte, zwei Tische mit eingeritztem Code, ein Teppich und der unvermeidliche Büro-Ficus.

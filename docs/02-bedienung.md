@@ -8,6 +8,7 @@
 - **Fortsetzen**: Ist nur aktiv, wenn ein Spielstand existiert.
 - **🔊 Sound: an / 🔇 Sound: aus**: schaltet den Ton schon vor dem Spielstart ab. Die Einstellung wird im Browser gemerkt und gilt auch beim nächsten Besuch. Im Pausemenü lässt sie sich ebenfalls umschalten.
 - Im Hintergrund schwenkt die Kamera nachts durch die neblige Geisterstadt.
+- Ganz unten steht die **Danksagung**: Deprecated Farm ist eine Hommage an Stardew Valley von ConcernedApe (Eric Barone), kein offizielles Produkt und ohne Verbindung zu ConcernedApe. Die lange Fassung steht im Pausemenü.
 
 ## Einführung (Tag 1)
 Ein neues Spiel beginnt in deiner Hütte. Fünf Dialogseiten erklären die Ausgangslage und die Grundlagen: Hindernisse mit Axt und Spitzhacke wegräumen, hacken, säen, gießen, Gießkanne füllen, Verkaufskiste, der Weg in die Geisterstadt, Werkstatt, Händler, Café, Speichern beim Schlafen und das Tagesende um 2:00 Uhr. Danach erscheint die Einblendung **„Kapitel 1 von 6 – Deprecated“** mit dem ersten Ziel (siehe [Die Geschichte](01-story.md)).

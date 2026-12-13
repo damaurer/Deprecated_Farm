@@ -41,7 +41,14 @@ Die Chance hängt vom **Boden-Bonus** ab, also von der Hacken-Stufe beim Umgrabe
 - LTS: 5 % + 10 % pro Bonusstufe
 - Stable: 20 % + 10 % pro Bonusstufe
 
-Eine eingestellte **QA-Testerin** erhöht den Boden-Bonus bei jeder Ernte zusätzlich um 1,5 Stufen.
+Weitere Einflüsse:
+- **Kompost-Dünger** im Beet: +1 Stufe. **Kompost „Turbo-Build“**: +0,5 Stufen und in 35 % der Nächte einen Tag Wachstum extra.
+- Eine eingestellte **QA-Testerin** erhöht den Boden-Bonus bei jeder Ernte zusätzlich um 1,5 Stufen, ab Vertrauen „Team“ um 2,5.
+- Die **Tagesform** verschiebt die LTS-Chance um bis zu ±5 %.
+- Ein **Backend-Entwickler** mit Vertrauen „Team“ sortiert seine Ernte: 20 % Chance auf eine Stufe mehr.
+
+## Das Gewächshaus
+Nach TICKET-003 im Rechenzentrum öffnet die Serverhalle B. Dort wächst jede Pflanze zu jeder Jahreszeit, und nichts stirbt beim Saisonwechsel. Gießen muss man trotzdem. Siehe [Rechenzentrum und Serverkeller](15-rechenzentrum-und-serverkeller.md#serverhalle-b-das-gewächshaus).
 
 **Beim Verarbeiten** bleibt die Qualität erhalten. Bei mehreren Zutaten zählt die niedrigste. Zuerst wird der Stapel verwendet, den man in der Hand hält, danach die Stapel mit der niedrigsten Qualität. Rohrzucker hat keine Qualität und senkt sie nicht.
 

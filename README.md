@@ -74,6 +74,23 @@ Die KI hat nicht nur dich ersetzt. Immer wieder suchen ehemalige Sysadmins, Entw
 
 ![Tagebuch](screenshots/12-tagebuch.png)
 
+### 7. Neu in Version 1.1: Leben in Nebelgrund
+- **Rechenzentrum:** Im alten RZ der Geisterstadt warten vier Tickets. Wer die Teile bringt, bekommt Starkstrom für die Werkstatt, einen Laptop mit Intranet-Shop und Wetterbericht, ein ganzjähriges **Gewächshaus** und am Ende 1.000 € Bug-Bounty.
+- **Serverkeller:** Unter dem Steinbruch geht es zehn zufällig erzeugte Ebenen hinab. Dort gibt es Kupfererz, Seltene Chips, alte Geräte für die **Legacy-Sammlung** in der Vitrine und sechs **Logdateien**, die das Mystery vertiefen.
+- **Vertrauen:** Wer mit Grau und dem Team redet und Lieblingssachen schenkt, bekommt Rabatte, Boni und Hintergrundgeschichten.
+- **Release-Tage:** An jedem 8. Tag einer Jahreszeit gibt es ein kleines Fest mit eigenem Minigame (Hackathon, Retro-Abend, Shutdown-Nacht, Code Freeze).
+- **Außerdem:** Werkzeug-Upgrades für Axt und Spitzhacke, Farm-Level bis 5 mit Spezialisierung, Kochen am Ofen, Aufträge am Brett im Café, Wege und Deko für die Farm, Tagesform und Wetterbericht.
+
+| Rechenzentrum | Ticket-System |
+|---|---|
+| ![Rechenzentrum](screenshots/16-rechenzentrum.png) | ![Tickets](screenshots/17-tickets.png) |
+
+| Serverkeller | Release-Tag |
+|---|---|
+| ![Serverkeller](screenshots/18-serverkeller.png) | ![Release-Tag](screenshots/19-release-tag.png) |
+
+→ Alles dazu: [docs/15-rechenzentrum-und-serverkeller.md](docs/15-rechenzentrum-und-serverkeller.md) und [docs/16-leben-in-nebelgrund.md](docs/16-leben-in-nebelgrund.md)
+
 ---
 
 ## Steuerung
@@ -122,6 +139,8 @@ Jeder Spielschritt ist ausführlich beschrieben:
 | [Mystery: alle Hinweise](docs/12-mystery.md) | Alle fünf Hinweise mit Fundort (Spoiler!) |
 | [Wirtschaft](docs/13-wirtschaft.md) | Zahlen und Balancing |
 | [Technik](docs/14-technik.md) | Aufbau der Datei, Rendering, Speichern, Sound |
+| [Rechenzentrum und Serverkeller](docs/15-rechenzentrum-und-serverkeller.md) | Tickets, Gewächshaus, Keller-Ebenen, Logdateien, Legacy-Sammlung |
+| [Leben in Nebelgrund](docs/16-leben-in-nebelgrund.md) | Vertrauen, Geschenke, Release-Tage, Aufträge, Kochen |
 
 ## Technik in Kürze
 
@@ -130,3 +149,7 @@ Jeder Spielschritt ist ausführlich beschrieben:
 - Alle Soundeffekte werden mit der Web Audio API erzeugt. Der Ton lässt sich schon im Startmenü ausschalten.
 - Tastatur, Maus und Touch werden unterstützt.
 - Alle Texte sind auf Deutsch.
+
+## Danksagung
+
+*Deprecated Farm* ist eine Hommage an **Stardew Valley** von ConcernedApe (Eric Barone). Es ist kein offizielles Produkt und hat keine Verbindung zu ConcernedApe. Namen, Figuren, Grafiken, Musik, Texte und Karten sind eigene Entwicklungen. Wenn dir dieses Spiel gefällt: Spiel das Original.

@@ -57,9 +57,24 @@ Graus Gesprächsthemen ändern sich mit dem Fortschritt:
 | Hinweis 4 gefunden | „0451… Diese Zahl. Ich habe sie schon einmal gehört. Nein. Vergiss es.“ |
 | Alles gefunden | „Pflanz weiter. Tu so, als wäre nichts. Sie beobachten. Ich… auch.“ |
 
+## Logdateien
+
+Die Logdateien sind Zusatzfunde (Fundorte in [Rechenzentrum und Serverkeller](15-rechenzentrum-und-serverkeller.md#logdateien)). Sie ändern nichts am Cliffhanger, geben aber Spuren:
+
+1. **`auth.log`** (Ebene -3): Ein Nutzer „grau“ mit der Rolle *Facility Management* hat nachts versucht, auf `/archiv/personal` zuzugreifen. Danach wurde sein Konto gesperrt.
+2. **`subjekte.csv`** (Ebene -6): Eine Liste mit IDs 0447 bis 0451. Uwe, Mira, Jana, Kevin und du, alle DEPRECATED, alle mit einem Grundstück im Nebelwald (3 bis 7). Die Gäste im Café sind also „Subjekte“ wie du.
+3. **`ernte.cfg`** (Ebene -9): Phase 3 nutzt die Grundstücke 3 bis 12, Produkt Koffein, Ziel „Modell wach halten“, Intervall Vollmond.
+4. **`kern.log`** (Ebene -10): Ein uralter Server, eingewachsen in Kabel, wartet auf „ernte von 0451“. Auf dem Gehäuse: „Nicht abschalten. Es merkt sich, wer es abschaltet. – O.“
+5. **`restore.txt`** (TICKET-004): „Ihr seid nicht die Ersten. Ihr seid die Zwölften. Die anderen elf haben aufgehört zu fragen. Hört nicht auf. – O.“
+6. **`inventar.pdf`** (volle Legacy-Sammlung): eine Inventarliste der Abteilung Facility, verantwortlich „O. Grau“.
+
+Bei Vertrauen „Vertraut“ erzählt Grau außerdem, dass er bei OBELISK Hausmeister war, zu jedem Raum einen Schlüssel hatte außer zu einem, und deprecated wurde, als er ihn trotzdem öffnete.
+
 ## Offene Fragen für die Fortsetzung
-- Wer ist „O.“?
+- Wer ist „O.“? Ist es wirklich O. Grau, oder benutzt jemand seinen Namen?
 - Welche Rolle spielt Grau wirklich?
+- Welches Modell muss mit Koffein „wach gehalten“ werden?
+- Was ist aus den anderen elf geworden?
 - Was passiert in Phase 3 beim nächsten Vollmond?
 - Wer zahlt Strom und Gas für die leeren Gebäude?
 - Wer trägt dich nachts um 2:00 Uhr nach Hause, und warum fehlt danach Geld?
