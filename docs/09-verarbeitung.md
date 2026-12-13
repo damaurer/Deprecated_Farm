@@ -36,7 +36,16 @@ Jede Sorte braucht 3 Teeblätter pro Portion. Je länger die Oxidation, desto we
 - **Leer und ohne passende Zutat in der Hand:** Die Maschine zeigt ihre Rezepte mit allen Verarbeitungsschritten. Das Notiz-Board an der Wand listet die ganze Produktionskette auf.
 - **Etwas fehlt:** Meldungen wie „Dir fehlt: 1× Rohrzucker. Rohrzucker gibt es beim Händler.“ oder „Nicht genug Wasser in der Gießkanne“.
 
-Maschinen laufen auch über Nacht weiter: Beim Schlafen wird die Zeit bis 6:00 Uhr vorgespult.
+Maschinen laufen auch über Nacht weiter: Beim Schlafen wird die Zeit bis 6:00 Uhr vorgespult. Vor TICKET-001 kann ein nächtlicher Stromausfall laufende Maschinen um zwei Stunden zurückwerfen.
+
+## Schneller verarbeiten
+Die Boni werden miteinander multipliziert:
+
+| Quelle | Tempo |
+|---|---|
+| Ex-DevOps-Engineer im Team | +30 %, ab Vertrauen „Team“ +40 % |
+| **Starkstrom** (TICKET-001 im Rechenzentrum) | +25 % |
+| Spezialisierung **Pipeline-Architekt/in** | +20 % |
 
 ## Getränke trinken
 Hält man ein Getränk und zielt auf nichts Passendes, trinkt man es:
@@ -50,7 +59,7 @@ Hält man ein Getränk und zielt auf nichts Passendes, trinkt man es:
 | Hotfix-Espresso (Robusta) | +45 (mehr Koffein) |
 | Null-Pointer-Energy | +50 |
 
-Das ist die einzige Energiequelle außer Schlaf. Man muss also abwägen: verkaufen oder selbst trinken.
+Dazu kommen der Cascara-Tee (+25) und die Gerichte vom Ofen in der Hütte (+35 bis +70), siehe [Kochen](16-leben-in-nebelgrund.md#kochen-am-ofen). Außer Schlaf, Trinken und Essen gibt es keine Energie. Man muss also abwägen: verkaufen oder selbst verbrauchen.
 
 ---
 

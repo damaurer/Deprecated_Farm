@@ -20,10 +20,11 @@
 - Gras und Bäume ändern ihre Farbe: Im Herbst wird das Laub orange, im Winter liegt Schnee.
 
 ### Wetter
-Ab Tag 3 wird das Wetter jeden Morgen neu ausgewürfelt:
+Ab Tag 3 wechselt das Wetter. Es wird zwei Tage im Voraus ausgewürfelt, deshalb stimmt der Wetterbericht auf dem Laptop immer:
 - Frühling bis Herbst: 20 % Regen, 20 % dichter Nebel, sonst klar.
 - Winter: 35 % Schnee, 25 % Nebel, sonst klar.
-- **Regen gießt automatisch alle Beete**, auch solche, die man an diesem Tag neu hackt.
+- **Regen gießt automatisch alle Beete auf der Farm**, auch solche, die man an diesem Tag neu hackt. Im Gewächshaus regnet es nicht.
+- Jeden Morgen gibt es außerdem eine neue **Tagesform**, siehe [Leben in Nebelgrund](16-leben-in-nebelgrund.md#der-laptop-in-der-hütte-intranet).
 
 ### Energie
 - Maximal 100 Energiepunkte.
@@ -74,12 +75,12 @@ Die Ernte in die Werkstatt bringen, die passende Zutat in die Hand nehmen und di
 - **Alles andere** (Ernte, Bohnen, Fische, Rohstoffe) legst du auf der Farm in die Verkaufskiste. Ausgezahlt wird über Nacht.
 
 ### Schritt 9 – Aufrüsten und Leute einstellen
-Mit dem Geld beim Händler Grau mehr Samen, Rohrzucker, Altmetall, eine bessere Hacke oder eine größere Gießkanne kaufen. Mit Rohstoffen im Bau-Menü (C) Sprinkler, Vogelscheuchen, Dünger und Ernte-Bots bauen. Wartet ein Bewerber an der Farm, kann man ihn einstellen.
+Mit dem Geld beim Händler Grau mehr Samen, Rohrzucker, Altmetall, eine bessere Hacke, Gießkanne, Axt oder Spitzhacke kaufen. Mit Rohstoffen im Bau-Menü (C) Sprinkler, Vogelscheuchen, Dünger und Ernte-Bots bauen. Wartet ein Bewerber an der Farm, kann man ihn einstellen.
 
 ### Schritt 10 – Schlafen
 Ins Bett gehen. Der Tag endet, die Tageszusammenfassung erscheint, und das Spiel wird gespeichert. Am nächsten Morgen geht es mit Schritt 1 oder 3 weiter.
 
-Nebenbei erkundet man die Geisterstadt und findet die Mystery-Hinweise.
+Nebenbei erkundet man die Geisterstadt und findet die Mystery-Hinweise. Später kommen Tickets im Rechenzentrum, der Serverkeller, Aufträge, Release-Tage und das Kochen dazu, siehe [Rechenzentrum und Serverkeller](15-rechenzentrum-und-serverkeller.md) und [Leben in Nebelgrund](16-leben-in-nebelgrund.md).
 
 ---
 
