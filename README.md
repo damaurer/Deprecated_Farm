@@ -122,6 +122,7 @@ Jeder Spielschritt ist ausführlich beschrieben:
 | [Mystery: alle Hinweise](docs/12-mystery.md) | Alle fünf Hinweise mit Fundort (Spoiler!) |
 | [Wirtschaft](docs/13-wirtschaft.md) | Zahlen und Balancing |
 | [Technik](docs/14-technik.md) | Aufbau der Datei, Rendering, Speichern, Sound |
+| [Wissensdatenbank Stardew Valley](docs/stardew-wissensdatenbank/README.md) | Das Vorbild verstehen: Systeme, Orte, Figuren, Feste, Stil, Designprinzipien und Hommage-Leitlinien |
 
 ## Technik in Kürze
 
@@ -130,3 +131,7 @@ Jeder Spielschritt ist ausführlich beschrieben:
 - Alle Soundeffekte werden mit der Web Audio API erzeugt. Der Ton lässt sich schon im Startmenü ausschalten.
 - Tastatur, Maus und Touch werden unterstützt.
 - Alle Texte sind auf Deutsch.
+
+## Hommage
+
+*Deprecated Farm* ist eine Hommage an *Stardew Valley* von ConcernedApe (Eric Barone). Ohne dieses wunderbare Spiel gäbe es dieses hier nicht. Wenn dir Deprecated Farm gefällt, spiel das Original. Deprecated Farm ist ein unabhängiges Fanprojekt, steht in keiner Verbindung zu ConcernedApe und verwendet keine Namen, Figuren, Grafiken, Musik oder Texte aus Stardew Valley. Wie wir das sicherstellen, steht in den [Hommage-Leitlinien](docs/stardew-wissensdatenbank/14-hommage-leitlinien.md).
