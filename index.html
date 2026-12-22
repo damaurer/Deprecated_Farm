@@ -172,7 +172,7 @@ button:focus{outline:none}
 <div id="title">
   <h1><span class="dep">Deprecated</span> Farm</h1>
   <h2>Vom Coder zum Kaffeebauer</h2>
-  <div class="tag">v1.1.0 · @deprecated since: KI-Rollout</div>
+  <div class="tag">v1.1.1 · @deprecated since: KI-Rollout</div>
   <p class="intro panel">Du warst Softwareentwickler. Dann kam die KI – und du wurdest <em>deprecated</em>. Mit deiner Abfindung hast du ein verwildertes Grundstück tief im Nebelwald gekauft. Zwischen den Bäumen stehen die verlassenen Bürogebäude einer Firma, über die niemand spricht. Zeit für einen Neustart: Kaffee, Tee und Energydrinks statt Sprints und Stand-ups.<br><br>Nur eine Frage lässt dich nicht los: Warum brennt nachts Licht in den Büros?</p>
   <div class="buttons"><button id="btn-new">Neues Spiel</button><button id="btn-continue">Fortsetzen</button></div>
   <button id="btn-sound" class="sound">🔊 Sound: an</button>
@@ -1061,12 +1061,13 @@ class Input {
   constructor() {
     this.keys = new Set(); this.pressed = new Set(); this.wheel = 0; this.touch = { x: 0, y: 0 };
     addEventListener('keydown', e => {
-      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key.toLowerCase();
+      if (!e.key || e.ctrlKey || e.metaKey) return;
+      const k = e.key.toLowerCase();
       if (!this.keys.has(k)) this.pressed.add(k);
       this.keys.add(k);
       if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'tab'].includes(k)) e.preventDefault();
     });
-    addEventListener('keyup', e => this.keys.delete(e.key.toLowerCase()));
+    addEventListener('keyup', e => { if (e.key) this.keys.delete(e.key.toLowerCase()); });
     addEventListener('blur', () => this.keys.clear());
     addEventListener('wheel', e => { this.wheel += Math.sign(e.deltaY); }, { passive: true });
   }
@@ -1458,7 +1459,7 @@ class Game {
   continueGame() { const s = this.loadSave(); if (!s) { this.startNew(); return; } this.state = s; this.fixWorld(); if (!Inv.has(s.inv, 'rod')) Inv.add(s.inv, 'rod', 1, 0); this.enterPlay(); this.ui.toast(`Spielstand geladen: ${SEASONS[seasonOf(s.day)]}, Tag ${seasonDay(s.day)}`, 'good'); }
   enterPlay() {
     this.rebuildDyn();
-    this.pendingChapter = null; this.mode = 'play'; this.figureGone = false; this.specAsked = false; this.particles = []; this.floats = []; this.fishing = null;
+    this.pendingChapter = null; this.mode = 'play'; this.figureGone = false; this.specAsked = false; this.particles = []; this.floats = []; this.fishing = null; this.cafe = null; this.trans = null;
     this.ui.showTitle(false); this.ui.refresh();
   }
   toTitle() { this.mode = 'title'; this.ui.closePanel(); this.ui.closeDialog(true); this.ui.showTitle(true); }
@@ -1493,6 +1494,12 @@ class Game {
     for (const d of s.debris || []) { const w = DEBRIS[d.type].w || 1, mp = d.m || 'farm'; const o = { kind: 'debris', type: d.type, m: mp, x: d.x, y: d.y, w, h: 1, solid: true, ref: d }; this.dynList.push(o); for (let i = 0; i < w; i++) this.dyn.set(mp + ':' + (d.x + i) + ',' + d.y, o); }
     for (const p of s.placed || []) { const mp = p.m || 'farm', fl = !!ITEMS[p.type].floor; const o = { kind: 'placed', type: p.type, m: mp, x: p.x, y: p.y, w: 1, h: 1, solid: !fl, floor: fl, ref: p }; this.dynList.push(o); this.dyn.set(mp + ':' + p.x + ',' + p.y, o); }
   }
+  // Ankunftspunkte an den Kartenrändern, vor der Rolltür und die Stellplätze des Teams: hier wächst nichts nach
+  reserved(mapId, x, y) {
+    if (mapId === 'farm') return (x >= 53 && y >= 7 && y <= 9) || (y >= 37 && x >= 27 && x <= 29) || (x === 22 && (y === 12 || y === 14 || y === 16));
+    if (mapId === 'quarry') return x === 10 && y === 23;
+    return false;
+  }
   dynAt(mapId, x, y) { return this.dyn ? this.dyn.get(mapId + ':' + x + ',' + y) || null : null; }
   // Spielstand an die aktuelle Karte anpassen und fehlende Hindernisse erzeugen
   fixWorld() {
@@ -1501,7 +1508,7 @@ class Game {
     for (const d of s.debris) d.m = d.m || 'farm';
     const okF = (x, y) => F.get(x, y) === 'g' && !F.objAt(x, y, this);
     const Q = this.maps.quarry, G = this.maps.greenhouse;
-    s.debris = s.debris.filter(d => DEBRIS[d.type] && d.m !== 'cellar' && (d.m !== 'farm' || Array.from({ length: DEBRIS[d.type].w || 1 }, (_, i) => i).every(i => okF(d.x + i, d.y))) && (d.m !== 'quarry' || !Q.objAt(d.x, d.y)));
+    s.debris = s.debris.filter(d => DEBRIS[d.type] && d.m !== 'cellar' && !Array.from({ length: DEBRIS[d.type].w || 1 }, (_, i) => i).some(i => this.reserved(d.m, d.x + i, d.y)) && (d.m !== 'farm' || Array.from({ length: DEBRIS[d.type].w || 1 }, (_, i) => i).every(i => okF(d.x + i, d.y))) && (d.m !== 'quarry' || !Q.objAt(d.x, d.y)));
     for (const k of Object.keys(s.field)) { const [x, y] = k.split(',').map(Number); if (!okF(x, y)) delete s.field[k]; }
     for (const k of Object.keys(s.gfield)) { const [x, y] = k.split(',').map(Number); if (G.get(x, y) !== 'd') delete s.gfield[k]; }
     s.placed = s.placed.filter(p => (p.m || 'farm') === 'greenhouse' ? G.get(p.x, p.y) === 'd' : okF(p.x, p.y));
@@ -1523,9 +1530,10 @@ class Game {
   }
   // Kapitel weiterschalten, sobald die Bedingung des nächsten erfüllt ist
   checkChapter(silent) {
-    const s = this.state; let moved = false;
-    while (s.chapter < CHAPTERS.length - 1 && CHAPTERS[s.chapter + 1].reached(this)) { s.chapter++; moved = true; }
-    if (moved && !silent) this.pendingChapter = s.chapter;
+    // Jedes Kapitel bekommt seine eigene Karte: pro Aufruf höchstens eins weiter, das nächste folgt nach dem Schließen der Karte
+    const s = this.state;
+    if (!silent && this.pendingChapter != null) return;
+    while (s.chapter < CHAPTERS.length - 1 && CHAPTERS[s.chapter + 1].reached(this)) { s.chapter++; if (!silent) { this.pendingChapter = s.chapter; break; } }
   }
   gainXP(n) {
     const s = this.state; s.xp += n;
@@ -1539,7 +1547,7 @@ class Game {
   genDebris(mapId, count) {
     const s = this.state, m = this.maps[mapId], out = [], taken = new Set(), farm = mapId === 'farm';
     const free = (x, y) => m.get(x, y) === (farm ? 'g' : 'q') && !m.objAt(x, y, this) && !taken.has(x + ',' + y)
-      && !(farm && (this.inHouseZone(x, y) || s.field[x + ',' + y])) && !(!farm && y < 5 && x >= 15 && x <= 23);
+      && !(farm && (this.inHouseZone(x, y) || s.field[x + ',' + y])) && !(!farm && y < 5 && x >= 15 && x <= 23) && !this.reserved(mapId, x, y);
     const put = (type, x, y) => { const w = DEBRIS[type].w || 1; for (let i = 0; i < w; i++) if (!free(x + i, y)) return false; for (let i = 0; i < w; i++) taken.add((x + i) + ',' + y); out.push({ m: mapId, type, x, y, hp: DEBRIS[type].hp }); return true; };
     const pickFarm = r => r < .55 ? 'weeds' : r < .85 ? 'rock' : r < .95 ? 'stump' : 'tree';
     const pickQuarry = r => r < .5 ? 'rock' : r < .7 ? 'boulder' : r < .85 ? 'scrap' : 'copper';
@@ -1588,7 +1596,7 @@ class Game {
       return;
     }
     if (this.ui.blocking()) { this.ui.handleInput(inp); return; }
-    if (this.pendingChapter != null) { const c = this.pendingChapter; this.pendingChapter = null; this.ui.openChapter(c); return; }
+    if (this.pendingChapter != null) { const c = this.pendingChapter; this.pendingChapter = null; this.ui.openChapter(c); this.checkChapter(); return; }
     if (s.lvl >= SPEC_LVL && !s.spec && !this.specAsked) { this.offerSpec(); return; }
 
     if (inp.hit('escape', 'p')) { this.ui.openPause(); return; }
@@ -1664,10 +1672,19 @@ class Game {
       }
     } else this.bumpT = 0;
   }
+  // Kacheln, die die Kollisionsbox der Figur an Position (px, py) berührt
+  bodyTiles(px, py) {
+    const x0 = Math.floor((px - 5) / TS), x1 = Math.floor((px + 4) / TS), y0 = Math.floor((py - 5) / TS), y1 = Math.floor((py - 1) / TS), out = [];
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) out.push([x, y]);
+    return out;
+  }
   blocked(nx, ny) {
-    const m = this.map;
-    const x0 = Math.floor((nx - 5) / TS), x1 = Math.floor((nx + 4) / TS), y0 = Math.floor((ny - 5) / TS), y1 = Math.floor((ny - 1) / TS);
-    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (m.solid(x, y, this)) return true;
+    const m = this.map, s = this.state;
+    // Taucht ein festes Objekt genau dort auf, wo die Figur steht (Gast, Händler, Hindernis am Kartenrand),
+    // darf sie wieder herauslaufen: Kacheln, in denen sie schon steckt, blockieren nicht.
+    let inside = null;
+    for (const [x, y] of this.bodyTiles(s.px, s.py)) if (m.solid(x, y, this)) (inside = inside || new Set()).add(x + ',' + y);
+    for (const [x, y] of this.bodyTiles(nx, ny)) if (m.solid(x, y, this) && !(inside && inside.has(x + ',' + y))) return true;
     return false;
   }
   warp(to) { if (this.trans) return; this.sfx.play('door'); this.trans = { phase: 'out', t: 0, to }; }
@@ -1741,7 +1758,7 @@ class Game {
     if (c.t > 0) return;
     const rating = this.cafeRating();
     c.t = rnd(14, 30) - (rating - 3) * 4;
-    const free = c.slots.map((x, i) => x ? -1 : i).filter(i => i >= 0), pool = this.possibleCreations();
+    const pt = this.playerTile(), free = c.slots.map((x, i) => x || (pt.y === 5 && pt.x === [3, 5, 7][i]) ? -1 : i).filter(i => i >= 0), pool = this.possibleCreations();
     if (!free.length || !pool.length) return;
     const busy = c.slots.filter(Boolean).map(x => x.name);
     const cand = GUESTS.filter(gs => !busy.includes(gs[0])), gs = cand[rnd(0, cand.length - 1)];
@@ -2124,10 +2141,11 @@ class Game {
   talkWorker(i) {
     const s = this.state, w = s.workers[i], R = ROLES[w.role], X = ROLE_EXTRA[w.role], key = 'w:' + w.name, nm = `${w.name} – ${R.role}`;
     const up = this.talkBonus(key);
-    if (this.trustLv(key) >= 3 && !w.story) {
+    if (w.story) s.flags['story:' + w.name] = true;
+    if (this.trustLv(key) >= 3 && !s.flags['story:' + w.name]) {
       const [gid, gn] = X.gift;
       if (gid !== 'money' && !Inv.canAdd(s.inv, gid, gn, 0)) return this.ui.dialog({ name: nm, text: 'Ich hab was für dich. Aber deine Taschen sind voll. Mach erst Platz im Inventar.' });
-      w.story = true;
+      w.story = true; s.flags['story:' + w.name] = true;
       if (gid === 'money') s.money += gn; else Inv.add(s.inv, gid, gn, 0);
       this.sfx.play('clue'); this.ui.refresh();
       return this.ui.dialog({ name: nm, text: X.story });
@@ -2358,7 +2376,7 @@ class Game {
     if (r.water && (!Inv.has(s.inv, 'can') || s.water < r.water)) return this.shopMsg('Du brauchst Wasser in der Gießkanne.');
     if (!Inv.canAdd(s.inv, r.out, 1, 0)) return this.shopMsg('Kein Platz im Inventar.');
     for (const [id, n] of r.in) this.ingTake(id, n);
-    s.water -= r.water; s.time += r.mins; Inv.add(s.inv, r.out, 1, 0);
+    s.water -= r.water; s.time += r.mins; this.tickMachines(r.mins); Inv.add(s.inv, r.out, 1, 0);
     this.sfx.play('collect'); this.toast(`Gekocht: ${ITEMS[r.out].name} (${fmtDur(r.mins)})`, 'good'); this.ui.refresh(); this.ui.openCook();
   }
 
@@ -2809,7 +2827,7 @@ class Renderer {
     }
     if (map.indoor && map.id === 'workshop') { add(4 * TS, 4 * TS, 70, '#c8d0c0', .5); add(10 * TS, 4 * TS, 70, '#c8d0c0', .5); }
     if (map.indoor && map.id === 'house') add(5 * TS, 4 * TS, 90, '#ffcf6b', .55);
-    if (g.mode === 'play' && map.id === 'farm') for (const o of g.dynList || []) if (o.m === 'farm' && o.kind === 'placed' && ITEMS[o.type].light && night) add(o.x * TS + 8, o.y * TS + 2, 34, ITEMS[o.type].light, .7);
+    if (g.mode === 'play' && g.fieldStore(map.id)) for (const o of g.dynList || []) if (o.m === map.id && o.kind === 'placed' && ITEMS[o.type].light && night) add(o.x * TS + 8, o.y * TS + 2, 34, ITEMS[o.type].light, .7);
     if (g.mode === 'play' && map.id === 'cellar') for (const o of g.dynList || []) if (o.m === 'cellar' && o.type === 'srack') add(o.x * TS + 8, o.y * TS + 4, 14, '#5fe08a', .45);
     if (g.mode === 'play') add(s.px, s.py - 8, map.id === 'basement' ? 40 : map.id === 'cellar' ? 64 : 38, '#ffe0a0', map.id === 'cellar' ? .85 : .55);
     return L;
